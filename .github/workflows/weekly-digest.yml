@@ -1,0 +1,32 @@
+name: Weekly Digest Draft
+
+on:
+  schedule:
+    - cron: "0 8 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build weekly digest draft
+        run: npm run digest
+
+      - name: Open GitHub Issue with draft for review
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          FILE=$(ls -t reports/weekly-digest-*.md | head -n 1)
+          gh issue create --title "Weekly Digest Draft ($(date -u +%Y-%m-%d))" --body-file "$FILE"

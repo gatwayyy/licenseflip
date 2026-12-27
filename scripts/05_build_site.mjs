@@ -1,0 +1,616 @@
+// Zero-dependency static site generator for LicenseFlip -> dist/
+// Generates: /, /history/, /scan/, /sponsor/, /repo/<owner>/<name>/, /badge/<owner>/<name>.svg, sitemap.xml, feed.xml, robots.txt
+
+import fs from "node:fs";
+import path from "node:path";
+import { classifySpdx, computeHealthScore, daysSince } from "./lib/risk.mjs";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+const DIST = path.join(ROOT, "dist");
+const SITE_URL = (process.env.SITE_URL || "https://licenseflip.dev").replace(/\/$/, "");
+const SPONSOR_EMAIL = process.env.SPONSOR_EMAIL || "sponsors@licenseflip.dev";
+const SUBSCRIBE_ACTION = process.env.SUBSCRIBE_ACTION || ""; // e.g. Beehiiv/Buttondown form URL
+
+function readJson(p, fallback) {
+  if (!fs.existsSync(p)) return fallback;
+  return JSON.parse(fs.readFileSync(p, "utf8"));
+}
+
+function esc(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function writeOut(relPath, content) {
+  const full = path.join(DIST, relPath);
+  fs.mkdirSync(path.dirname(full), { recursive: true });
+  fs.writeFileSync(full, content, "utf8");
+}
+
+function badgeClass(risk) {
+  if (risk === "high" || risk === "restrictive") return "badge-high";
+  if (risk === "medium" || risk === "copyleft" || risk === "unknown") return "badge-med";
+  if (risk === "low") return "badge-low";
+  return "badge-ok";
+}
+
+function statusLabel(spdx, archived) {
+  if (archived) return { text: "Archived", cls: "badge-high" };
+  if (!spdx) return { text: "Pending Sync", cls: "badge-info" };
+  const c = classifySpdx(spdx);
+  if (c === "permissive") return { text: "OSI Permissive", cls: "badge-ok" };
+  if (c === "copyleft") return { text: "OSI Copyleft", cls: "badge-med" };
+  if (c === "restrictive") return { text: "Restrictive / Non-OSI", cls: "badge-high" };
+  return { text: "Review Required", cls: "badge-low" };
+}
+
+function makeSvgBadge(label, status, colorHex) {
+  const leftW = 84;
+  const rightW = Math.max(76, status.length * 7 + 16);
+  const totalW = leftW + rightW;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${totalW}" height="20" role="img" aria-label="${esc(label)}: ${esc(status)}">
+  <rect width="${leftW}" height="20" rx="3" fill="#18181b"/>
+  <rect x="${leftW}" width="${rightW}" height="20" rx="3" fill="${colorHex}"/>
+  <rect x="${leftW}" width="4" height="20" fill="${colorHex}"/>
+  <g fill="#fff" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">
+    <text x="${leftW / 2}" y="14">${esc(label)}</text>
+    <text x="${leftW + rightW / 2}" y="14">${esc(status)}</text>
+  </g>
+</svg>`;
+}
+
+const CSS = `:root {
+  --bg: #0b0d10;
+  --panel: #12161c;
+  --panel-2: #181d25;
+  --border: #252c38;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --accent: #3fb950;
+  --accent-blue: #58a6ff;
+  --high: #f85149;
+  --med: #d29922;
+  --low: #79c0ff;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; line-height: 1.55; }
+a { color: var(--accent-blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+header.nav { border-bottom: 1px solid var(--border); background: rgba(11,13,16,0.92); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(8px); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; flex-wrap: wrap; }
+.brand { font-weight: 800; font-size: 1.1rem; color: var(--text); display: inline-flex; align-items: center; gap: 8px; }
+.brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: inline-block; box-shadow: 0 0 10px rgba(63,185,80,.6); }
+.nav-links { display: flex; gap: 18px; align-items: center; font-size: .92rem; }
+.nav-links a { color: var(--muted); }
+.nav-links a.active, .nav-links a:hover { color: var(--text); text-decoration: none; }
+.sponsor-strip { background: #141b24; border-bottom: 1px solid var(--border); font-size: .84rem; color: var(--muted); text-align: center; padding: 8px 14px; }
+.sponsor-strip a { color: var(--text); font-weight: 600; }
+.hero { padding: 48px 0 28px; }
+.hero h1 { font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.02em; }
+.hero p.lead { color: var(--muted); font-size: 1.06rem; max-width: 720px; margin: 0 0 22px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font-weight: 600; font-size: .92rem; cursor: pointer; }
+.btn:hover { background: var(--panel-2); text-decoration: none; }
+.btn-primary { background: var(--accent); color: #051408; border-color: var(--accent); }
+.btn-primary:hover { background: #4cc95d; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 18px 0 32px; }
+.stat { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.stat .k { color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
+.stat .v { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
+.section { margin: 34px 0; }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.section-head h2 { margin: 0; font-size: 1.3rem; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 12px; }
+.filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+input[type="search"], input[type="email"], select, textarea {
+  background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; font-size: .92rem;
+}
+input[type="search"] { flex: 1; min-width: 220px; }
+textarea { width: 100%; min-height: 220px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85rem; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; background: var(--panel-2); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(255,255,255,0.02); }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .74rem; font-weight: 600; white-space: nowrap; }
+.badge-high { background: rgba(248,81,73,.16); color: #ff7b72; border: 1px solid rgba(248,81,73,.35); }
+.badge-med { background: rgba(210,153,34,.16); color: #e3b341; border: 1px solid rgba(210,153,34,.35); }
+.badge-low { background: rgba(121,192,255,.15); color: #79c0ff; border: 1px solid rgba(121,192,255,.3); }
+.badge-ok { background: rgba(63,185,80,.16); color: #56d364; border: 1px solid rgba(63,185,80,.35); }
+.badge-info { background: rgba(139,148,158,.15); color: var(--muted); border: 1px solid var(--border); }
+.muted { color: var(--muted); }
+.small { font-size: .82rem; }
+.event-meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; font-size: .84rem; }
+.subscribe-box { background: linear-gradient(135deg, #101922, #121d17); border: 1px solid #2b3c33; border-radius: 12px; padding: 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.subscribe-form { display: flex; gap: 8px; flex-wrap: wrap; }
+footer { border-top: 1px solid var(--border); margin-top: 56px; padding: 28px 0 40px; color: var(--muted); font-size: .84rem; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+pre.codebox { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; overflow-x: auto; font-size: .82rem; }
+`;
+
+function layout({ title, description, active, body, extraScript = "" }) {
+  const nav = [
+    { href: "/", label: "Radar", id: "home" },
+    { href: "/history/", label: "History", id: "history" },
+    { href: "/scan/", label: "Free Scanner", id: "scan" },
+    { href: "/sponsor/", label: "Sponsor", id: "sponsor" }
+  ];
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}" />
+  <link rel="alternate" type="application/rss+xml" title="LicenseFlip RSS" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+  <div class="sponsor-strip">
+    Weekly sponsor slot open ($49/wk launch rate) — reach devs checking OSS stack risk. <a href="/sponsor/">Reserve this slot →</a>
+  </div>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/"><span class="brand-dot"></span>LicenseFlip</a>
+      <nav class="nav-links">
+        ${nav.map((n) => `<a href="${n.href}" class="${active === n.id ? "active" : ""}">${n.label}</a>`).join("")}
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    ${body}
+  </main>
+  <footer>
+    <div class="wrap">
+      <p><strong>LicenseFlip</strong> — Git-verified open-source license change &amp; maintenance tracker. Informational data only; not legal advice.</p>
+      <p class="small">Zero server uploads for the stack scanner. <a href="/feed.xml">RSS Feed</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/sponsor/">Sponsor</a></p>
+    </div>
+  </footer>
+  ${extraScript ? `<script>${extraScript}</script>` : ""}
+</body>
+</html>`;
+}
+
+function subscribeBlock() {
+  if (SUBSCRIBE_ACTION) {
+    return `<div class="subscribe-box" id="alerts">
+      <div>
+        <strong>Weekly License-Flip Digest (Free)</strong>
+        <div class="muted small">One short email every Monday with verified license shifts, forks, and archive warnings. Zero spam.</div>
+      </div>
+      <form class="subscribe-form" method="post" action="${esc(SUBSCRIBE_ACTION)}" target="_blank" rel="noopener">
+        <input type="email" name="email" placeholder="you@company.com" required aria-label="Email address" />
+        <button class="btn btn-primary" type="submit">Subscribe Free</button>
+      </form>
+    </div>`;
+  }
+  return `<div class="subscribe-box" id="alerts">
+    <div>
+      <strong>Weekly License-Flip Digest (Free)</strong>
+      <div class="muted small">Subscribe via <a href="/feed.xml">RSS Feed</a> today, or set <code>SUBSCRIBE_ACTION</code> to connect Beehiiv/Buttondown before launch.</div>
+    </div>
+    <a class="btn btn-primary" href="/feed.xml">Follow RSS Feed</a>
+  </div>`;
+}
+
+function renderAltLink(repoName, trackedSet) {
+  if (trackedSet && trackedSet.has(repoName)) {
+    return `<a href="/repo/${esc(repoName)}/">${esc(repoName)}</a>`;
+  }
+  return `<a href="https://github.com/${esc(repoName)}" target="_blank" rel="noopener noreferrer">${esc(repoName)} ↗</a>`;
+}
+
+function renderEventCard(evt, trackedSet) {
+  const link = evt.evidence?.commit_url || evt.evidence?.source_url || "#";
+  const dateStr = evt.evidence?.event_date || (evt.evidence?.detected_at || "").slice(0, 10);
+  const altHtml = evt.alternatives?.length
+    ? `<span class="muted small">· Alt: ${evt.alternatives.map((a) => renderAltLink(a, trackedSet)).join(", ")}</span>`
+    : "";
+  return `<article class="card">
+    <div class="event-meta">
+      <span class="badge ${badgeClass(evt.risk_level)}">${esc(evt.risk_level.toUpperCase())}</span>
+      <a class="mono" href="/repo/${esc(evt.repo)}/"><strong>${esc(evt.repo)}</strong></a>
+      <span class="muted mono small">${esc(evt.old_spdx || "?")} → ${esc(evt.new_spdx || "?")}</span>
+      <span class="muted small">${esc(dateStr)}</span>
+    </div>
+    <p style="margin:6px 0 8px;">${esc(evt.summary_en)}</p>
+    <div class="small">
+      <a href="${esc(link)}" target="_blank" rel="noopener noreferrer">Verified source ↗</a>
+      ${altHtml}
+    </div>
+  </article>`;
+}
+
+function main() {
+  fs.rmSync(DIST, { recursive: true, force: true });
+  fs.mkdirSync(DIST, { recursive: true });
+
+  const watchlist = readJson(path.join(ROOT, "data", "watchlist.json"), []);
+  const trackedSet = new Set(watchlist.map((w) => w.repo));
+  const alternatives = readJson(path.join(ROOT, "data", "alternatives.json"), {});
+  const events = readJson(path.join(ROOT, "data", "events.json"), []);
+  const snapshot = readJson(path.join(ROOT, "data", "snapshots", "latest.json"), { repos: {}, generated_at: null });
+
+  const eventsByRepo = new Map();
+  for (const e of events) {
+    if (!eventsByRepo.has(e.repo)) eventsByRepo.set(e.repo, []);
+    eventsByRepo.get(e.repo).push(e);
+  }
+
+  writeOut("assets/style.css", CSS);
+
+  const highRiskCount = events.filter((e) => e.risk_level === "high").length;
+  const lastSync = snapshot.generated_at ? snapshot.generated_at.slice(0, 10) : "Pending first live sync";
+
+  // Build rows & client-side lookup index
+  const repoRows = watchlist.map((w) => {
+    const snap = snapshot.repos?.[w.repo] || null;
+    const repoEvents = eventsByRepo.get(w.repo) || [];
+    const latestEvt = repoEvents[0] || null;
+    const spdx =
+      snap?.spdx_id && snap.spdx_id !== "NOASSERTION" && snap.spdx_id !== "NONE"
+        ? snap.spdx_id
+        : latestEvt?.new_spdx || snap?.spdx_id || null;
+    const status = statusLabel(spdx, snap?.archived);
+    const health = snap ? computeHealthScore(snap) : null;
+    const staleDays = snap ? daysSince(snap.pushed_at) : null;
+    const alts = alternatives[w.repo] || [];
+    return { ...w, snap, spdx, status, health, staleDays, repoEvents, alts };
+  });
+
+  // 1. Index Page (/)
+  const tableRowsHtml = repoRows
+    .map((r) => {
+      const searchBlob = `${r.repo} ${r.display_name} ${r.category} ${r.spdx || ""} ${r.status.text}`.toLowerCase();
+      return `<tr data-search="${esc(searchBlob)}" data-cat="${esc(r.category)}" data-status="${esc(r.status.text)}">
+        <td><a href="/repo/${esc(r.repo)}/"><strong>${esc(r.display_name)}</strong></a><div class="mono muted small">${esc(r.repo)}</div></td>
+        <td><span class="badge badge-info">${esc(r.category)}</span></td>
+        <td class="mono small">${esc(r.spdx || "Syncing")}</td>
+        <td><span class="badge ${r.status.cls}">${esc(r.status.text)}</span></td>
+        <td class="mono small">${r.health !== null ? `${r.health}/100` : "—"}</td>
+        <td class="mono small">${r.repoEvents.length > 0 ? `${r.repoEvents.length} event(s)` : "Clean"}</td>
+      </tr>`;
+    })
+    .join("\n");
+
+  const indexBody = `
+    <section class="hero">
+      <h1>Never get blindsided by an open-source license change.</h1>
+      <p class="lead">Git-verified monitoring of relicensing events, BSL/SSPL/FSL shifts, and archived self-hosted repositories — powered by the official GitHub API.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/scan/">Scan Your Stack Free →</a>
+        <a class="btn" href="/history/">View Classic Relicensing Timeline</a>
+      </div>
+      ${subscribeBlock()}
+      <div class="stats">
+        <div class="stat"><div class="k">Tracked Repos</div><div class="v">${watchlist.length}</div></div>
+        <div class="stat"><div class="k">Verified Events</div><div class="v">${events.length}</div></div>
+        <div class="stat"><div class="k">High-Risk Shifts</div><div class="v">${highRiskCount}</div></div>
+        <div class="stat"><div class="k">Last API Sync</div><div class="v" style="font-size:1.05rem;">${esc(lastSync)}</div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Latest Verified License Shifts</h2>
+        <a href="/history/">Full timeline →</a>
+      </div>
+      ${events.slice(0, 5).map((e) => renderEventCard(e, trackedSet)).join("\n")}
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Watched Repositories</h2>
+        <span class="muted small" id="count-label">Showing ${repoRows.length} repositories</span>
+      </div>
+      <div class="filters">
+        <input id="q" type="search" placeholder="Search repo, name, or SPDX (e.g. redis, BSL, MIT)..." />
+        <select id="cat">
+          <option value="">All Categories</option>
+          ${[...new Set(watchlist.map((w) => w.category))].sort().map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("")}
+        </select>
+        <select id="st">
+          <option value="">All Statuses</option>
+          <option value="OSI Permissive">OSI Permissive</option>
+          <option value="OSI Copyleft">OSI Copyleft</option>
+          <option value="Restrictive / Non-OSI">Restrictive / Non-OSI</option>
+          <option value="Archived">Archived</option>
+          <option value="Pending Sync">Pending Sync</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Repository</th><th>Category</th><th>SPDX</th><th>Status</th><th>Health</th><th>History</th></tr></thead>
+          <tbody id="repo-tbody">${tableRowsHtml}</tbody>
+        </table>
+      </div>
+    </section>
+  `;
+
+  const indexScript = `
+    (function(){
+      var q = document.getElementById('q'), cat = document.getElementById('cat'), st = document.getElementById('st');
+      var rows = Array.prototype.slice.call(document.querySelectorAll('#repo-tbody tr'));
+      var label = document.getElementById('count-label');
+      function apply(){
+        var qv = q.value.trim().toLowerCase(), cv = cat.value, sv = st.value, shown = 0;
+        rows.forEach(function(tr){
+          var ok = (!qv || tr.dataset.search.indexOf(qv) !== -1)
+                && (!cv || tr.dataset.cat === cv)
+                && (!sv || tr.dataset.status === sv);
+          tr.style.display = ok ? '' : 'none';
+          if (ok) shown++;
+        });
+        label.textContent = 'Showing ' + shown + ' repositories';
+      }
+      q.addEventListener('input', apply);
+      cat.addEventListener('change', apply);
+      st.addEventListener('change', apply);
+    })();
+  `;
+
+  writeOut(
+    "index.html",
+    layout({
+      title: "LicenseFlip — Git-Verified Open-Source License Change Tracker",
+      description: "Daily GitHub API tracker for open-source relicensing, source-available shifts, and maintenance risks with a free browser-only stack scanner.",
+      active: "home",
+      body: indexBody,
+      extraScript: indexScript
+    })
+  );
+
+  // 2. History Page (/history/)
+  writeOut(
+    "history/index.html",
+    layout({
+      title: "Classic Relicensing Timeline — LicenseFlip",
+      description: "Verified timeline of major open-source projects that changed licenses, added copyleft/source-available terms, or inspired OSI-approved forks.",
+      active: "history",
+      body: `
+        <section class="hero" style="padding-bottom:10px;">
+          <h1>Relicensing Timeline</h1>
+          <p class="lead">Every entry links directly to an official license announcement, legal page, or Git commit SHA.</p>
+        </section>
+        <section class="section">${events.map((e) => renderEventCard(e, trackedSet)).join("\n")}</section>
+        <section class="section">${subscribeBlock()}</section>
+      `
+    })
+  );
+
+  // 3. Free Browser-Side Stack Scanner (/scan/)
+  const scanIndex = repoRows.map((r) => ({
+    repo: r.repo,
+    name: r.display_name,
+    spdx: r.spdx || "Check repo",
+    status: r.status.text,
+    cls: r.status.cls,
+    docker: r.docker_aliases || [],
+    npm: r.npm_aliases || [],
+    events: r.repoEvents.length,
+    alts: r.alts.map((a) => ({ repo: a.repo, spdx: a.spdx, tracked: trackedSet.has(a.repo) }))
+  }));
+
+  const scanBody = `
+    <section class="hero" style="padding-bottom:10px;">
+      <h1>Free Local Stack Scanner</h1>
+      <p class="lead">Paste your <code>package.json</code> or <code>docker-compose.yml</code> below. <strong>Everything runs 100% in your browser</strong> — zero bytes are uploaded to any server.</p>
+    </section>
+    <section class="section">
+      <div class="card">
+        <label for="stack-input" class="small muted" style="display:block;margin-bottom:8px;">Paste package.json, docker-compose.yml, or a plain list of image/package names:</label>
+        <textarea id="stack-input" placeholder='services:
+  cache:
+    image: redis:7.4
+  search:
+    image: elasticsearch:8.15.0
+  workflow:
+    image: n8nio/n8n:latest'></textarea>
+        <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary" id="run-scan" type="button">Scan Stack Locally</button>
+          <button class="btn" id="load-sample" type="button">Load Sample docker-compose.yml</button>
+        </div>
+      </div>
+      <div id="scan-results" class="section"></div>
+    </section>
+  `;
+
+  const scanScript = `
+    (function(){
+      var INDEX = ${JSON.stringify(scanIndex)};
+      var input = document.getElementById('stack-input');
+      var out = document.getElementById('scan-results');
+      function escHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+      function run(){
+        var raw = input.value.toLowerCase();
+        if (!raw.trim()) { out.innerHTML = '<div class="card muted">Paste a file above to scan.</div>'; return; }
+        var hits = [];
+        INDEX.forEach(function(item){
+          var matched = false;
+          if (raw.indexOf(item.repo.toLowerCase()) !== -1) matched = true;
+          item.docker.forEach(function(d){ if (d && raw.indexOf(d.toLowerCase()) !== -1) matched = true; });
+          item.npm.forEach(function(n){
+            if (!n) return;
+            var escaped = n.toLowerCase().replace(/[.*+?^$(){}|[\\]\\\\]/g, '\\\\$&');
+            var re = new RegExp('(^|[^a-z0-9@/_-])' + escaped + '($|[^a-z0-9_-])');
+            if (re.test(raw)) matched = true;
+          });
+          if (matched) hits.push(item);
+        });
+        if (!hits.length) {
+          out.innerHTML = '<div class="card"><strong>No matches in current watchlist (' + INDEX.length + ' repos).</strong><div class="muted small" style="margin-top:4px;">Want us to track a dependency you rely on? Suggest it via GitHub PR to <code>data/watchlist.json</code>.</div></div>';
+          return;
+        }
+        var rows = hits.map(function(h){
+          var altText = h.alts.length ? h.alts.map(function(a){
+            var link = a.tracked
+              ? '<a href="/repo/' + escHtml(a.repo) + '/">' + escHtml(a.repo) + '</a>'
+              : '<a href="https://github.com/' + escHtml(a.repo) + '" target="_blank" rel="noopener noreferrer">' + escHtml(a.repo) + ' ↗</a>';
+            return link + ' (' + escHtml(a.spdx) + ')';
+          }).join(', ') : '<span class="muted">—</span>';
+          return '<tr><td><a href="/repo/' + escHtml(h.repo) + '/"><strong>' + escHtml(h.name) + '</strong></a><div class="mono small muted">' + escHtml(h.repo) + '</div></td>'
+            + '<td class="mono small">' + escHtml(h.spdx) + '</td>'
+            + '<td><span class="badge ' + escHtml(h.cls) + '">' + escHtml(h.status) + '</span></td>'
+            + '<td class="mono small">' + h.events + '</td>'
+            + '<td class="small">' + altText + '</td></tr>';
+        }).join('');
+        out.innerHTML = '<h3>Matched ' + hits.length + ' tracked component(s)</h3>'
+          + '<div class="table-wrap"><table><thead><tr><th>Component</th><th>SPDX</th><th>Status</th><th>Events</th><th>OSI Alternatives</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+      }
+      document.getElementById('run-scan').addEventListener('click', run);
+      document.getElementById('load-sample').addEventListener('click', function(){
+        input.value = 'services:\\n  db:\\n    image: postgres:16\\n  cache:\\n    image: redis:7.4\\n  search:\\n    image: elasticsearch:8.15.0\\n  automation:\\n    image: n8nio/n8n:latest\\n  storage:\\n    image: minio/minio:latest\\n';
+        run();
+      });
+    })();
+  `;
+
+  writeOut(
+    "scan/index.html",
+    layout({
+      title: "Free Local Stack License Scanner — LicenseFlip",
+      description: "Scan package.json or docker-compose.yml locally in your browser to detect relicensed, non-OSI, or risky open-source dependencies.",
+      active: "scan",
+      body: scanBody,
+      extraScript: scanScript
+    })
+  );
+
+  // 4. Sponsor Page (/sponsor/)
+  writeOut(
+    "sponsor/index.html",
+    layout({
+      title: "Sponsor LicenseFlip — Reach DevOps & Self-Hosters",
+      description: "Simple, ad-blocker-friendly weekly sponsorships across LicenseFlip tracker pages and our weekly digest email.",
+      active: "sponsor",
+      body: `
+        <section class="hero" style="padding-bottom:10px;">
+          <h1>Sponsor LicenseFlip</h1>
+          <p class="lead">Reach developers, DevOps engineers, and self-hosters actively evaluating open-source stacks and licensing risk.</p>
+        </section>
+        <div class="grid-2 section">
+          <div class="card">
+            <h3 style="margin-top:0;">Weekly Sponsor Slot — $49 / week</h3>
+            <p class="muted small">Launch pricing while growing our early subscriber base.</p>
+            <ul class="small" style="padding-left:18px;">
+              <li>Clean text-only banner across all tracker &amp; scanner pages (no popups, ad-blocker friendly)</li>
+              <li>One concise mention + link in that week's License Digest email</li>
+              <li>Limited to 1 sponsor per week</li>
+            </ul>
+            <a class="btn btn-primary" href="mailto:${esc(SPONSOR_EMAIL)}?subject=LicenseFlip%20Weekly%20Sponsor">Email ${esc(SPONSOR_EMAIL)}</a>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;">Upcoming Pro Monitoring (Waitlist)</h3>
+            <p class="muted small">Want automated alerts on your own GitHub org repositories?</p>
+            <ul class="small" style="padding-left:18px;">
+              <li><strong>Free:</strong> Public tracker, local browser scanner, weekly digest</li>
+              <li><strong>Pro ($9/mo planned):</strong> Personal watchlist + instant Email/Slack/Webhook alerts</li>
+              <li><strong>Team ($29/mo planned):</strong> Org-wide GitHub App scanning &amp; SPDX/CSV reports</li>
+            </ul>
+          </div>
+        </div>
+      `
+    })
+  );
+
+  // 5. Per-repo pages (/repo/<owner>/<name>/) + SVG badges (/badge/<owner>/<name>.svg)
+  const urls = [`${SITE_URL}/`, `${SITE_URL}/history/`, `${SITE_URL}/scan/`, `${SITE_URL}/sponsor/`];
+
+  for (const r of repoRows) {
+    urls.push(`${SITE_URL}/repo/${r.repo}/`);
+    const badgeColor =
+      r.status.cls === "badge-high" ? "#da3633" :
+      r.status.cls === "badge-med" ? "#9e6a03" :
+      r.status.cls === "badge-ok" ? "#238636" : "#57606a";
+    writeOut(`badge/${r.repo}.svg`, makeSvgBadge("LicenseFlip", r.status.text, badgeColor));
+
+    const badgeMarkdown = `[![LicenseFlip](${SITE_URL}/badge/${r.repo}.svg)](${SITE_URL}/repo/${r.repo}/)`;
+    const altsHtml = r.alts.length
+      ? r.alts.map((a) => `<li>${renderAltLink(a.repo, trackedSet)} (<span class="mono">${esc(a.spdx)}</span>) — ${esc(a.note)}</li>`).join("")
+      : `<li class="muted">No curated replacement listed yet.</li>`;
+
+    const body = `
+      <section class="hero" style="padding-bottom:14px;">
+        <div class="small muted" style="margin-bottom:8px;"><a href="/">← Back to Radar</a> · ${esc(r.category)}</div>
+        <h1>${esc(r.display_name)} <span class="badge ${r.status.cls}" style="vertical-align:middle;font-size:.82rem;">${esc(r.status.text)}</span></h1>
+        <p class="mono muted">${esc(r.repo)} · <a href="https://github.com/${esc(r.repo)}" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a></p>
+      </section>
+      <div class="stats">
+        <div class="stat"><div class="k">Current SPDX</div><div class="v mono" style="font-size:1.1rem;">${esc(r.spdx || "Pending Sync")}</div></div>
+        <div class="stat"><div class="k">Health Score</div><div class="v">${r.health !== null ? `${r.health}/100` : "—"}</div></div>
+        <div class="stat"><div class="k">Commercial Entity</div><div class="v" style="font-size:1rem;">${esc(r.known_commercial_entity || "Community / None")}</div></div>
+        <div class="stat"><div class="k">Last Push</div><div class="v" style="font-size:1rem;">${r.staleDays !== null ? `${r.staleDays}d ago` : "—"}</div></div>
+      </div>
+      <section class="section">
+        <h2>Verified License History</h2>
+        ${r.repoEvents.length ? r.repoEvents.map((e) => renderEventCard(e, trackedSet)).join("\n") : `<div class="card muted">No relicensing or archive events recorded yet for this repository.</div>`}
+      </section>
+      <div class="grid-2 section">
+        <div class="card">
+          <h3 style="margin-top:0;">OSI-Approved Alternatives</h3>
+          <ul class="small" style="padding-left:18px;">${altsHtml}</ul>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">Embed Status Badge</h3>
+          <p class="muted small">Add this badge to a README or internal doc:</p>
+          <pre class="codebox">${esc(badgeMarkdown)}</pre>
+        </div>
+      </div>
+      <section class="section">${subscribeBlock()}</section>
+    `;
+
+    writeOut(
+      `repo/${r.repo}/index.html`,
+      layout({
+        title: `${r.display_name} License Status & Risk — LicenseFlip`,
+        description: `Is ${r.display_name} (${r.repo}) still open source? Current SPDX: ${r.spdx || "pending"}. Track license changes, health score, and OSI-approved alternatives.`,
+        active: "home",
+        body
+      })
+    );
+  }
+
+  // 6. sitemap.xml, robots.txt, feed.xml
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${esc(u)}</loc></url>`).join("\n")}
+</urlset>\n`;
+  writeOut("sitemap.xml", sitemap);
+  writeOut("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+
+  const rssItems = events
+    .slice(0, 20)
+    .map((e) => {
+      const link = e.evidence?.commit_url || e.evidence?.source_url || `${SITE_URL}/repo/${e.repo}/`;
+      const pubDate = new Date(e.evidence?.event_date || e.evidence?.detected_at || Date.now()).toUTCString();
+      return `  <item>
+    <title>${esc(`[${e.risk_level.toUpperCase()}] ${e.repo}: ${e.old_spdx} -> ${e.new_spdx}`)}</title>
+    <link>${esc(link)}</link>
+    <guid isPermaLink="false">${esc(e.event_id)}</guid>
+    <pubDate>${pubDate}</pubDate>
+    <description>${esc(e.summary_en)}</description>
+  </item>`;
+    })
+    .join("\n");
+  writeOut(
+    "feed.xml",
+    `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>LicenseFlip — Open-Source License Change Tracker</title>
+  <link>${esc(SITE_URL)}</link>
+  <description>Git-verified open-source relicensing, source-available shifts, and maintenance alerts.</description>
+${rssItems}
+</channel></rss>\n`
+  );
+
+  console.log(`[05_build_site] Built ${repoRows.length} repo pages, ${repoRows.length} SVG badges, sitemap.xml, and feed.xml into dist/`);
+}
+
+main();

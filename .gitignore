@@ -1,0 +1,10 @@
+node_modules/
+dist/
+reports/*.md
+reports/*.txt
+.env
+.env.local
+.DS_Store
+data/snapshots/previous.json
+data/snapshots/diff_report.json
+.preview.pid

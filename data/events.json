@@ -1,0 +1,218 @@
+[
+  {
+    "event_id": "2025-05-01-redis-agplv3-option",
+    "repo": "redis/redis",
+    "event_type": "license_change",
+    "old_spdx": "RSALv2 / SSPLv1",
+    "new_spdx": "AGPL-3.0 (tri-license option)",
+    "risk_level": "info",
+    "risk_reason": "osi_option_added",
+    "summary_en": "Redis added AGPL-3.0 as a third licensing option alongside RSALv2 and SSPLv1, restoring an OSI-approved option with copyleft obligations.",
+    "alternatives": ["valkey-io/valkey"],
+    "verified": true,
+    "origin": "historical_seed",
+    "evidence": {
+      "event_date": "2025-05-01",
+      "source_url": "https://redis.io/legal/licenses/",
+      "detected_at": "2026-12-28T00:00:00Z"
+    }
+  },
+  {
+    "event_id": "2024-09-01-elasticsearch-agplv3-option",
+    "repo": "elastic/elasticsearch",
+    "event_type": "license_change",
+    "old_spdx": "ELv2 / SSPLv1",
+    "new_spdx": "AGPL-3.0 (tri-license option)",
+    "risk_level": "info",
+    "risk_reason": "osi_option_added",
+    "summary_en": "Elastic added AGPL-3.0 as an alternative license option for Elasticsearch alongside Elastic License v2 and SSPLv1.",
+    "alternatives": ["opensearch-project/OpenSearch"],
+    "verified": true,
+    "origin": "historical_seed",
+    "evidence": {
+      "event_date": "2024-09-01",
+      "source_url": "https://www.elastic.co/licensing/elastic-license",
+      "detected_at": "2026-12-28T00:00:00Z"
+    }
+  },
+  {
+    "event_id": "2024-08-01-cockroachdb-ccl-shift",
+    "repo": "cockroachdb/cockroach",
+    "event_type": "license_change",
+    "old_spdx": "BSL-1.1",
+    "new_spdx": "CockroachDB Software License",
+    "risk_level": "high",
+    "risk_reason": "non_osi_restrictive",
+    "summary_en": "Cockroach Labs moved CockroachDB from BSL 1.1 to its unified enterprise/CCL licensing model with revenue-based and competitive restrictions.",
+    "alternatives": ["postgres/postgres"],
+    "verified": true,
+    "origin": "historical_seed",
+    "evidence": {
+      "event_date": "2024-08-08",
+      "source_url": "https://www.cockroachlabs.com/pricing/",
+      "detected_at": "2026-12-28T00:00:00Z"
+    }
+  },
+  {
+    "event_id": "2024-03-20-redis-rsal-sspl",
+    "repo": "redis/redis",
+    "event_type": "license_change",
+    "old_spdx": "BSD-3-Clause",
+    "new_spdx": "RSALv2 / SSPLv1",
+    "risk_level": "high",
+    "risk_reason": "spdx_to_non_osi",
+    "summary_en": "Starting with Redis 7.4, Redis shifted from permissive BSD-3-Clause to dual source-available licenses (RSALv2 and SSPLv1), prompting the Linux Foundation Valkey fork.",
+    "alternatives": ["valkey-io/valkey"],
+    "verified": true,
+    "origin": "historical_seed",
+    "evidence": {
+      "event_date": "2024-03-20",
+      "source_url": "https://redis.io/legal/licenses/",
+      "detected_at": "2026-12-28T00:00:00Z"
+    }
+  },
+  {
+    "event_id": "2023-11-17-sentry-fsl",
+    "repo": "getsentry/sentry",
+    "event_type": "license_change",
+    "old_spdx": "BSL-1.1",
+    "new_spdx": "FSL-1.1-Apache-2.0",
+    "risk_level": "medium",
+    "risk_reason": "source_available_non_compete",
+    "summary_en": "Sentry transitioned to the Functional Source License (FSL), restricting competing commercial offerings for a rolling 2-year window before converting to Apache-2.0.",
+    "alternatives": ["glitchtip/glitchtip"],
+    "verified": true,
+    "origin": "historical_seed",
+    "evidence": {
+      "event_date": "2023-11-17",
+      "source_url": "https://blog.sentry.io/introducing-the-functional-source-license-freedom-without-free-riding/",
+      "detected_at": "2026-12-28T00:00:00Z"
+    }
+  },
+  {
+    "event_id": "2023-08-10-hashicorp-terraform-bsl",
+    "repo": "hashicorp/terraform",
+    "event_type": "license_change",
+    "old_spdx": "MPL-2.0",
+    "new_spdx": "BSL-1.1",
+    "risk_level": "high",
+    "risk_reason": "spdx_to_non_osi",
+    "summary_en": "HashiCorp announced the shift of Terraform (v1.6+) from MPL-2.0 to BSL 1.1 with a 4-year conversion period, catalyzing the OpenTofu fork.",
+    "alternatives": ["opentofu/opentofu"],
+    "verified": true,
+    "origin": "historical_seed",
+    "evidence": {
+      "event_date": "2023-08-10",
+      "source_url": "https://www.hashicorp.com/license-faq",
+      "detected_at": "2026-12-28T00:00:00Z"
+    }
+  },
+  {
+    "event_id": "2023-08-10-hashicorp-vault-bsl",
+    "repo": "hashicorp/vault",
+    "event_type": "license_change",
+    "old_spdx": "MPL-2.0",
+    "new_spdx": "BSL-1.1",
+    "risk_level": "high",
+    "risk_reason": "spdx_to_non_osi",
+    "summary_en": "HashiCorp shifted Vault alongside Terraform, Consul, and Nomad from MPL-2.0 to BSL 1.1, leading to the OpenBao community fork.",
+    "alternatives": ["openbao/openbao"],
+    "verified": true,
+    "origin": "historical_seed",
+    "evidence": {
+      "event_date": "2023-08-10",
+      "source_url": "https://www.hashicorp.com/license-faq",
+      "detected_at": "2026-12-28T00:00:00Z"
+    }
+  },
+  {
+    "event_id": "2022-03-17-n8n-sustainable-use",
+    "repo": "n8n-io/n8n",
+    "event_type": "license_change",
+    "old_spdx": "Apache-2.0 with Commons Clause",
+    "new_spdx": "Sustainable Use License",
+    "risk_level": "medium",
+    "risk_reason": "fair_code_restriction",
+    "summary_en": "n8n adopted the Sustainable Use License (fair-code), permitting internal business use while restricting commercial resale as a competing product.",
+    "alternatives": ["activepieces/activepieces"],
+    "verified": true,
+    "origin": "historical_seed",
+    "evidence": {
+      "event_date": "2022-03-17",
+      "source_url": "https://docs.n8n.io/sustainable-use-license/",
+      "detected_at": "2026-12-28T00:00:00Z"
+    }
+  },
+  {
+    "event_id": "2021-05-01-minio-agplv3",
+    "repo": "minio/minio",
+    "event_type": "license_change",
+    "old_spdx": "Apache-2.0",
+    "new_spdx": "AGPL-3.0",
+    "risk_level": "medium",
+    "risk_reason": "permissive_to_copyleft",
+    "summary_en": "MinIO moved from permissive Apache-2.0 to strong network copyleft AGPL-3.0, impacting SaaS redistribution and embedding terms.",
+    "alternatives": [],
+    "verified": true,
+    "origin": "historical_seed",
+    "evidence": {
+      "event_date": "2021-05-01",
+      "source_url": "https://github.com/minio/minio/blob/master/LICENSE",
+      "detected_at": "2026-12-28T00:00:00Z"
+    }
+  },
+  {
+    "event_id": "2021-04-20-grafana-agplv3",
+    "repo": "grafana/grafana",
+    "event_type": "license_change",
+    "old_spdx": "Apache-2.0",
+    "new_spdx": "AGPL-3.0",
+    "risk_level": "medium",
+    "risk_reason": "permissive_to_copyleft",
+    "summary_en": "Grafana Labs announced the move from Apache-2.0 to AGPL-3.0 beginning with Grafana 8.0.",
+    "alternatives": ["prometheus/prometheus"],
+    "verified": true,
+    "origin": "historical_seed",
+    "evidence": {
+      "event_date": "2021-04-20",
+      "source_url": "https://grafana.com/licensing/",
+      "detected_at": "2026-12-28T00:00:00Z"
+    }
+  },
+  {
+    "event_id": "2021-01-14-elasticsearch-sspl",
+    "repo": "elastic/elasticsearch",
+    "event_type": "license_change",
+    "old_spdx": "Apache-2.0",
+    "new_spdx": "ELv2 / SSPLv1",
+    "risk_level": "high",
+    "risk_reason": "spdx_to_non_osi",
+    "summary_en": "Elastic moved Elasticsearch from Apache-2.0 to dual Elastic License v2 and SSPLv1 starting with v7.11, sparking the Apache-2.0 OpenSearch fork.",
+    "alternatives": ["opensearch-project/OpenSearch"],
+    "verified": true,
+    "origin": "historical_seed",
+    "evidence": {
+      "event_date": "2021-01-14",
+      "source_url": "https://www.elastic.co/pricing/faq/licensing",
+      "detected_at": "2026-12-28T00:00:00Z"
+    }
+  },
+  {
+    "event_id": "2018-10-16-mongodb-sspl",
+    "repo": "mongodb/mongo",
+    "event_type": "license_change",
+    "old_spdx": "AGPL-3.0",
+    "new_spdx": "SSPL-1.0",
+    "risk_level": "high",
+    "risk_reason": "spdx_to_non_osi",
+    "summary_en": "MongoDB transitioned Community Server (v4.0.4+) from AGPL-3.0 to the non-OSI-approved Server Side Public License (SSPL).",
+    "alternatives": ["postgres/postgres"],
+    "verified": true,
+    "origin": "historical_seed",
+    "evidence": {
+      "event_date": "2018-10-16",
+      "source_url": "https://www.mongodb.com/legal/licensing/server-side-public-license",
+      "detected_at": "2026-12-28T00:00:00Z"
+    }
+  }
+]

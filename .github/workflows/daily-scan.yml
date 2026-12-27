@@ -1,0 +1,53 @@
+name: Daily License Scan (L1 Safe PR Mode)
+
+on:
+  schedule:
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Fetch GitHub license snapshots (read-only API)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run fetch
+
+      - name: Run deterministic diff & circuit breaker
+        run: npm run diff
+
+      - name: Optional bounded LLM summary (only if OPENAI_API_KEY is set & diffs exist)
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: npm run summarize
+
+      - name: Verify static site builds cleanly
+        run: npm run build
+
+      - name: Open PR for data updates only (L1 human review)
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: bot/daily-license-scan
+          delete-branch: true
+          title: "chore(data): daily license snapshot update"
+          body: |
+            Automated read-only scan from the GitHub API.
+            Review any newly appended items in `data/events.json` and click each `commit_url` before merging.
+          commit-message: "chore(data): update snapshots and verified events"
+          add-paths: |
+            data/snapshots/latest.json
+            data/events.json

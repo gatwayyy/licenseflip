@@ -1,0 +1,37 @@
+{
+  "hashicorp/terraform": [
+    { "repo": "opentofu/opentofu", "spdx": "MPL-2.0", "note": "Linux Foundation community fork compatible with Terraform workflows." }
+  ],
+  "hashicorp/vault": [
+    { "repo": "openbao/openbao", "spdx": "MPL-2.0", "note": "Linux Foundation open-source fork of Vault." }
+  ],
+  "elastic/elasticsearch": [
+    { "repo": "opensearch-project/OpenSearch", "spdx": "Apache-2.0", "note": "Apache-2.0 licensed search and analytics engine fork." },
+    { "repo": "meilisearch/meilisearch", "spdx": "MIT", "note": "Lightweight alternative for app-facing full-text search." }
+  ],
+  "redis/redis": [
+    { "repo": "valkey-io/valkey", "spdx": "BSD-3-Clause", "note": "Linux Foundation fork continuing Redis under BSD-3-Clause." }
+  ],
+  "mongodb/mongo": [
+    { "repo": "postgres/postgres", "spdx": "PostgreSQL", "note": "Permissive relational + JSONB document engine." }
+  ],
+  "cockroachdb/cockroach": [
+    { "repo": "postgres/postgres", "spdx": "PostgreSQL", "note": "Permissive standard when distributed SQL is not required." }
+  ],
+  "n8n-io/n8n": [
+    { "repo": "activepieces/activepieces", "spdx": "MIT", "note": "MIT core workflow automation alternative (verify enterprise features)." }
+  ],
+  "getsentry/sentry": [
+    { "repo": "glitchtip/glitchtip", "spdx": "MIT", "note": "Open-source error tracking compatible with Sentry SDKs." }
+  ],
+  "directus/directus": [
+    { "repo": "supabase/supabase", "spdx": "Apache-2.0", "note": "Apache-2.0 backend platform with Postgres admin APIs." },
+    { "repo": "pocketbase/pocketbase", "spdx": "MIT", "note": "Single-binary MIT backend alternative for smaller workloads." }
+  ],
+  "grafana/grafana": [
+    { "repo": "prometheus/prometheus", "spdx": "Apache-2.0", "note": "Apache-2.0 metrics collection and basic graphing stack." }
+  ],
+  "minio/minio": [
+    { "repo": "rustfs/rustfs", "spdx": "Apache-2.0", "note": "Verify maturity before production use; check Apache-2.0 object storage options." }
+  ]
+}

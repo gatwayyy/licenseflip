@@ -1,0 +1,18 @@
+{
+  "name": "licenseflip",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency, Git-verified tracker for open-source license changes and self-hosted maintenance risks.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "fetch": "node scripts/01_fetch.mjs",
+    "diff": "node scripts/02_diff_verify.mjs",
+    "summarize": "node scripts/03_summarize.mjs",
+    "digest": "node scripts/04_build_digest.mjs",
+    "build": "node scripts/05_build_site.mjs",
+    "pipeline": "npm run fetch && npm run diff && npm run summarize && npm run build"
+  }
+}
