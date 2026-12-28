@@ -26,6 +26,13 @@ function slugRepo(repo) {
   return repo.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
+function makeRepoEvidence(curr) {
+  return {
+    source_url: curr.html_url || `https://github.com/${curr.repo}`,
+    detected_at: curr.fetched_at
+  };
+}
+
 function makeEvidence(curr) {
   const commitUrl = curr.latest_license_commit_url;
   const commitSha = curr.latest_license_commit_sha;
@@ -79,12 +86,7 @@ function main() {
           alternatives: altRepos,
           verified: true,
           origin: "live_github_api",
-          evidence: {
-            commit_sha: curr.latest_license_commit_sha || "0000000",
-            commit_url: curr.latest_license_commit_url || curr.html_url,
-            source_url: curr.html_url,
-            detected_at: curr.fetched_at
-          }
+          evidence: makeRepoEvidence(curr)
         });
       }
       continue;
@@ -147,7 +149,7 @@ function main() {
         alternatives: altRepos,
         verified: true,
         origin: "live_github_api",
-        evidence: makeEvidence(curr)
+        evidence: makeRepoEvidence(curr)
       });
     }
 
@@ -167,7 +169,7 @@ function main() {
         alternatives: altRepos,
         verified: true,
         origin: "live_github_api",
-        evidence: makeEvidence(curr)
+        evidence: makeRepoEvidence(curr)
       });
     }
   }
@@ -211,7 +213,10 @@ function main() {
   }
 
   if (rejected.length > 0) {
-    console.warn(`[02_diff] Rejected ${rejected.length} event(s) failing strict evidence validation.`);
+    console.warn(`[02_diff] Rejected ${rejected.length} event(s) failing strict evidence validation:`);
+    for (const r of rejected) {
+      console.warn(`  - ${r.event_id}: ${r.errors.join("; ")}`);
+    }
   }
 }
 

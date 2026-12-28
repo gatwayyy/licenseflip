@@ -50,8 +50,12 @@ function main() {
     lines.push(`## ${recent.length} Verified Change(s) Detected`, "");
     for (const evt of recent) {
       const link = evt.evidence?.commit_url || evt.evidence?.source_url;
+      const transition =
+        evt.event_type === "repo_archived"
+          ? `status: archived (SPDX: \`${evt.new_spdx}\`)`
+          : `\`${evt.old_spdx}\` → \`${evt.new_spdx}\``;
       lines.push(
-        `- **[${evt.risk_level.toUpperCase()}] ${evt.repo}** — ${evt.event_type} (\`${evt.old_spdx}\` → \`${evt.new_spdx}\`)`,
+        `- **[${evt.risk_level.toUpperCase()}] ${evt.repo}** — ${evt.event_type} (${transition})`,
         `  - ${evt.summary_en}`,
         `  - Evidence: ${link}`
       );

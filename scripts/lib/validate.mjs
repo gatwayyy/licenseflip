@@ -36,11 +36,19 @@ export function validateEventRecord(evt) {
       errors.push(`Evidence must include a valid HTTPS commit_url or source_url (got: ${evidenceUrl})`);
     }
     if (evt.origin !== "historical_seed") {
-      if (!evt.evidence.commit_url || !evt.evidence.commit_url.startsWith(`https://github.com/${evt.repo}/`)) {
-        errors.push(`Live event commit_url must point to https://github.com/${evt.repo}/`);
-      }
-      if (!evt.evidence.commit_sha || !/^[a-f0-9]{7,40}$/i.test(evt.evidence.commit_sha)) {
-        errors.push("Live event must include valid commit_sha");
+      const repoUrl = `https://github.com/${evt.repo}`;
+      if (evt.event_type === "repo_archived" || evt.event_type === "stale_180d") {
+        const src = evt.evidence.source_url || evt.evidence.commit_url || "";
+        if (src !== repoUrl && !src.startsWith(`${repoUrl}/`)) {
+          errors.push(`Status event source_url must point to ${repoUrl}`);
+        }
+      } else {
+        if (!evt.evidence.commit_url || !evt.evidence.commit_url.startsWith(`${repoUrl}/`)) {
+          errors.push(`License event commit_url must point to ${repoUrl}/`);
+        }
+        if (!evt.evidence.commit_sha || !/^[a-f0-9]{7,40}$/i.test(evt.evidence.commit_sha)) {
+          errors.push("License event must include valid commit_sha");
+        }
       }
     }
   }
