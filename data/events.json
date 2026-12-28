@@ -1,5 +1,83 @@
 [
   {
+    "event_id": "2026-12-28-minio-minio-archived",
+    "repo": "minio/minio",
+    "event_type": "repo_archived",
+    "old_spdx": "AGPL-3.0",
+    "new_spdx": "AGPL-3.0",
+    "risk_level": "high",
+    "risk_reason": "archived",
+    "summary_en": "MinIO is marked archived (read-only) on GitHub.",
+    "alternatives": [
+      "rustfs/rustfs"
+    ],
+    "verified": true,
+    "origin": "live_github_api",
+    "evidence": {
+      "commit_sha": "069432566fcfac1f1053677cc925ddafd750730a",
+      "commit_url": "https://github.com/minio/minio/commit/069432566fcfac1f1053677cc925ddafd750730a",
+      "source_url": "https://github.com/minio/minio",
+      "detected_at": "2026-12-28T02:12:07.935Z"
+    }
+  },
+  {
+    "event_id": "2026-12-28-pocketbase-pocketbase-archived",
+    "repo": "pocketbase/pocketbase",
+    "event_type": "repo_archived",
+    "old_spdx": "MIT",
+    "new_spdx": "MIT",
+    "risk_level": "high",
+    "risk_reason": "archived",
+    "summary_en": "PocketBase is marked archived (read-only) on GitHub.",
+    "alternatives": [],
+    "verified": true,
+    "origin": "live_github_api",
+    "evidence": {
+      "commit_sha": "9b880f5ab49c174ca65196d4ae2e9620a74de12b",
+      "commit_url": "https://github.com/pocketbase/pocketbase/commit/9b880f5ab49c174ca65196d4ae2e9620a74de12b",
+      "source_url": "https://github.com/pocketbase/pocketbase",
+      "detected_at": "2026-12-28T02:12:20.331Z"
+    }
+  },
+  {
+    "event_id": "2026-12-28-hashicorp-boundary-archived",
+    "repo": "hashicorp/boundary",
+    "event_type": "repo_archived",
+    "old_spdx": "NOASSERTION",
+    "new_spdx": "NOASSERTION",
+    "risk_level": "high",
+    "risk_reason": "archived",
+    "summary_en": "Boundary is marked archived (read-only) on GitHub.",
+    "alternatives": [],
+    "verified": true,
+    "origin": "live_github_api",
+    "evidence": {
+      "commit_sha": "a18daf683bc0b22d0e4f09f682de63179b6c556f",
+      "commit_url": "https://github.com/hashicorp/boundary/commit/a18daf683bc0b22d0e4f09f682de63179b6c556f",
+      "source_url": "https://github.com/hashicorp/boundary",
+      "detected_at": "2026-12-28T02:12:41.635Z"
+    }
+  },
+  {
+    "event_id": "2026-12-28-flowiseai-flowise-archived",
+    "repo": "FlowiseAI/Flowise",
+    "event_type": "repo_archived",
+    "old_spdx": "NOASSERTION",
+    "new_spdx": "NOASSERTION",
+    "risk_level": "high",
+    "risk_reason": "archived",
+    "summary_en": "Flowise is marked archived (read-only) on GitHub.",
+    "alternatives": [],
+    "verified": true,
+    "origin": "live_github_api",
+    "evidence": {
+      "commit_sha": "5a37227d14dbe34234aa1cca97bc12092e0dbcd6",
+      "commit_url": "https://github.com/FlowiseAI/Flowise/commit/5a37227d14dbe34234aa1cca97bc12092e0dbcd6",
+      "source_url": "https://github.com/FlowiseAI/Flowise",
+      "detected_at": "2026-12-28T02:13:19.037Z"
+    }
+  },
+  {
     "event_id": "2025-05-01-redis-agplv3-option",
     "repo": "redis/redis",
     "event_type": "license_change",
@@ -8,7 +86,9 @@
     "risk_level": "info",
     "risk_reason": "osi_option_added",
     "summary_en": "Redis added AGPL-3.0 as a third licensing option alongside RSALv2 and SSPLv1, restoring an OSI-approved option with copyleft obligations.",
-    "alternatives": ["valkey-io/valkey"],
+    "alternatives": [
+      "valkey-io/valkey"
+    ],
     "verified": true,
     "origin": "historical_seed",
     "evidence": {
@@ -26,7 +106,9 @@
     "risk_level": "info",
     "risk_reason": "osi_option_added",
     "summary_en": "Elastic added AGPL-3.0 as an alternative license option for Elasticsearch alongside Elastic License v2 and SSPLv1.",
-    "alternatives": ["opensearch-project/OpenSearch"],
+    "alternatives": [
+      "opensearch-project/OpenSearch"
+    ],
     "verified": true,
     "origin": "historical_seed",
     "evidence": {
@@ -44,7 +126,9 @@
     "risk_level": "high",
     "risk_reason": "non_osi_restrictive",
     "summary_en": "Cockroach Labs moved CockroachDB from BSL 1.1 to its unified enterprise/CCL licensing model with revenue-based and competitive restrictions.",
-    "alternatives": ["postgres/postgres"],
+    "alternatives": [
+      "postgres/postgres"
+    ],
     "verified": true,
     "origin": "historical_seed",
     "evidence": {
@@ -62,7 +146,9 @@
     "risk_level": "high",
     "risk_reason": "spdx_to_non_osi",
     "summary_en": "Starting with Redis 7.4, Redis shifted from permissive BSD-3-Clause to dual source-available licenses (RSALv2 and SSPLv1), prompting the Linux Foundation Valkey fork.",
-    "alternatives": ["valkey-io/valkey"],
+    "alternatives": [
+      "valkey-io/valkey"
+    ],
     "verified": true,
     "origin": "historical_seed",
     "evidence": {
@@ -80,7 +166,9 @@
     "risk_level": "medium",
     "risk_reason": "source_available_non_compete",
     "summary_en": "Sentry transitioned to the Functional Source License (FSL), restricting competing commercial offerings for a rolling 2-year window before converting to Apache-2.0.",
-    "alternatives": ["glitchtip/glitchtip"],
+    "alternatives": [
+      "glitchtip/glitchtip"
+    ],
     "verified": true,
     "origin": "historical_seed",
     "evidence": {
@@ -98,7 +186,9 @@
     "risk_level": "high",
     "risk_reason": "spdx_to_non_osi",
     "summary_en": "HashiCorp announced the shift of Terraform (v1.6+) from MPL-2.0 to BSL 1.1 with a 4-year conversion period, catalyzing the OpenTofu fork.",
-    "alternatives": ["opentofu/opentofu"],
+    "alternatives": [
+      "opentofu/opentofu"
+    ],
     "verified": true,
     "origin": "historical_seed",
     "evidence": {
@@ -116,7 +206,9 @@
     "risk_level": "high",
     "risk_reason": "spdx_to_non_osi",
     "summary_en": "HashiCorp shifted Vault alongside Terraform, Consul, and Nomad from MPL-2.0 to BSL 1.1, leading to the OpenBao community fork.",
-    "alternatives": ["openbao/openbao"],
+    "alternatives": [
+      "openbao/openbao"
+    ],
     "verified": true,
     "origin": "historical_seed",
     "evidence": {
@@ -134,7 +226,9 @@
     "risk_level": "medium",
     "risk_reason": "fair_code_restriction",
     "summary_en": "n8n adopted the Sustainable Use License (fair-code), permitting internal business use while restricting commercial resale as a competing product.",
-    "alternatives": ["activepieces/activepieces"],
+    "alternatives": [
+      "activepieces/activepieces"
+    ],
     "verified": true,
     "origin": "historical_seed",
     "evidence": {
@@ -170,7 +264,9 @@
     "risk_level": "medium",
     "risk_reason": "permissive_to_copyleft",
     "summary_en": "Grafana Labs announced the move from Apache-2.0 to AGPL-3.0 beginning with Grafana 8.0.",
-    "alternatives": ["prometheus/prometheus"],
+    "alternatives": [
+      "prometheus/prometheus"
+    ],
     "verified": true,
     "origin": "historical_seed",
     "evidence": {
@@ -188,7 +284,9 @@
     "risk_level": "high",
     "risk_reason": "spdx_to_non_osi",
     "summary_en": "Elastic moved Elasticsearch from Apache-2.0 to dual Elastic License v2 and SSPLv1 starting with v7.11, sparking the Apache-2.0 OpenSearch fork.",
-    "alternatives": ["opensearch-project/OpenSearch"],
+    "alternatives": [
+      "opensearch-project/OpenSearch"
+    ],
     "verified": true,
     "origin": "historical_seed",
     "evidence": {
@@ -206,7 +304,9 @@
     "risk_level": "high",
     "risk_reason": "spdx_to_non_osi",
     "summary_en": "MongoDB transitioned Community Server (v4.0.4+) from AGPL-3.0 to the non-OSI-approved Server Side Public License (SSPL).",
-    "alternatives": ["postgres/postgres"],
+    "alternatives": [
+      "postgres/postgres"
+    ],
     "verified": true,
     "origin": "historical_seed",
     "evidence": {
