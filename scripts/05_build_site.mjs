@@ -213,11 +213,17 @@ function renderEventCard(evt, trackedSet) {
   const altHtml = evt.alternatives?.length
     ? `<span class="muted small">· Alt: ${evt.alternatives.map((a) => renderAltLink(a, trackedSet)).join(", ")}</span>`
     : "";
+  const metaLabel =
+    evt.event_type === "repo_archived"
+      ? `Archived (SPDX: ${evt.new_spdx || "?"})`
+      : evt.event_type === "stale_180d"
+        ? `Inactive 180d+ (SPDX: ${evt.new_spdx || "?"})`
+        : `${evt.old_spdx || "?"} → ${evt.new_spdx || "?"}`;
   return `<article class="card">
     <div class="event-meta">
       <span class="badge ${badgeClass(evt.risk_level)}">${esc(evt.risk_level.toUpperCase())}</span>
       <a class="mono" href="/repo/${esc(evt.repo)}/"><strong>${esc(evt.repo)}</strong></a>
-      <span class="muted mono small">${esc(evt.old_spdx || "?")} → ${esc(evt.new_spdx || "?")}</span>
+      <span class="muted mono small">${esc(metaLabel)}</span>
       <span class="muted small">${esc(dateStr)}</span>
     </div>
     <p style="margin:6px 0 8px;">${esc(evt.summary_en)}</p>

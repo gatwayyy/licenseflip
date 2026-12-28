@@ -7,15 +7,13 @@
     "new_spdx": "AGPL-3.0",
     "risk_level": "high",
     "risk_reason": "archived",
-    "summary_en": "MinIO is marked archived (read-only) on GitHub.",
+    "summary_en": "MinIO is marked archived (read-only) on GitHub (observed on baseline sync).",
     "alternatives": [
       "rustfs/rustfs"
     ],
     "verified": true,
     "origin": "live_github_api",
     "evidence": {
-      "commit_sha": "069432566fcfac1f1053677cc925ddafd750730a",
-      "commit_url": "https://github.com/minio/minio/commit/069432566fcfac1f1053677cc925ddafd750730a",
       "source_url": "https://github.com/minio/minio",
       "detected_at": "2026-12-28T02:12:07.935Z"
     }
@@ -28,15 +26,32 @@
     "new_spdx": "MIT",
     "risk_level": "high",
     "risk_reason": "archived",
-    "summary_en": "PocketBase is marked archived (read-only) on GitHub.",
+    "summary_en": "PocketBase is marked archived (read-only) on GitHub (observed on baseline sync).",
     "alternatives": [],
     "verified": true,
     "origin": "live_github_api",
     "evidence": {
-      "commit_sha": "9b880f5ab49c174ca65196d4ae2e9620a74de12b",
-      "commit_url": "https://github.com/pocketbase/pocketbase/commit/9b880f5ab49c174ca65196d4ae2e9620a74de12b",
       "source_url": "https://github.com/pocketbase/pocketbase",
       "detected_at": "2026-12-28T02:12:20.331Z"
+    }
+  },
+  {
+    "event_id": "2026-12-28-redpanda-data-redpanda-archived",
+    "repo": "redpanda-data/redpanda",
+    "event_type": "repo_archived",
+    "old_spdx": "NONE",
+    "new_spdx": "NONE",
+    "risk_level": "high",
+    "risk_reason": "archived",
+    "summary_en": "Redpanda is marked archived (read-only) on GitHub (observed on baseline sync).",
+    "alternatives": [
+      "apache/kafka"
+    ],
+    "verified": true,
+    "origin": "live_github_api",
+    "evidence": {
+      "source_url": "https://github.com/redpanda-data/redpanda",
+      "detected_at": "2026-12-28T02:12:37.619Z"
     }
   },
   {
@@ -47,13 +62,11 @@
     "new_spdx": "NOASSERTION",
     "risk_level": "high",
     "risk_reason": "archived",
-    "summary_en": "Boundary is marked archived (read-only) on GitHub.",
+    "summary_en": "Boundary is marked archived (read-only) on GitHub (observed on baseline sync).",
     "alternatives": [],
     "verified": true,
     "origin": "live_github_api",
     "evidence": {
-      "commit_sha": "a18daf683bc0b22d0e4f09f682de63179b6c556f",
-      "commit_url": "https://github.com/hashicorp/boundary/commit/a18daf683bc0b22d0e4f09f682de63179b6c556f",
       "source_url": "https://github.com/hashicorp/boundary",
       "detected_at": "2026-12-28T02:12:41.635Z"
     }
@@ -66,13 +79,11 @@
     "new_spdx": "NOASSERTION",
     "risk_level": "high",
     "risk_reason": "archived",
-    "summary_en": "Flowise is marked archived (read-only) on GitHub.",
+    "summary_en": "Flowise is marked archived (read-only) on GitHub (observed on baseline sync).",
     "alternatives": [],
     "verified": true,
     "origin": "live_github_api",
     "evidence": {
-      "commit_sha": "5a37227d14dbe34234aa1cca97bc12092e0dbcd6",
-      "commit_url": "https://github.com/FlowiseAI/Flowise/commit/5a37227d14dbe34234aa1cca97bc12092e0dbcd6",
       "source_url": "https://github.com/FlowiseAI/Flowise",
       "detected_at": "2026-12-28T02:13:19.037Z"
     }
