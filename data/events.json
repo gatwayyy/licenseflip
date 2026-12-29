@@ -177,9 +177,7 @@
     "risk_level": "medium",
     "risk_reason": "source_available_non_compete",
     "summary_en": "Sentry transitioned to the Functional Source License (FSL), restricting competing commercial offerings for a rolling 2-year window before converting to Apache-2.0.",
-    "alternatives": [
-      "glitchtip/glitchtip"
-    ],
+    "alternatives": [],
     "verified": true,
     "origin": "historical_seed",
     "evidence": {

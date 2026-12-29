@@ -765,25 +765,6 @@
       "html_url": "https://github.com/langgenius/dify",
       "fetched_at": "2026-12-28T02:12:24.881Z"
     },
-    "glitchtip/glitchtip": {
-      "repo": "GlitchTip/GlitchTip",
-      "display_name": "GlitchTip",
-      "category": "devtool",
-      "spdx_id": "NONE",
-      "license_name": null,
-      "license_file_path": null,
-      "license_blob_sha": null,
-      "latest_license_commit_sha": null,
-      "latest_license_commit_url": null,
-      "latest_license_commit_date": null,
-      "archived": false,
-      "stars": 4,
-      "open_issues": 0,
-      "pushed_at": "2022-08-21T03:44:47Z",
-      "default_branch": "master",
-      "html_url": "https://github.com/GlitchTip/GlitchTip",
-      "fetched_at": "2026-12-28T02:12:25.451Z"
-    },
     "activepieces/activepieces": {
       "repo": "activepieces/activepieces",
       "display_name": "Activepieces",
@@ -1904,6 +1885,25 @@
       "default_branch": "master",
       "html_url": "https://github.com/Comfy-Org/ComfyUI",
       "fetched_at": "2026-12-28T02:13:19.882Z"
+    },
+    "open-telemetry/opentelemetry-collector": {
+      "repo": "open-telemetry/opentelemetry-collector",
+      "display_name": "OpenTelemetry Collector",
+      "category": "devtool",
+      "spdx_id": "Apache-2.0",
+      "license_name": "Apache License 2.0",
+      "license_file_path": "LICENSE",
+      "license_blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "latest_license_commit_sha": "fd154a382a425d8f5419bd1a3d22c838c7efdabe",
+      "latest_license_commit_url": "https://github.com/open-telemetry/opentelemetry-collector/commit/fd154a382a425d8f5419bd1a3d22c838c7efdabe",
+      "latest_license_commit_date": "2018-06-05T08:09:00Z",
+      "archived": false,
+      "stars": 7933,
+      "open_issues": 768,
+      "pushed_at": "2026-12-29T00:16:58Z",
+      "default_branch": "main",
+      "html_url": "https://github.com/open-telemetry/opentelemetry-collector",
+      "fetched_at": "2026-12-29T01:48:08.781Z"
     }
   }
 }

@@ -22,7 +22,7 @@
     { "repo": "activepieces/activepieces", "spdx": "MIT", "note": "MIT core workflow automation alternative (verify enterprise features)." }
   ],
   "getsentry/sentry": [
-    { "repo": "glitchtip/glitchtip", "spdx": "MIT", "note": "Open-source error tracking compatible with Sentry SDKs." }
+    { "repo": "open-telemetry/opentelemetry-collector", "spdx": "Apache-2.0", "note": "Vendor-neutral CNCF telemetry pipeline (for pure error-tracking UI, see GlitchTip on GitLab)." }
   ],
   "directus/directus": [
     { "repo": "supabase/supabase", "spdx": "Apache-2.0", "note": "Apache-2.0 backend platform with Postgres admin APIs." },

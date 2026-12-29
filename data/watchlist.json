@@ -39,7 +39,7 @@
   { "repo": "ollama/ollama", "display_name": "Ollama", "category": "ai", "priority": "tier1", "known_commercial_entity": "Ollama Inc.", "docker_aliases": ["ollama/ollama"], "npm_aliases": ["ollama"] },
   { "repo": "vllm-project/vllm", "display_name": "vLLM", "category": "ai", "priority": "tier1", "known_commercial_entity": null, "docker_aliases": ["vllm/vllm-openai"], "npm_aliases": [] },
   { "repo": "langgenius/dify", "display_name": "Dify", "category": "ai", "priority": "tier1", "known_commercial_entity": "LangGenius", "docker_aliases": ["langgenius/dify-api", "langgenius/dify-web"], "npm_aliases": [] },
-  { "repo": "glitchtip/glitchtip", "display_name": "GlitchTip", "category": "devtool", "priority": "tier2", "known_commercial_entity": "GlitchTip", "docker_aliases": ["glitchtip/glitchtip"], "npm_aliases": [] },
+  { "repo": "open-telemetry/opentelemetry-collector", "display_name": "OpenTelemetry Collector", "category": "devtool", "priority": "tier1", "known_commercial_entity": "CNCF", "docker_aliases": ["otel/opentelemetry-collector"], "npm_aliases": [] },
   { "repo": "activepieces/activepieces", "display_name": "Activepieces", "category": "automation", "priority": "tier2", "known_commercial_entity": "Activepieces Inc.", "docker_aliases": ["activepieces/activepieces"], "npm_aliases": [] },
   { "repo": "rustfs/rustfs", "display_name": "RustFS", "category": "infra", "priority": "tier2", "known_commercial_entity": null, "docker_aliases": ["rustfs/rustfs"], "npm_aliases": [] },
   { "repo": "MariaDB/server", "display_name": "MariaDB", "category": "database", "priority": "tier1", "known_commercial_entity": "MariaDB Foundation", "docker_aliases": ["mariadb"], "npm_aliases": ["mariadb"] },
