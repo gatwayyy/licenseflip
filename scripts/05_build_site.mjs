@@ -8,8 +8,15 @@ import { classifySpdx, computeHealthScore, daysSince } from "./lib/risk.mjs";
 const ROOT = path.resolve(import.meta.dirname, "..");
 const DIST = path.join(ROOT, "dist");
 const SITE_URL = (process.env.SITE_URL || "https://licenseflip.dev").replace(/\/$/, "");
+const RAW_BASE = (process.env.BASE_PATH || "").trim();
+const BASE_PATH = RAW_BASE && RAW_BASE !== "/" ? `/${RAW_BASE.replace(/^\/+|\/+$/g, "")}` : "";
 const SPONSOR_EMAIL = process.env.SPONSOR_EMAIL || "sponsors@licenseflip.dev";
 const SUBSCRIBE_ACTION = process.env.SUBSCRIBE_ACTION || ""; // e.g. Beehiiv/Buttondown form URL
+
+function urlPath(p) {
+  const normalized = p.startsWith("/") ? p : `/${p}`;
+  return `${BASE_PATH}${normalized}`;
+}
 
 function readJson(p, fallback) {
   if (!fs.existsSync(p)) return fallback;
@@ -137,10 +144,10 @@ pre.codebox { background: var(--bg); border: 1px solid var(--border); border-rad
 
 function layout({ title, description, active, body, extraScript = "" }) {
   const nav = [
-    { href: "/", label: "Radar", id: "home" },
-    { href: "/history/", label: "History", id: "history" },
-    { href: "/scan/", label: "Free Scanner", id: "scan" },
-    { href: "/sponsor/", label: "Sponsor", id: "sponsor" }
+    { href: urlPath("/"), label: "Radar", id: "home" },
+    { href: urlPath("/history/"), label: "History", id: "history" },
+    { href: urlPath("/scan/"), label: "Free Scanner", id: "scan" },
+    { href: urlPath("/sponsor/"), label: "Sponsor", id: "sponsor" }
   ];
   return `<!doctype html>
 <html lang="en">
@@ -149,16 +156,16 @@ function layout({ title, description, active, body, extraScript = "" }) {
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
-  <link rel="alternate" type="application/rss+xml" title="LicenseFlip RSS" href="/feed.xml" />
-  <link rel="stylesheet" href="/assets/style.css" />
+  <link rel="alternate" type="application/rss+xml" title="LicenseFlip RSS" href="${urlPath("/feed.xml")}" />
+  <link rel="stylesheet" href="${urlPath("/assets/style.css")}" />
 </head>
 <body>
   <div class="sponsor-strip">
-    Weekly sponsor slot open ($49/wk launch rate) — reach devs checking OSS stack risk. <a href="/sponsor/">Reserve this slot →</a>
+    Weekly sponsor slot open ($49/wk launch rate) — reach devs checking OSS stack risk. <a href="${urlPath("/sponsor/")}">Reserve this slot →</a>
   </div>
   <header class="nav">
     <div class="wrap nav-inner">
-      <a class="brand" href="/"><span class="brand-dot"></span>LicenseFlip</a>
+      <a class="brand" href="${urlPath("/")}"><span class="brand-dot"></span>LicenseFlip</a>
       <nav class="nav-links">
         ${nav.map((n) => `<a href="${n.href}" class="${active === n.id ? "active" : ""}">${n.label}</a>`).join("")}
       </nav>
@@ -170,7 +177,7 @@ function layout({ title, description, active, body, extraScript = "" }) {
   <footer>
     <div class="wrap">
       <p><strong>LicenseFlip</strong> — Git-verified open-source license change &amp; maintenance tracker. Informational data only; not legal advice.</p>
-      <p class="small">Zero server uploads for the stack scanner. <a href="/feed.xml">RSS Feed</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/sponsor/">Sponsor</a></p>
+      <p class="small">Zero server uploads for the stack scanner. <a href="${urlPath("/feed.xml")}">RSS Feed</a> · <a href="${urlPath("/sitemap.xml")}">Sitemap</a> · <a href="${urlPath("/sponsor/")}">Sponsor</a></p>
     </div>
   </footer>
   ${extraScript ? `<script>${extraScript}</script>` : ""}
@@ -194,15 +201,15 @@ function subscribeBlock() {
   return `<div class="subscribe-box" id="alerts">
     <div>
       <strong>Weekly License-Flip Digest (Free)</strong>
-      <div class="muted small">Subscribe via <a href="/feed.xml">RSS Feed</a> today, or set <code>SUBSCRIBE_ACTION</code> to connect Beehiiv/Buttondown before launch.</div>
+      <div class="muted small">Subscribe via <a href="${urlPath("/feed.xml")}">RSS Feed</a> today, or set <code>SUBSCRIBE_ACTION</code> to connect Beehiiv/Buttondown before launch.</div>
     </div>
-    <a class="btn btn-primary" href="/feed.xml">Follow RSS Feed</a>
+    <a class="btn btn-primary" href="${urlPath("/feed.xml")}">Follow RSS Feed</a>
   </div>`;
 }
 
 function renderAltLink(repoName, trackedSet) {
   if (trackedSet && trackedSet.has(repoName)) {
-    return `<a href="/repo/${esc(repoName)}/">${esc(repoName)}</a>`;
+    return `<a href="${urlPath(`/repo/${esc(repoName)}/`)}">${esc(repoName)}</a>`;
   }
   return `<a href="https://github.com/${esc(repoName)}" target="_blank" rel="noopener noreferrer">${esc(repoName)} ↗</a>`;
 }
@@ -222,7 +229,7 @@ function renderEventCard(evt, trackedSet) {
   return `<article class="card">
     <div class="event-meta">
       <span class="badge ${badgeClass(evt.risk_level)}">${esc(evt.risk_level.toUpperCase())}</span>
-      <a class="mono" href="/repo/${esc(evt.repo)}/"><strong>${esc(evt.repo)}</strong></a>
+      <a class="mono" href="${urlPath(`/repo/${esc(evt.repo)}/`)}"><strong>${esc(evt.repo)}</strong></a>
       <span class="muted mono small">${esc(metaLabel)}</span>
       <span class="muted small">${esc(dateStr)}</span>
     </div>
@@ -276,7 +283,7 @@ function main() {
     .map((r) => {
       const searchBlob = `${r.repo} ${r.display_name} ${r.category} ${r.spdx || ""} ${r.status.text}`.toLowerCase();
       return `<tr data-search="${esc(searchBlob)}" data-cat="${esc(r.category)}" data-status="${esc(r.status.text)}">
-        <td><a href="/repo/${esc(r.repo)}/"><strong>${esc(r.display_name)}</strong></a><div class="mono muted small">${esc(r.repo)}</div></td>
+        <td><a href="${urlPath(`/repo/${esc(r.repo)}/`)}"><strong>${esc(r.display_name)}</strong></a><div class="mono muted small">${esc(r.repo)}</div></td>
         <td><span class="badge badge-info">${esc(r.category)}</span></td>
         <td class="mono small">${esc(r.spdx || "Syncing")}</td>
         <td><span class="badge ${r.status.cls}">${esc(r.status.text)}</span></td>
@@ -291,8 +298,8 @@ function main() {
       <h1>Never get blindsided by an open-source license change.</h1>
       <p class="lead">Git-verified monitoring of relicensing events, BSL/SSPL/FSL shifts, and archived self-hosted repositories — powered by the official GitHub API.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="/scan/">Scan Your Stack Free →</a>
-        <a class="btn" href="/history/">View Classic Relicensing Timeline</a>
+        <a class="btn btn-primary" href="${urlPath("/scan/")}">Scan Your Stack Free →</a>
+        <a class="btn" href="${urlPath("/history/")}">View Classic Relicensing Timeline</a>
       </div>
       ${subscribeBlock()}
       <div class="stats">
@@ -306,7 +313,7 @@ function main() {
     <section class="section">
       <div class="section-head">
         <h2>Latest Verified License Shifts</h2>
-        <a href="/history/">Full timeline →</a>
+        <a href="${urlPath("/history/")}">Full timeline →</a>
       </div>
       ${events.slice(0, 5).map((e) => renderEventCard(e, trackedSet)).join("\n")}
     </section>
@@ -430,6 +437,7 @@ function main() {
 
   const scanScript = `
     (function(){
+      var BASE = ${JSON.stringify(BASE_PATH)};
       var INDEX = ${JSON.stringify(scanIndex)};
       var input = document.getElementById('stack-input');
       var out = document.getElementById('scan-results');
@@ -457,11 +465,11 @@ function main() {
         var rows = hits.map(function(h){
           var altText = h.alts.length ? h.alts.map(function(a){
             var link = a.tracked
-              ? '<a href="/repo/' + escHtml(a.repo) + '/">' + escHtml(a.repo) + '</a>'
+              ? '<a href="' + BASE + '/repo/' + escHtml(a.repo) + '/">' + escHtml(a.repo) + '</a>'
               : '<a href="https://github.com/' + escHtml(a.repo) + '" target="_blank" rel="noopener noreferrer">' + escHtml(a.repo) + ' ↗</a>';
             return link + ' (' + escHtml(a.spdx) + ')';
           }).join(', ') : '<span class="muted">—</span>';
-          return '<tr><td><a href="/repo/' + escHtml(h.repo) + '/"><strong>' + escHtml(h.name) + '</strong></a><div class="mono small muted">' + escHtml(h.repo) + '</div></td>'
+          return '<tr><td><a href="' + BASE + '/repo/' + escHtml(h.repo) + '/"><strong>' + escHtml(h.name) + '</strong></a><div class="mono small muted">' + escHtml(h.repo) + '</div></td>'
             + '<td class="mono small">' + escHtml(h.spdx) + '</td>'
             + '<td><span class="badge ' + escHtml(h.cls) + '">' + escHtml(h.status) + '</span></td>'
             + '<td class="mono small">' + h.events + '</td>'
@@ -544,7 +552,7 @@ function main() {
 
     const body = `
       <section class="hero" style="padding-bottom:14px;">
-        <div class="small muted" style="margin-bottom:8px;"><a href="/">← Back to Radar</a> · ${esc(r.category)}</div>
+        <div class="small muted" style="margin-bottom:8px;"><a href="${urlPath("/")}">← Back to Radar</a> · ${esc(r.category)}</div>
         <h1>${esc(r.display_name)} <span class="badge ${r.status.cls}" style="vertical-align:middle;font-size:.82rem;">${esc(r.status.text)}</span></h1>
         <p class="mono muted">${esc(r.repo)} · <a href="https://github.com/${esc(r.repo)}" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a></p>
       </section>
