@@ -454,20 +454,20 @@ function main() {
       var input = document.getElementById('stack-input');
       var out = document.getElementById('scan-results');
       function escHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+      function matchToken(raw, tok){
+        if (!tok) return false;
+        var escaped = tok.toLowerCase().replace(/[.*+?^$(){}|[\\]\\\\]/g, '\\\\$&');
+        var re = new RegExp('(^|[^a-z0-9@/_-])' + escaped + '($|[^a-z0-9/_-])');
+        return re.test(raw);
+      }
       function run(){
         var raw = input.value.toLowerCase();
         if (!raw.trim()) { out.innerHTML = '<div class="card muted">Paste a file above to scan.</div>'; return; }
         var hits = [];
         INDEX.forEach(function(item){
-          var matched = false;
-          if (raw.indexOf(item.repo.toLowerCase()) !== -1) matched = true;
-          item.docker.forEach(function(d){ if (d && raw.indexOf(d.toLowerCase()) !== -1) matched = true; });
-          item.npm.forEach(function(n){
-            if (!n) return;
-            var escaped = n.toLowerCase().replace(/[.*+?^$(){}|[\\]\\\\]/g, '\\\\$&');
-            var re = new RegExp('(^|[^a-z0-9@/_-])' + escaped + '($|[^a-z0-9_-])');
-            if (re.test(raw)) matched = true;
-          });
+          var matched = matchToken(raw, item.repo);
+          if (!matched) item.docker.forEach(function(d){ if (matchToken(raw, d)) matched = true; });
+          if (!matched) item.npm.forEach(function(n){ if (matchToken(raw, n)) matched = true; });
           if (matched) hits.push(item);
         });
         if (!hits.length) {
