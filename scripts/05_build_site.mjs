@@ -210,9 +210,12 @@ function subscribeBlock() {
   return `<div class="subscribe-box" id="alerts">
     <div>
       <strong>Weekly License-Flip Digest (Free)</strong>
-      <div class="muted small">Subscribe via <a href="${urlPath("/feed.xml")}">RSS Feed</a> today, or set <code>SUBSCRIBE_ACTION</code> to connect Beehiiv/Buttondown before launch.</div>
+      <div class="muted small">Get verified license shifts &amp; archive warnings every Monday via RSS or email. Zero spam.</div>
     </div>
-    <a class="btn btn-primary" href="${urlPath("/feed.xml")}">Follow RSS Feed</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn btn-primary" href="${urlPath("/feed.xml")}">Follow RSS Feed</a>
+      <a class="btn" href="mailto:${esc(SPONSOR_EMAIL)}?subject=Subscribe%20to%20LicenseFlip%20Weekly%20Digest&amp;body=Hi%2C%20please%20add%20me%20to%20the%20free%20LicenseFlip%20Weekly%20Digest.">Email Digest</a>
+    </div>
   </div>`;
 }
 
@@ -620,13 +623,66 @@ ${urls.map((u) => `  <url><loc>${esc(u)}</loc></url>`).join("\n")}
   writeOut("sitemap.xml", sitemap);
   writeOut("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
+  const feedXsl = `<?xml version="1.0" encoding="utf-8"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+  <xsl:output method="html" version="1.0" encoding="UTF-8" indent="yes"/>
+  <xsl:template match="/">
+    <html lang="en">
+      <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width,initial-scale=1"/>
+        <title><xsl:value-of select="/rss/channel/title"/></title>
+        <link rel="stylesheet" href="${urlPath("/assets/style.css")}"/>
+      </head>
+      <body>
+        <header class="nav">
+          <div class="wrap nav-inner">
+            <a class="brand" href="${urlPath("/")}"><span class="brand-dot"></span>LicenseFlip</a>
+            <nav class="nav-links">
+              <a href="${urlPath("/")}">← Back to Radar</a>
+              <a href="${urlPath("/history/")}">History</a>
+              <a href="${urlPath("/scan/")}">Free Scanner</a>
+            </nav>
+          </div>
+        </header>
+        <main class="wrap">
+          <section class="hero" style="padding-bottom:14px;">
+            <h1>LicenseFlip RSS Feed</h1>
+            <p class="lead">This is a valid RSS 2.0 feed. Copy this page's URL into your RSS reader (Feedly, NetNewsWire, Reeder, Miniflux, etc.) to receive verified license-change &amp; archive alerts automatically.</p>
+            <pre class="codebox">${esc(SITE_URL)}/feed.xml</pre>
+          </section>
+          <section class="section">
+            <h2>Recent Verified Events</h2>
+            <xsl:for-each select="/rss/channel/item">
+              <article class="card">
+                <div class="event-meta">
+                  <strong><a target="_blank" rel="noopener noreferrer"><xsl:attribute name="href"><xsl:value-of select="link"/></xsl:attribute><xsl:value-of select="title"/></a></strong>
+                </div>
+                <p style="margin:6px 0 8px;"><xsl:value-of select="description"/></p>
+                <div class="small muted"><xsl:value-of select="pubDate"/> · <a target="_blank" rel="noopener noreferrer"><xsl:attribute name="href"><xsl:value-of select="link"/></xsl:attribute>Verified source ↗</a></div>
+              </article>
+            </xsl:for-each>
+          </section>
+        </main>
+      </body>
+    </html>
+  </xsl:template>
+</xsl:stylesheet>\n`;
+  writeOut("assets/feed.xsl", feedXsl);
+
   const rssItems = events
     .slice(0, 20)
     .map((e) => {
       const link = e.evidence?.commit_url || e.evidence?.source_url || `${SITE_URL}/repo/${e.repo}/`;
       const pubDate = new Date(e.evidence?.event_date || e.evidence?.detected_at || Date.now()).toUTCString();
+      const rssTitle =
+        e.event_type === "repo_archived"
+          ? `[${e.risk_level.toUpperCase()}] ${e.repo}: Archived on GitHub (SPDX: ${e.new_spdx || "?"})`
+          : e.event_type === "stale_180d"
+            ? `[${e.risk_level.toUpperCase()}] ${e.repo}: Inactive 180d+ (SPDX: ${e.new_spdx || "?"})`
+            : `[${e.risk_level.toUpperCase()}] ${e.repo}: ${e.old_spdx} -> ${e.new_spdx}`;
       return `  <item>
-    <title>${esc(`[${e.risk_level.toUpperCase()}] ${e.repo}: ${e.old_spdx} -> ${e.new_spdx}`)}</title>
+    <title>${esc(rssTitle)}</title>
     <link>${esc(link)}</link>
     <guid isPermaLink="false">${esc(e.event_id)}</guid>
     <pubDate>${pubDate}</pubDate>
@@ -637,6 +693,7 @@ ${urls.map((u) => `  <url><loc>${esc(u)}</loc></url>`).join("\n")}
   writeOut(
     "feed.xml",
     `<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="${urlPath("/assets/feed.xsl")}"?>
 <rss version="2.0"><channel>
   <title>LicenseFlip — Open-Source License Change Tracker</title>
   <link>${esc(SITE_URL)}</link>
