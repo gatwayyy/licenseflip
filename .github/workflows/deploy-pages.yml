@@ -34,6 +34,11 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          SPONSOR_EMAIL: ${{ vars.SPONSOR_EMAIL }}
+          SPONSOR_PAY_URL: ${{ vars.SPONSOR_PAY_URL }}
+          SUBSCRIBE_ACTION: ${{ vars.SUBSCRIBE_ACTION }}
+          SPONSOR_BANNER_TEXT: ${{ vars.SPONSOR_BANNER_TEXT }}
+          SPONSOR_BANNER_URL: ${{ vars.SPONSOR_BANNER_URL }}
         run: npm run build
 
       - name: Upload artifact

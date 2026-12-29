@@ -10,8 +10,13 @@ const DIST = path.join(ROOT, "dist");
 const SITE_URL = (process.env.SITE_URL || "https://licenseflip.dev").replace(/\/$/, "");
 const RAW_BASE = (process.env.BASE_PATH || "").trim();
 const BASE_PATH = RAW_BASE && RAW_BASE !== "/" ? `/${RAW_BASE.replace(/^\/+|\/+$/g, "")}` : "";
-const SPONSOR_EMAIL = process.env.SPONSOR_EMAIL || "sponsors@licenseflip.dev";
-const SUBSCRIBE_ACTION = process.env.SUBSCRIBE_ACTION || ""; // e.g. Beehiiv/Buttondown form URL
+const SPONSOR_EMAIL = (process.env.SPONSOR_EMAIL || "sponsors@licenseflip.dev").trim();
+const RAW_PAY_URL = (process.env.SPONSOR_PAY_URL || "").trim();
+const SPONSOR_PAY_URL = /^https:\/\//i.test(RAW_PAY_URL) ? RAW_PAY_URL : "";
+const SUBSCRIBE_ACTION = (process.env.SUBSCRIBE_ACTION || "").trim(); // e.g. Beehiiv/Buttondown form URL
+const SPONSOR_BANNER_TEXT = (process.env.SPONSOR_BANNER_TEXT || "").trim();
+const RAW_BANNER_URL = (process.env.SPONSOR_BANNER_URL || "").trim();
+const SPONSOR_BANNER_URL = /^https:\/\//i.test(RAW_BANNER_URL) ? RAW_BANNER_URL : "";
 
 function urlPath(p) {
   const normalized = p.startsWith("/") ? p : `/${p}`;
@@ -161,7 +166,11 @@ function layout({ title, description, active, body, extraScript = "" }) {
 </head>
 <body>
   <div class="sponsor-strip">
-    Weekly sponsor slot open ($49/wk launch rate) — reach devs checking OSS stack risk. <a href="${urlPath("/sponsor/")}">Reserve this slot →</a>
+    ${
+      SPONSOR_BANNER_TEXT && SPONSOR_BANNER_URL
+        ? `${esc(SPONSOR_BANNER_TEXT)} <a href="${esc(SPONSOR_BANNER_URL)}" target="_blank" rel="sponsored noopener noreferrer">Learn more →</a>`
+        : `Weekly sponsor slot open ($49/wk launch rate) — reach devs checking OSS stack risk. <a href="${urlPath("/sponsor/")}">Reserve this slot →</a>`
+    }
   </div>
   <header class="nav">
     <div class="wrap nav-inner">
@@ -518,7 +527,19 @@ function main() {
               <li>One concise mention + link in that week's License Digest email</li>
               <li>Limited to 1 sponsor per week</li>
             </ul>
-            <a class="btn btn-primary" href="mailto:${esc(SPONSOR_EMAIL)}?subject=LicenseFlip%20Weekly%20Sponsor">Email ${esc(SPONSOR_EMAIL)}</a>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              ${
+                SPONSOR_PAY_URL
+                  ? `<a class="btn btn-primary" href="${esc(SPONSOR_PAY_URL)}" target="_blank" rel="noopener noreferrer">Book Weekly Slot ($49) →</a>`
+                  : ""
+              }
+              <a class="btn ${SPONSOR_PAY_URL ? "" : "btn-primary"}" href="mailto:${esc(SPONSOR_EMAIL)}?subject=LicenseFlip%20Weekly%20Sponsor">Email ${esc(SPONSOR_EMAIL)}</a>
+            </div>
+            ${
+              SPONSOR_PAY_URL
+                ? `<p class="muted small" style="margin:10px 0 0;">After checkout, reply to the receipt email or contact ${esc(SPONSOR_EMAIL)} with your 100-char sponsor copy and URL. Goes live within 24 hours.</p>`
+                : ""
+            }
           </div>
           <div class="card">
             <h3 style="margin-top:0;">Upcoming Pro Monitoring (Waitlist)</h3>
