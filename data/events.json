@@ -40,10 +40,10 @@
     "repo": "redpanda-data/redpanda",
     "event_type": "repo_archived",
     "old_spdx": "NONE",
-    "new_spdx": "NONE",
+    "new_spdx": "Redpanda Community Edition License",
     "risk_level": "high",
     "risk_reason": "archived",
-    "summary_en": "Redpanda is marked archived (read-only) on GitHub (observed on baseline sync).",
+    "summary_en": "Redpanda's source repo is archived (read-only). Per https://github.com/redpanda-data/community, Redpanda Community Edition is binary-only starting with 26.3.1 under the Redpanda Community Edition License (50-core limit per org); pre-26.3.1 source remains in the archived repo.",
     "alternatives": [
       "apache/kafka"
     ],
