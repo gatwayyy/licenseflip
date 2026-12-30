@@ -124,7 +124,7 @@
     "origin": "historical_seed",
     "evidence": {
       "event_date": "2024-09-01",
-      "source_url": "https://www.elastic.co/licensing/elastic-license",
+      "source_url": "https://www.elastic.co/blog/elasticsearch-is-open-source-again",
       "detected_at": "2026-12-28T00:00:00Z"
     }
   },
@@ -144,7 +144,7 @@
     "origin": "historical_seed",
     "evidence": {
       "event_date": "2024-08-08",
-      "source_url": "https://www.cockroachlabs.com/pricing/",
+      "source_url": "https://www.cockroachlabs.com/enterprise-license-update/",
       "detected_at": "2026-12-28T00:00:00Z"
     }
   },
@@ -218,6 +218,60 @@
     "alternatives": [
       "openbao/openbao"
     ],
+    "verified": true,
+    "origin": "historical_seed",
+    "evidence": {
+      "event_date": "2023-08-10",
+      "source_url": "https://www.hashicorp.com/license-faq",
+      "detected_at": "2026-12-28T00:00:00Z"
+    }
+  },
+  {
+    "event_id": "2023-08-10-hashicorp-consul-bsl",
+    "repo": "hashicorp/consul",
+    "event_type": "license_change",
+    "old_spdx": "MPL-2.0",
+    "new_spdx": "BSL-1.1",
+    "risk_level": "high",
+    "risk_reason": "spdx_to_non_osi",
+    "summary_en": "HashiCorp shifted Consul from MPL-2.0 to BSL 1.1 with a 4-year conversion period (confirmed via official LICENSE header on GitHub).",
+    "alternatives": [],
+    "verified": true,
+    "origin": "historical_seed",
+    "evidence": {
+      "event_date": "2023-08-10",
+      "source_url": "https://www.hashicorp.com/license-faq",
+      "detected_at": "2026-12-28T00:00:00Z"
+    }
+  },
+  {
+    "event_id": "2023-08-10-hashicorp-nomad-bsl",
+    "repo": "hashicorp/nomad",
+    "event_type": "license_change",
+    "old_spdx": "MPL-2.0",
+    "new_spdx": "BSL-1.1",
+    "risk_level": "high",
+    "risk_reason": "spdx_to_non_osi",
+    "summary_en": "HashiCorp shifted Nomad from MPL-2.0 to BSL 1.1 with a 4-year conversion period (confirmed via official LICENSE header on GitHub).",
+    "alternatives": [],
+    "verified": true,
+    "origin": "historical_seed",
+    "evidence": {
+      "event_date": "2023-08-10",
+      "source_url": "https://www.hashicorp.com/license-faq",
+      "detected_at": "2026-12-28T00:00:00Z"
+    }
+  },
+  {
+    "event_id": "2023-08-10-hashicorp-packer-bsl",
+    "repo": "hashicorp/packer",
+    "event_type": "license_change",
+    "old_spdx": "MPL-2.0",
+    "new_spdx": "BSL-1.1",
+    "risk_level": "high",
+    "risk_reason": "spdx_to_non_osi",
+    "summary_en": "HashiCorp shifted Packer from MPL-2.0 to BSL 1.1 with a 4-year conversion period (confirmed via official LICENSE header on GitHub).",
+    "alternatives": [],
     "verified": true,
     "origin": "historical_seed",
     "evidence": {

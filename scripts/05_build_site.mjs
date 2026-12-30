@@ -185,7 +185,7 @@ function layout({ title, description, active, body, extraScript = "" }) {
   </main>
   <footer>
     <div class="wrap">
-      <p><strong>LicenseFlip</strong> — Git-verified open-source license change &amp; maintenance tracker. Informational data only; not legal advice.</p>
+      <p><strong>LicenseFlip</strong> — Source-linked open-source license change &amp; maintenance tracker. Informational data only; not legal advice.</p>
       <p class="small">Zero server uploads for the stack scanner. <a href="${urlPath("/feed.xml")}">RSS Feed</a> · <a href="${urlPath("/sitemap.xml")}">Sitemap</a> · <a href="${urlPath("/sponsor/")}">Sponsor</a></p>
     </div>
   </footer>
@@ -308,7 +308,7 @@ function main() {
   const indexBody = `
     <section class="hero">
       <h1>Never get blindsided by an open-source license change.</h1>
-      <p class="lead">Git-verified monitoring of relicensing events, BSL/SSPL/FSL shifts, and archived self-hosted repositories — powered by the official GitHub API.</p>
+      <p class="lead">Source-linked monitoring of relicensing events, BSL/SSPL/FSL shifts, and archived self-hosted repositories — new detections link to Git commits; historical shifts link to official announcements.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="${urlPath("/scan/")}">Scan Your Stack Free →</a>
         <a class="btn" href="${urlPath("/history/")}">View Classic Relicensing Timeline</a>
@@ -384,7 +384,7 @@ function main() {
   writeOut(
     "index.html",
     layout({
-      title: "LicenseFlip — Git-Verified Open-Source License Change Tracker",
+      title: "LicenseFlip — Open-Source License Change & Archive Tracker",
       description: "Daily GitHub API tracker for open-source relicensing, source-available shifts, and maintenance risks with a free browser-only stack scanner.",
       active: "home",
       body: indexBody,
@@ -465,7 +465,8 @@ function main() {
         if (!raw.trim()) { out.innerHTML = '<div class="card muted">Paste a file above to scan.</div>'; return; }
         var hits = [];
         INDEX.forEach(function(item){
-          var matched = matchToken(raw, item.repo);
+          var shortName = (item.repo.split('/')[1] || '').toLowerCase();
+          var matched = matchToken(raw, item.repo) || (shortName.length >= 3 && matchToken(raw, shortName));
           if (!matched) item.docker.forEach(function(d){ if (matchToken(raw, d)) matched = true; });
           if (!matched) item.npm.forEach(function(n){ if (matchToken(raw, n)) matched = true; });
           if (matched) hits.push(item);
@@ -697,7 +698,7 @@ ${urls.map((u) => `  <url><loc>${esc(u)}</loc></url>`).join("\n")}
 <rss version="2.0"><channel>
   <title>LicenseFlip — Open-Source License Change Tracker</title>
   <link>${esc(SITE_URL)}</link>
-  <description>Git-verified open-source relicensing, source-available shifts, and maintenance alerts.</description>
+  <description>Source-linked open-source relicensing, source-available shifts, and maintenance alerts.</description>
 ${rssItems}
 </channel></rss>\n`
   );

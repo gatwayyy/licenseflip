@@ -13,10 +13,10 @@
     { "repo": "valkey-io/valkey", "spdx": "BSD-3-Clause", "note": "Linux Foundation fork continuing Redis under BSD-3-Clause." }
   ],
   "mongodb/mongo": [
-    { "repo": "postgres/postgres", "spdx": "PostgreSQL", "note": "Permissive relational + JSONB document engine." }
+    { "repo": "postgres/postgres", "spdx": "PostgreSQL", "note": "PostgreSQL License (OSI-approved permissive) relational + JSONB document engine." }
   ],
   "cockroachdb/cockroach": [
-    { "repo": "postgres/postgres", "spdx": "PostgreSQL", "note": "Permissive standard when distributed SQL is not required." }
+    { "repo": "postgres/postgres", "spdx": "PostgreSQL", "note": "PostgreSQL License (OSI-approved permissive) when distributed SQL is not required." }
   ],
   "n8n-io/n8n": [
     { "repo": "activepieces/activepieces", "spdx": "MIT", "note": "MIT core workflow automation alternative (verify enterprise features)." }
@@ -26,7 +26,7 @@
   ],
   "directus/directus": [
     { "repo": "supabase/supabase", "spdx": "Apache-2.0", "note": "Apache-2.0 backend platform with Postgres admin APIs." },
-    { "repo": "pocketbase/pocketbase", "spdx": "MIT", "note": "Single-binary MIT backend alternative for smaller workloads." }
+    { "repo": "pocketbase/pocketbase", "spdx": "MIT", "note": "Single-binary MIT backend alternative — note: GitHub mirror is archived (README states moved to ganigeorgiev.com/pocketbase/pocketbase)." }
   ],
   "grafana/grafana": [
     { "repo": "prometheus/prometheus", "spdx": "Apache-2.0", "note": "Apache-2.0 metrics collection and basic graphing stack." }
