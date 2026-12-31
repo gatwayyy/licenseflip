@@ -145,6 +145,41 @@ tr:hover td { background: rgba(255,255,255,0.02); }
 footer { border-top: 1px solid var(--border); margin-top: 56px; padding: 28px 0 40px; color: var(--muted); font-size: .84rem; }
 .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
 pre.codebox { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; overflow-x: auto; font-size: .82rem; }
+.charts-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 16px; margin: 18px 0 8px; }
+@media (max-width: 820px) { .charts-grid { grid-template-columns: 1fr; } }
+.chart-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+.chart-card h3 { margin: 0 0 4px; font-size: 1rem; }
+.chart-sub { margin: 0 0 14px; font-size: .8rem; color: var(--muted); }
+.donut-wrap { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; justify-content: center; }
+.donut-svg { width: 176px; height: 176px; flex-shrink: 0; }
+.donut-legend { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 170px; }
+.legend-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: .85rem; }
+.legend-left { display: flex; align-items: center; gap: 8px; }
+.legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+.hbar-list { display: flex; flex-direction: column; gap: 10px; }
+.hbar-row { display: grid; grid-template-columns: 92px 1fr 94px; align-items: center; gap: 10px; font-size: .84rem; }
+.hbar-track { height: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+.hbar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #58a6ff, #d29922); }
+.hbar-val { text-align: right; color: var(--muted); font-size: .79rem; white-space: nowrap; }
+.color-key { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 6px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); font-size: .8rem; color: var(--muted); align-items: center; }
+.key-item { display: inline-flex; align-items: center; gap: 6px; }
+.health-cell { display: flex; align-items: center; gap: 8px; }
+.health-bar { width: 58px; height: 7px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); overflow: hidden; flex-shrink: 0; }
+.health-fill { height: 100%; border-radius: 999px; }
+.flow-chip { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: .76rem; }
+.spdx-pill { display: inline-block; padding: 2px 7px; border-radius: 6px; background: var(--bg); border: 1px solid var(--border); color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.spdx-pill.old { color: var(--muted); text-decoration: line-through; }
+.spdx-pill.new-high { border-color: rgba(248,81,73,.45); color: #ff7b72; background: rgba(248,81,73,.1); }
+.spdx-pill.new-med { border-color: rgba(210,153,34,.45); color: #e3b341; background: rgba(210,153,34,.1); }
+.spdx-pill.new-ok { border-color: rgba(63,185,80,.45); color: #56d364; background: rgba(63,185,80,.1); }
+.scan-summary { margin-bottom: 16px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.stacked-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: var(--bg); border: 1px solid var(--border); margin: 10px 0 12px; }
+.scan-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+.scan-tile { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+.scan-tile .sk { font-size: .72rem; color: var(--muted); }
+.scan-tile .sv { font-size: 1.2rem; font-weight: 700; margin-top: 2px; }
+.repo-visual-card { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.health-ring { width: 64px; height: 64px; flex-shrink: 0; }
 `;
 
 function layout({ title, description, active, body, extraScript = "" }) {
@@ -161,6 +196,14 @@ function layout({ title, description, active, body, extraScript = "" }) {
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
+  <meta property="og:title" content="${esc(title)}" />
+  <meta property="og:description" content="${esc(description)}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="${esc(SITE_URL)}/assets/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${esc(title)}" />
+  <meta name="twitter:description" content="${esc(description)}" />
+  <meta name="twitter:image" content="${esc(SITE_URL)}/assets/og-card.png" />
   <link rel="alternate" type="application/rss+xml" title="LicenseFlip RSS" href="${urlPath("/feed.xml")}" />
   <link rel="stylesheet" href="${urlPath("/assets/style.css")}" />
 </head>
@@ -226,23 +269,109 @@ function renderAltLink(repoName, trackedSet) {
   return `<a href="https://github.com/${esc(repoName)}" target="_blank" rel="noopener noreferrer">${esc(repoName)} ↗</a>`;
 }
 
+function healthColor(score) {
+  if (score >= 75) return "#3fb950";
+  if (score >= 45) return "#d29922";
+  return "#f85149";
+}
+
+function buildStatusDonutHtml(repoRows) {
+  const specs = [
+    { key: "OSI Permissive", label: "OSI Permissive", color: "#3fb950" },
+    { key: "Review Required", label: "Review Required", color: "#79c0ff" },
+    { key: "OSI Copyleft", label: "OSI Copyleft", color: "#d29922" },
+    { key: "Restrictive / Non-OSI", label: "Restrictive / Non-OSI", color: "#f85149" },
+    { key: "Archived", label: "Archived", color: "#a40e26" }
+  ];
+  const counts = {};
+  for (const r of repoRows) counts[r.status.text] = (counts[r.status.text] || 0) + 1;
+  const total = Math.max(1, repoRows.length);
+  const r = 64, c = 2 * Math.PI * r;
+  let offset = 0;
+  const segs = specs.map((s) => {
+    const val = counts[s.key] || 0;
+    const len = (val / total) * c;
+    const svg = val > 0
+      ? `<circle cx="90" cy="90" r="${r}" fill="none" stroke="${s.color}" stroke-width="20" stroke-dasharray="${len.toFixed(2)} ${(c - len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 90 90)" />`
+      : "";
+    offset += len;
+    return svg;
+  }).join("");
+  const legend = specs.map((s) => {
+    const val = counts[s.key] || 0;
+    const pct = Math.round((val / total) * 100);
+    return `<div class="legend-row">
+      <div class="legend-left"><span class="legend-dot" style="background:${s.color}"></span><span>${esc(s.label)}</span></div>
+      <span class="mono small"><strong>${val}</strong> <span class="muted">(${pct}%)</span></span>
+    </div>`;
+  }).join("");
+  return `<div class="chart-card">
+    <h3>License Status Breakdown</h3>
+    <p class="chart-sub">Effective status across ${repoRows.length} tracked repos (includes curated overlays).</p>
+    <div class="donut-wrap">
+      <svg class="donut-svg" viewBox="0 0 180 180" role="img" aria-label="License status breakdown donut chart">
+        <circle cx="90" cy="90" r="${r}" fill="none" stroke="#1f2430" stroke-width="20" />
+        ${segs}
+        <text x="90" y="85" text-anchor="middle" fill="#e6edf3" font-size="28" font-weight="800">${repoRows.length}</text>
+        <text x="90" y="106" text-anchor="middle" fill="#8b949e" font-size="11" font-family="ui-monospace,monospace">REPOS</text>
+      </svg>
+      <div class="donut-legend">${legend}</div>
+    </div>
+  </div>`;
+}
+
+function buildCategoryBarHtml(repoRows) {
+  const byCat = {};
+  for (const r of repoRows) {
+    if (!byCat[r.category]) byCat[r.category] = { total: 0, noassert: 0 };
+    byCat[r.category].total++;
+    if (r.snap?.spdx_id === "NOASSERTION") byCat[r.category].noassert++;
+  }
+  const rows = Object.entries(byCat)
+    .map(([cat, v]) => ({ cat, ...v, pct: Math.round((v.noassert / Math.max(1, v.total)) * 100) }))
+    .sort((a, b) => b.pct - a.pct || b.noassert - a.noassert);
+  return `<div class="chart-card">
+    <h3>Raw GitHub NOASSERTION Rate by Category</h3>
+    <p class="chart-sub">Sorted highest first — shows where automated SPDX checks miss custom licenses.</p>
+    <div class="hbar-list">
+      ${rows.map((row) => `<div class="hbar-row">
+        <span class="mono">${esc(row.cat)}</span>
+        <div class="hbar-track"><div class="hbar-fill" style="width:${row.pct}%"></div></div>
+        <span class="hbar-val mono">${row.noassert}/${row.total} (${row.pct}%)</span>
+      </div>`).join("")}
+    </div>
+  </div>`;
+}
+
+function renderColorKey() {
+  return `<div class="color-key" aria-label="License color guide">
+    <strong style="color:var(--text);">Quick guide:</strong>
+    <span class="key-item"><span class="legend-dot" style="background:#3fb950"></span>Permissive (MIT/Apache/BSD)</span>
+    <span class="key-item"><span class="legend-dot" style="background:#d29922"></span>Copyleft (AGPL/GPL/MPL)</span>
+    <span class="key-item"><span class="legend-dot" style="background:#f85149"></span>Restrictive (BSL/SSPL/FSL)</span>
+    <span class="key-item"><span class="legend-dot" style="background:#79c0ff"></span>Review (NOASSERTION/custom)</span>
+    <span class="key-item"><span class="legend-dot" style="background:#a40e26"></span>Archived</span>
+  </div>`;
+}
+
 function renderEventCard(evt, trackedSet) {
   const link = evt.evidence?.commit_url || evt.evidence?.source_url || "#";
   const dateStr = evt.evidence?.event_date || (evt.evidence?.detected_at || "").slice(0, 10);
   const altHtml = evt.alternatives?.length
     ? `<span class="muted small">· Alt: ${evt.alternatives.map((a) => renderAltLink(a, trackedSet)).join(", ")}</span>`
     : "";
-  const metaLabel =
+  const newCls = evt.risk_level === "high" ? "new-high" : evt.risk_level === "medium" ? "new-med" : "new-ok";
+  const flowHtml =
     evt.event_type === "repo_archived"
-      ? `Archived (SPDX: ${evt.new_spdx || "?"})`
+      ? `<span class="spdx-pill new-high">ARCHIVED (SPDX: ${esc(evt.new_spdx || "?")})</span>`
       : evt.event_type === "stale_180d"
-        ? `Inactive 180d+ (SPDX: ${evt.new_spdx || "?"})`
-        : `${evt.old_spdx || "?"} → ${evt.new_spdx || "?"}`;
+        ? `<span class="spdx-pill new-med">INACTIVE 180d+ (${esc(evt.new_spdx || "?")})</span>`
+        : `<span class="flow-chip"><span class="spdx-pill old">${esc(evt.old_spdx || "?")}</span><span class="muted">→</span><span class="spdx-pill ${newCls}">${esc(evt.new_spdx || "?")}</span></span>`;
   return `<article class="card">
     <div class="event-meta">
       <span class="badge ${badgeClass(evt.risk_level)}">${esc(evt.risk_level.toUpperCase())}</span>
       <a class="mono" href="${urlPath(`/repo/${esc(evt.repo)}/`)}"><strong>${esc(evt.repo)}</strong></a>
-      <span class="muted mono small">${esc(metaLabel)}</span>
+      ${flowHtml}
       <span class="muted small">${esc(dateStr)}</span>
     </div>
     <p style="margin:6px 0 8px;">${esc(evt.summary_en)}</p>
@@ -270,6 +399,11 @@ function main() {
   }
 
   writeOut("assets/style.css", CSS);
+  const ogSrc = path.join(ROOT, "assets", "og-card.png");
+  if (fs.existsSync(ogSrc)) {
+    fs.mkdirSync(path.join(DIST, "assets"), { recursive: true });
+    fs.copyFileSync(ogSrc, path.join(DIST, "assets", "og-card.png"));
+  }
 
   const highRiskCount = events.filter((e) => e.risk_level === "high").length;
   const lastSync = snapshot.generated_at ? snapshot.generated_at.slice(0, 10) : "Pending first live sync";
@@ -299,8 +433,8 @@ function main() {
         <td><span class="badge badge-info">${esc(r.category)}</span></td>
         <td class="mono small">${esc(r.spdx || "Syncing")}</td>
         <td><span class="badge ${r.status.cls}">${esc(r.status.text)}</span></td>
-        <td class="mono small">${r.health !== null ? `${r.health}/100` : "—"}</td>
-        <td class="mono small">${r.repoEvents.length > 0 ? `${r.repoEvents.length} event(s)` : "Clean"}</td>
+        <td class="mono small">${r.health !== null ? `<div class="health-cell"><div class="health-bar"><div class="health-fill" style="width:${r.health}%;background:${healthColor(r.health)}"></div></div><span>${r.health}</span></div>` : "—"}</td>
+        <td class="mono small" style="white-space:nowrap;">${r.repoEvents.length > 0 ? `${r.repoEvents.length} event(s)` : "Clean"}</td>
       </tr>`;
     })
     .join("\n");
@@ -320,6 +454,10 @@ function main() {
         <div class="stat"><div class="k">High-Risk Shifts</div><div class="v">${highRiskCount}</div></div>
         <div class="stat"><div class="k">Last API Sync</div><div class="v" style="font-size:1.05rem;">${esc(lastSync)}</div></div>
       </div>
+      <div class="charts-grid">
+        ${buildStatusDonutHtml(repoRows)}
+        ${buildCategoryBarHtml(repoRows)}
+      </div>
     </section>
 
     <section class="section">
@@ -335,6 +473,7 @@ function main() {
         <h2>Watched Repositories</h2>
         <span class="muted small" id="count-label">Showing ${repoRows.length} repositories</span>
       </div>
+      ${renderColorKey()}
       <div class="filters">
         <input id="q" type="search" placeholder="Search repo, name, or SPDX (e.g. redis, BSL, MIT)..." />
         <select id="cat">
@@ -488,7 +627,27 @@ function main() {
             + '<td class="mono small">' + h.events + '</td>'
             + '<td class="small">' + altText + '</td></tr>';
         }).join('');
-        out.innerHTML = '<h3>Matched ' + hits.length + ' tracked component(s)</h3>'
+        var counts = { 'OSI Permissive': 0, 'OSI Copyleft': 0, 'Restrictive / Non-OSI': 0, 'Review Required': 0, 'Archived': 0 };
+        hits.forEach(function(h){ counts[h.status] = (counts[h.status] || 0) + 1; });
+        var palette = [
+          { k: 'OSI Permissive', label: 'Permissive', c: '#3fb950' },
+          { k: 'OSI Copyleft', label: 'Copyleft', c: '#d29922' },
+          { k: 'Restrictive / Non-OSI', label: 'Restrictive', c: '#f85149' },
+          { k: 'Review Required', label: 'Review', c: '#79c0ff' },
+          { k: 'Archived', label: 'Archived', c: '#a40e26' }
+        ];
+        var barSegs = palette.map(function(p){
+          var n = counts[p.k] || 0;
+          return n > 0 ? '<div style="width:' + ((n / hits.length) * 100).toFixed(1) + '%;background:' + p.c + ';" title="' + p.label + ': ' + n + '"></div>' : '';
+        }).join('');
+        var tiles = palette.map(function(p){
+          var n = counts[p.k] || 0;
+          return '<div class="scan-tile"><div class="sk"><span class="legend-dot" style="background:' + p.c + ';display:inline-block;margin-right:6px;vertical-align:middle;"></span>' + p.label + '</div><div class="sv">' + n + '</div></div>';
+        }).join('');
+        var summaryHtml = '<div class="scan-summary"><strong style="font-size:.95rem;">Stack Risk Breakdown (' + hits.length + ' matched)</strong>'
+          + '<div class="stacked-bar">' + barSegs + '</div>'
+          + '<div class="scan-tiles">' + tiles + '</div></div>';
+        out.innerHTML = summaryHtml
           + '<div class="table-wrap"><table><thead><tr><th>Component</th><th>SPDX</th><th>Status</th><th>Events</th><th>OSI Alternatives</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
       }
       document.getElementById('run-scan').addEventListener('click', run);
@@ -583,7 +742,10 @@ function main() {
       </section>
       <div class="stats">
         <div class="stat"><div class="k">Current SPDX</div><div class="v mono" style="font-size:1.1rem;">${esc(r.spdx || "Pending Sync")}</div></div>
-        <div class="stat"><div class="k">Health Score</div><div class="v">${r.health !== null ? `${r.health}/100` : "—"}</div></div>
+        <div class="stat"><div class="k">Health Score</div><div class="repo-visual-card" style="margin-top:6px;">
+          ${r.health !== null ? `<svg class="health-ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#1f2430" stroke-width="6"/><circle cx="32" cy="32" r="26" fill="none" stroke="${healthColor(r.health)}" stroke-width="6" stroke-dasharray="${((r.health / 100) * 163.36).toFixed(1)} 163.36" transform="rotate(-90 32 32)" stroke-linecap="round"/><text x="32" y="37" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700" font-family="ui-monospace,monospace">${r.health}</text></svg>` : `<div class="v">—</div>`}
+          <span class="small muted">${r.health !== null ? (r.health >= 75 ? "Healthy & active" : r.health >= 45 ? "Monitor closely" : "High maintenance risk") : ""}</span>
+        </div></div>
         <div class="stat"><div class="k">Commercial Entity</div><div class="v" style="font-size:1rem;">${esc(r.known_commercial_entity || "Community / None")}</div></div>
         <div class="stat"><div class="k">Last Push</div><div class="v" style="font-size:1rem;">${r.staleDays !== null ? `${r.staleDays}d ago` : "—"}</div></div>
       </div>
