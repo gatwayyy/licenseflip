@@ -354,6 +354,71 @@ function renderColorKey() {
   </div>`;
 }
 
+
+// Event grouping: classic relicensing records vs. observations made by the daily GitHub API sync.
+function isArchiveNotice(evt) {
+  return evt.event_type === "repo_archived" || evt.event_type === "stale_180d";
+}
+function isClassicRelicensing(evt) {
+  return evt.origin === "historical_seed" && evt.event_type === "license_change";
+}
+function eventKindLabel(evt) {
+  if (evt.event_type === "repo_archived") return "Archive notice";
+  if (evt.event_type === "stale_180d") return "Inactivity notice";
+  if (isClassicRelicensing(evt)) return "Classic relicensing";
+  return "License change";
+}
+
+// Server-side mirror of the browser scanner's matching, used only to pre-render a static example result.
+function scanMatchToken(raw, tok) {
+  if (!tok) return false;
+  const escaped = tok.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re = new RegExp("(^|[^a-z0-9@/_-])" + escaped + "($|[^a-z0-9/_-])");
+  return re.test(raw);
+}
+function scanStack(rawText, scanIndex) {
+  const raw = rawText.toLowerCase();
+  const hits = [];
+  for (const item of scanIndex) {
+    const shortName = (item.repo.split("/")[1] || "").toLowerCase();
+    let matched = scanMatchToken(raw, item.repo) || (shortName.length >= 3 && scanMatchToken(raw, shortName));
+    if (!matched) matched = item.docker.some((d) => scanMatchToken(raw, d));
+    if (!matched) matched = item.npm.some((n) => scanMatchToken(raw, n));
+    if (matched) hits.push(item);
+  }
+  return hits;
+}
+const SCAN_PALETTE = [
+  { k: "OSI Permissive", label: "Permissive", c: "#3fb950" },
+  { k: "OSI Copyleft", label: "Copyleft", c: "#d29922" },
+  { k: "Restrictive / Non-OSI", label: "Restrictive", c: "#f85149" },
+  { k: "Review Required", label: "Review", c: "#79c0ff" },
+  { k: "Archived", label: "Archived", c: "#a40e26" }
+];
+function renderScanResultHtml(hits, trackedSet) {
+  if (!hits.length) return '<div class="card"><strong>No matches in current watchlist.</strong></div>';
+  const counts = {};
+  for (const h of hits) counts[h.status] = (counts[h.status] || 0) + 1;
+  const barSegs = SCAN_PALETTE.map((p) => {
+    const n = counts[p.k] || 0;
+    return n > 0 ? `<div style="width:${((n / hits.length) * 100).toFixed(1)}%;background:${p.c};" title="${p.label}: ${n}"></div>` : "";
+  }).join("");
+  const tiles = SCAN_PALETTE.map((p) => {
+    const n = counts[p.k] || 0;
+    return `<div class="scan-tile"><div class="sk"><span class="legend-dot" style="background:${p.c};display:inline-block;margin-right:6px;vertical-align:middle;"></span>${p.label}</div><div class="sv">${n}</div></div>`;
+  }).join("");
+  const rows = hits
+    .map((h) => {
+      const altText = h.alts.length
+        ? h.alts.map((a) => renderAltLink(a.repo, trackedSet) + ` (${esc(a.spdx)})`).join(", ")
+        : '<span class="muted">—</span>';
+      return `<tr><td><a href="${urlPath(`/repo/${esc(h.repo)}/`)}"><strong>${esc(h.name)}</strong></a><div class="mono small muted">${esc(h.repo)}</div></td><td class="mono small">${esc(h.spdx)}</td><td><span class="badge ${esc(h.cls)}">${esc(h.status)}</span></td><td class="mono small">${h.events}</td><td class="small">${altText}</td></tr>`;
+    })
+    .join("\n");
+  return `<div class="scan-summary"><strong style="font-size:.95rem;">Stack Risk Breakdown (${hits.length} matched)</strong><div class="stacked-bar">${barSegs}</div><div class="scan-tiles">${tiles}</div></div>
+          <div class="table-wrap"><table><thead><tr><th>Component</th><th>SPDX</th><th>Status</th><th>Events</th><th>OSI Alternatives</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
 function renderEventCard(evt, trackedSet) {
   const link = evt.evidence?.commit_url || evt.evidence?.source_url || "#";
   const dateStr = evt.evidence?.event_date || (evt.evidence?.detected_at || "").slice(0, 10);
@@ -370,6 +435,7 @@ function renderEventCard(evt, trackedSet) {
   return `<article class="card">
     <div class="event-meta">
       <span class="badge ${badgeClass(evt.risk_level)}">${esc(evt.risk_level.toUpperCase())}</span>
+      <span class="badge badge-info">${esc(eventKindLabel(evt))}</span>
       <a class="mono" href="${urlPath(`/repo/${esc(evt.repo)}/`)}"><strong>${esc(evt.repo)}</strong></a>
       ${flowHtml}
       <span class="muted small">${esc(dateStr)}</span>
@@ -532,6 +598,8 @@ function main() {
   );
 
   // 2. History Page (/history/)
+  const classicEvents = events.filter((e) => isClassicRelicensing(e));
+  const observedEvents = events.filter((e) => !isClassicRelicensing(e));
   writeOut(
     "history/index.html",
     layout({
@@ -541,9 +609,22 @@ function main() {
       body: `
         <section class="hero" style="padding-bottom:10px;">
           <h1>Relicensing Timeline</h1>
-          <p class="lead">Every entry links directly to an official license announcement, legal page, or Git commit SHA.</p>
+          <p class="lead">Every entry links directly to an official license announcement, legal page, or Git commit SHA. Classic relicensing records are listed separately from archive notices observed by the daily sync.</p>
         </section>
-        <section class="section">${events.map((e) => renderEventCard(e, trackedSet)).join("\n")}</section>
+        <section class="section">
+          <div class="section-head">
+            <h2>Classic relicensing (${classicEvents.length})</h2>
+          </div>
+          <p class="muted small">Historical license changes, each linked to an official announcement or commit. These are the relicensing records behind the timeline.</p>
+          ${classicEvents.length ? classicEvents.map((e) => renderEventCard(e, trackedSet)).join("\n") : `<div class="card muted">No classic relicensing records yet.</div>`}
+        </section>
+        <section class="section">
+          <div class="section-head">
+            <h2>Observed by the daily sync (${observedEvents.length})</h2>
+          </div>
+          <p class="muted small">Archive and maintenance notices recorded when the GitHub API sync ran, including baseline-sync observations. These are not license changes: the SPDX shown is the license the repository still carries.</p>
+          ${observedEvents.length ? observedEvents.map((e) => renderEventCard(e, trackedSet)).join("\n") : `<div class="card muted">No archive or maintenance observations recorded yet.</div>`}
+        </section>
         <section class="section">${subscribeBlock()}</section>
       `
     })
@@ -562,6 +643,12 @@ function main() {
     alts: r.alts.map((a) => ({ repo: a.repo, spdx: a.spdx, tracked: trackedSet.has(a.repo) }))
   }));
 
+  const SCAN_SAMPLES = {
+    default: "services:\n  db:\n    image: postgres:16\n  cache:\n    image: redis:7.4\n  search:\n    image: elasticsearch:8.15.0\n  automation:\n    image: n8nio/n8n:latest\n  storage:\n    image: minio/minio:latest\n",
+    ai: "services:\n  llm:\n    image: ollama/ollama:latest\n  chat-ui:\n    image: ghcr.io/open-webui/open-webui:main\n  gateway:\n    image: ghcr.io/berriai/litellm:main-latest\n  workflow:\n    image: flowiseai/flowise:latest\n  vectors:\n    image: qdrant/qdrant:latest\n",
+    selfhost: "services:\n  photos:\n    image: ghcr.io/immich-app/immich-server:release\n  passwords:\n    image: vaultwarden/server:latest\n  files:\n    image: nextcloud:latest\n  media:\n    image: jellyfin/jellyfin:latest\n  home:\n    image: ghcr.io/home-assistant/home-assistant:stable\n  backend:\n    image: ghcr.io/pocketbase/pocketbase:latest\n"
+  };
+
   const scanBody = `
     <section class="hero" style="padding-bottom:10px;">
       <h1>Free Local Stack Scanner</h1>
@@ -579,10 +666,21 @@ function main() {
     image: n8nio/n8n:latest'></textarea>
         <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
           <button class="btn btn-primary" id="run-scan" type="button">Scan Stack Locally</button>
-          <button class="btn" id="load-sample" type="button">Load Sample docker-compose.yml</button>
+          <button class="btn" id="load-sample" type="button" data-sample="default">Load Sample docker-compose.yml</button>
+          <button class="btn" id="load-sample-ai" type="button" data-sample="ai">Load AI Stack Sample</button>
+          <button class="btn" id="load-sample-selfhost" type="button" data-sample="selfhost">Load Self-Hosted Sample</button>
         </div>
       </div>
       <div id="scan-results" class="section"></div>
+    </section>
+    <section class="section" id="scan-example">
+      <div class="section-head">
+        <h2>Example scan result</h2>
+        <span class="muted small">Sample docker-compose.yml (postgres, redis, elasticsearch, n8n, minio)</span>
+      </div>
+      <p class="muted small">This example is written into the page at build time from the same watchlist snapshot the scanner uses, so it is visible even without JavaScript. Running a scan above replaces only the live results panel. The scanner still runs entirely in your browser and uploads nothing.</p>
+      <pre class="codebox">${esc(SCAN_SAMPLES.default)}</pre>
+      ${renderScanResultHtml(scanStack(SCAN_SAMPLES.default, scanIndex), trackedSet)}
     </section>
   `;
 
@@ -651,9 +749,12 @@ function main() {
           + '<div class="table-wrap"><table><thead><tr><th>Component</th><th>SPDX</th><th>Status</th><th>Events</th><th>OSI Alternatives</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
       }
       document.getElementById('run-scan').addEventListener('click', run);
-      document.getElementById('load-sample').addEventListener('click', function(){
-        input.value = 'services:\\n  db:\\n    image: postgres:16\\n  cache:\\n    image: redis:7.4\\n  search:\\n    image: elasticsearch:8.15.0\\n  automation:\\n    image: n8nio/n8n:latest\\n  storage:\\n    image: minio/minio:latest\\n';
-        run();
+      var SAMPLES = ${JSON.stringify(SCAN_SAMPLES)};
+      document.querySelectorAll('[data-sample]').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          input.value = SAMPLES[btn.getAttribute('data-sample')] || '';
+          run();
+        });
       });
     })();
   `;
@@ -712,6 +813,11 @@ function main() {
               <li><strong>Pro ($9/mo planned):</strong> Personal watchlist + instant Email/Slack/Webhook alerts</li>
               <li><strong>Team ($29/mo planned):</strong> Org-wide GitHub App scanning &amp; SPDX/CSV reports</li>
             </ul>
+            <p class="muted small">Pro and Team are planned and not on sale yet. Join the waitlist by email; nothing is charged.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a class="btn btn-primary" href="mailto:${esc(SPONSOR_EMAIL)}?subject=LicenseFlip%20Pro%20Waitlist%20(%249%2Fmo)&amp;body=Hi%2C%20please%20add%20me%20to%20the%20LicenseFlip%20Pro%20waitlist.">Join Pro Waitlist ($9/mo planned)</a>
+              <a class="btn" href="mailto:${esc(SPONSOR_EMAIL)}?subject=LicenseFlip%20Team%20Waitlist%20(%2429%2Fmo)&amp;body=Hi%2C%20please%20add%20me%20to%20the%20LicenseFlip%20Team%20waitlist.">Join Team Waitlist ($29/mo planned)</a>
+            </div>
           </div>
         </div>
       `
@@ -833,22 +939,27 @@ ${urls.map((u) => `  <url><loc>${esc(u)}</loc></url>`).join("\n")}
 </xsl:stylesheet>\n`;
   writeOut("assets/feed.xsl", feedXsl);
 
-  const rssItems = events
+  const rssOrdered = [
+    ...events.filter((e) => !isArchiveNotice(e)),
+    ...events.filter((e) => isArchiveNotice(e))
+  ];
+  const rssItems = rssOrdered
     .slice(0, 20)
     .map((e) => {
       const link = e.evidence?.commit_url || e.evidence?.source_url || `${SITE_URL}/repo/${e.repo}/`;
       const pubDate = new Date(e.evidence?.event_date || e.evidence?.detected_at || Date.now()).toUTCString();
       const rssTitle =
         e.event_type === "repo_archived"
-          ? `[${e.risk_level.toUpperCase()}] ${e.repo}: Archived on GitHub (SPDX: ${e.new_spdx || "?"})`
+          ? `Archive notice [${e.risk_level.toUpperCase()}] ${e.repo}: Archived on GitHub (SPDX: ${e.new_spdx || "?"})`
           : e.event_type === "stale_180d"
-            ? `[${e.risk_level.toUpperCase()}] ${e.repo}: Inactive 180d+ (SPDX: ${e.new_spdx || "?"})`
-            : `[${e.risk_level.toUpperCase()}] ${e.repo}: ${e.old_spdx} -> ${e.new_spdx}`;
+            ? `Inactivity notice [${e.risk_level.toUpperCase()}] ${e.repo}: Inactive 180d+ (SPDX: ${e.new_spdx || "?"})`
+            : `${isClassicRelicensing(e) ? "Classic relicensing" : "License change"} [${e.risk_level.toUpperCase()}] ${e.repo}: ${e.old_spdx} -> ${e.new_spdx}`;
       return `  <item>
     <title>${esc(rssTitle)}</title>
     <link>${esc(link)}</link>
     <guid isPermaLink="false">${esc(e.event_id)}</guid>
     <pubDate>${pubDate}</pubDate>
+    <category>${esc(eventKindLabel(e))}</category>
     <description>${esc(e.summary_en)}</description>
   </item>`;
     })
@@ -860,7 +971,7 @@ ${urls.map((u) => `  <url><loc>${esc(u)}</loc></url>`).join("\n")}
 <rss version="2.0"><channel>
   <title>LicenseFlip — Open-Source License Change Tracker</title>
   <link>${esc(SITE_URL)}</link>
-  <description>Source-linked open-source relicensing, source-available shifts, and maintenance alerts.</description>
+  <description>Source-linked open-source relicensing, source-available shifts, and maintenance alerts. License changes and classic relicensing records are listed before archive notices; each item title and category says which kind it is.</description>
 ${rssItems}
 </channel></rss>\n`
   );

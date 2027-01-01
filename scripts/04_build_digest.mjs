@@ -31,39 +31,63 @@ function main() {
     ""
   ];
 
-  if (recent.length === 0) {
+  const isArchiveNotice = (e) => e.event_type === "repo_archived" || e.event_type === "stale_180d";
+  const recentLicense = recent.filter((e) => !isArchiveNotice(e));
+  const recentNotices = recent.filter((e) => isArchiveNotice(e));
+  const classic = events.filter((e) => e.origin === "historical_seed" && e.event_type === "license_change");
+
+  const pushEvent = (evt, kind) => {
+    const link = evt.evidence?.commit_url || evt.evidence?.source_url;
+    const transition =
+      evt.event_type === "repo_archived"
+        ? `status: archived (SPDX: \`${evt.new_spdx}\`)`
+        : evt.event_type === "stale_180d"
+          ? `status: inactive 180d+ (SPDX: \`${evt.new_spdx}\`)`
+          : `\`${evt.old_spdx}\` → \`${evt.new_spdx}\``;
     lines.push(
-      "## All Quiet This Week",
-      "",
-      "Zero verified license flips or archive events were detected in the past 7 days across our watchlist.",
-      "",
-      "### Featured Historical Shift to Remember",
+      `- **${kind} · [${evt.risk_level.toUpperCase()}] ${evt.repo}** — ${evt.event_type} (${transition})`,
+      `  - ${evt.summary_en}`,
+      `  - Evidence: ${link}`
+    );
+    if (evt.alternatives?.length) {
+      lines.push(`  - OSI alternatives: ${evt.alternatives.join(", ")}`);
+    }
+    lines.push("");
+  };
+
+  lines.push(`## License Changes This Week (${recentLicense.length})`, "");
+  if (recentLicense.length === 0) {
+    lines.push("No verified license flips were detected in the past 7 days across our watchlist.", "");
+  } else {
+    for (const evt of recentLicense) pushEvent(evt, "License change");
+  }
+
+  lines.push(`## Archive & Maintenance Notices This Week (${recentNotices.length})`, "");
+  if (recentNotices.length === 0) {
+    lines.push("No archive or inactivity notices were detected in the past 7 days.", "");
+  } else {
+    lines.push(
+      "These are archive or inactivity observations from the GitHub API sync. They are not license changes; the SPDX shown is the license the repository still carries.",
       ""
     );
-    const featured = events.find((e) => e.risk_level === "high") || events[0];
-    if (featured) {
-      lines.push(
-        `- **${featured.repo}** (\`${featured.old_spdx}\` → \`${featured.new_spdx}\`): ${featured.summary_en} ([source](${featured.evidence?.source_url || featured.evidence?.commit_url}))`
-      );
+    for (const evt of recentNotices) {
+      pushEvent(evt, evt.event_type === "stale_180d" ? "Inactivity notice" : "Archive notice");
     }
-  } else {
-    lines.push(`## ${recent.length} Verified Change(s) Detected`, "");
-    for (const evt of recent) {
+  }
+
+  if (recentLicense.length === 0 && classic.length > 0) {
+    lines.push(
+      `## Classic Relicensing to Remember (${classic.length} historical records, not this week's detections)`,
+      ""
+    );
+    for (const evt of classic) {
       const link = evt.evidence?.commit_url || evt.evidence?.source_url;
-      const transition =
-        evt.event_type === "repo_archived"
-          ? `status: archived (SPDX: \`${evt.new_spdx}\`)`
-          : `\`${evt.old_spdx}\` → \`${evt.new_spdx}\``;
+      const date = evt.evidence?.event_date || "";
       lines.push(
-        `- **[${evt.risk_level.toUpperCase()}] ${evt.repo}** — ${evt.event_type} (${transition})`,
-        `  - ${evt.summary_en}`,
-        `  - Evidence: ${link}`
+        `- **${evt.repo}**${date ? ` (${date})` : ""} (\`${evt.old_spdx}\` → \`${evt.new_spdx}\`): ${evt.summary_en} ([source](${link}))`
       );
-      if (evt.alternatives?.length) {
-        lines.push(`  - OSI alternatives: ${evt.alternatives.join(", ")}`);
-      }
-      lines.push("");
     }
+    lines.push("");
   }
 
   lines.push(
