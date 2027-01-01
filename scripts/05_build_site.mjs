@@ -263,7 +263,7 @@ function layout({ title, description, active, body, extraScript = "" }) {
   <footer>
     <div class="wrap">
       <p><strong>LicenseFlip</strong> — Source-linked open-source license change &amp; maintenance tracker. Informational data only; not legal advice.</p>
-      <p class="small">Zero server uploads for the stack scanner. <a href="${urlPath("/feed.xml")}">RSS Feed</a> · <a href="${urlPath("/sitemap.xml")}">Sitemap</a> · <a href="${urlPath("/sponsor/")}">Sponsor</a></p>
+      <p class="small">Zero server uploads for the stack scanner. <a href="${urlPath("/feed/")}">RSS Feed</a> · <a href="${urlPath("/feed.xml")}">Raw RSS XML</a> · <a href="${urlPath("/sitemap.xml")}">Sitemap</a> · <a href="${urlPath("/sponsor/")}">Sponsor</a></p>
     </div>
   </footer>
   ${extraScript ? `<script>${extraScript}</script>` : ""}
@@ -290,7 +290,7 @@ function subscribeBlock() {
       <div class="muted small">Get verified license shifts &amp; archive warnings every Monday via RSS or email. Zero spam.</div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <a class="btn btn-primary" href="${urlPath("/feed.xml")}">Follow RSS Feed</a>
+      <a class="btn btn-primary" href="${urlPath("/feed/")}">Follow RSS Feed</a>
       <a class="btn" href="mailto:${esc(SPONSOR_EMAIL)}?subject=Subscribe%20to%20LicenseFlip%20Weekly%20Digest&amp;body=Hi%2C%20please%20add%20me%20to%20the%20free%20LicenseFlip%20Weekly%20Digest.">Email Digest</a>
     </div>
   </div>`;
@@ -876,7 +876,7 @@ function main() {
   );
 
   // 5. Per-repo pages (/repo/<owner>/<name>/) + SVG badges (/badge/<owner>/<name>.svg)
-  const urls = [`${SITE_URL}/`, `${SITE_URL}/history/`, `${SITE_URL}/scan/`, `${SITE_URL}/sponsor/`];
+  const urls = [`${SITE_URL}/`, `${SITE_URL}/history/`, `${SITE_URL}/scan/`, `${SITE_URL}/sponsor/`, `${SITE_URL}/feed/`];
 
   for (const r of repoRows) {
     urls.push(`${SITE_URL}/repo/${r.repo}/`);
@@ -943,58 +943,11 @@ ${urls.map((u) => `  <url><loc>${esc(u)}</loc></url>`).join("\n")}
   writeOut("sitemap.xml", sitemap);
   writeOut("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
-  const feedXsl = `<?xml version="1.0" encoding="utf-8"?>
-<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
-  <xsl:output method="html" version="1.0" encoding="UTF-8" indent="yes"/>
-  <xsl:template match="/">
-    <html lang="en">
-      <head>
-        <meta charset="utf-8"/>
-        <meta name="viewport" content="width=device-width,initial-scale=1"/>
-        <title><xsl:value-of select="/rss/channel/title"/></title>
-        <link rel="stylesheet" href="${urlPath("/assets/style.css")}"/>
-      </head>
-      <body>
-        <header class="nav">
-          <div class="wrap nav-inner">
-            <a class="brand" href="${urlPath("/")}"><span class="brand-dot"></span>LicenseFlip</a>
-            <nav class="nav-links">
-              <a href="${urlPath("/")}">← Back to Radar</a>
-              <a href="${urlPath("/history/")}">History</a>
-              <a href="${urlPath("/scan/")}">Free Scanner</a>
-            </nav>
-          </div>
-        </header>
-        <main class="wrap">
-          <section class="hero" style="padding-bottom:14px;">
-            <h1>LicenseFlip RSS Feed</h1>
-            <p class="lead">This is a valid RSS 2.0 feed. Copy this page's URL into your RSS reader (Feedly, NetNewsWire, Reeder, Miniflux, etc.) to receive verified license-change &amp; archive alerts automatically.</p>
-            <pre class="codebox">${esc(SITE_URL)}/feed.xml</pre>
-          </section>
-          <section class="section">
-            <h2>Recent Verified Events</h2>
-            <xsl:for-each select="/rss/channel/item">
-              <article class="card">
-                <div class="event-meta">
-                  <strong><a target="_blank" rel="noopener noreferrer"><xsl:attribute name="href"><xsl:value-of select="link"/></xsl:attribute><xsl:value-of select="title"/></a></strong>
-                </div>
-                <p style="margin:6px 0 8px;"><xsl:value-of select="description"/></p>
-                <div class="small muted"><xsl:value-of select="pubDate"/> · <a target="_blank" rel="noopener noreferrer"><xsl:attribute name="href"><xsl:value-of select="link"/></xsl:attribute>Verified source ↗</a></div>
-              </article>
-            </xsl:for-each>
-          </section>
-        </main>
-      </body>
-    </html>
-  </xsl:template>
-</xsl:stylesheet>\n`;
-  writeOut("assets/feed.xsl", feedXsl);
-
   const rssOrdered = [
     ...events.filter((e) => !isArchiveNotice(e)),
     ...events.filter((e) => isArchiveNotice(e))
   ];
-  const rssItems = rssOrdered
+  const feedEntries = rssOrdered
     .slice(0, 20)
     .map((e) => {
       const link = e.evidence?.commit_url || e.evidence?.source_url || `${SITE_URL}/repo/${e.repo}/`;
@@ -1005,20 +958,53 @@ ${urls.map((u) => `  <url><loc>${esc(u)}</loc></url>`).join("\n")}
           : e.event_type === "stale_180d"
             ? `Inactivity notice [${e.risk_level.toUpperCase()}] ${e.repo}: Inactive 180d+ (SPDX: ${e.new_spdx || "?"})`
             : `${isClassicRelicensing(e) ? "Classic relicensing" : "License change"} [${e.risk_level.toUpperCase()}] ${e.repo}: ${e.old_spdx} -> ${e.new_spdx}`;
+      return { rssTitle, link, eventId: e.event_id, pubDate, category: eventKindLabel(e), description: e.summary_en };
+    });
+  const rssItems = feedEntries
+    .map(({ rssTitle, link, eventId, pubDate, category, description }) => {
       return `  <item>
     <title>${esc(rssTitle)}</title>
     <link>${esc(link)}</link>
-    <guid isPermaLink="false">${esc(e.event_id)}</guid>
+    <guid isPermaLink="false">${esc(eventId)}</guid>
     <pubDate>${pubDate}</pubDate>
-    <category>${esc(eventKindLabel(e))}</category>
-    <description>${esc(e.summary_en)}</description>
+    <category>${esc(category)}</category>
+    <description>${esc(description)}</description>
   </item>`;
     })
     .join("\n");
   writeOut(
+    "feed/index.html",
+    layout({
+      title: "LicenseFlip RSS Feed",
+      description: "Verified open-source license changes and archive alerts from LicenseFlip. Subscribe to the RSS feed in your favorite reader.",
+      active: "feed",
+      body: `
+        <section class="hero" style="padding-bottom:14px;">
+          <h1>LicenseFlip RSS Feed</h1>
+          <p class="lead">Copy the RSS 2.0 feed URL below into your RSS reader (Feedly, NetNewsWire, Reeder, Miniflux, etc.) to receive verified license-change &amp; archive alerts automatically.</p>
+          <pre class="codebox"><a href="${urlPath("/feed.xml")}">${esc(SITE_URL)}/feed.xml</a></pre>
+          <div class="hero-actions" style="margin-top:14px;">
+            <a class="btn btn-primary" href="${urlPath("/feed.xml")}">Open raw RSS XML</a>
+            <a class="btn" href="${urlPath("/history/")}">View History</a>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Recent Verified Events (${feedEntries.length})</h2>
+          ${feedEntries.length ? feedEntries.map(({ rssTitle, link, pubDate, category, description }) => `
+            <article class="card">
+              <div class="event-meta">
+                <strong><a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(rssTitle)}</a></strong>
+              </div>
+              <p style="margin:6px 0 8px;">${esc(description)}</p>
+              <div class="small muted">${esc(pubDate)} · ${esc(category)} · <a href="${esc(link)}" target="_blank" rel="noopener noreferrer">Verified source ↗</a></div>
+            </article>`).join("\n") : '<div class="card muted">No feed events yet.</div>'}
+          <p class="source-note"><strong>Source:</strong> LicenseFlip verified events and archives${lastSyncNote()}. Each item links to its verified source.</p>
+        </section>`
+    })
+  );
+  writeOut(
     "feed.xml",
     `<?xml version="1.0" encoding="UTF-8"?>
-<?xml-stylesheet type="text/xsl" href="${urlPath("/assets/feed.xsl")}"?>
 <rss version="2.0"><channel>
   <title>LicenseFlip — Open-Source License Change Tracker</title>
   <link>${esc(SITE_URL)}</link>
