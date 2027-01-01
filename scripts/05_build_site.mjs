@@ -214,6 +214,45 @@ pre.codebox { overflow-wrap: anywhere; white-space: pre-wrap; }
   .nav-links { gap: 14px; font-size: .88rem; }
   .hbar-row { grid-template-columns: 76px 1fr 84px; gap: 8px; }
 }
+
+.scan-unmatched { margin: 0 0 16px; border-left: 4px solid var(--accent-blue); }
+.scan-unmatched p { margin: 6px 0 0; }
+.scan-unmatched ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 10px 0 0; }
+.scan-unmatched li { max-width: 100%; overflow-wrap: anywhere; padding: 3px 8px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 3px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .82rem; }
+@media (max-width: 820px) {
+  .responsive-wrap { border: 0; background: transparent; overflow: visible; }
+  .responsive-table { display: block; width: 100%; }
+  .responsive-table > thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .responsive-table > tbody { display: block; width: 100%; }
+  .responsive-table > tbody > tr {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px; padding: 14px; margin: 0 0 10px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 3px;
+  }
+  .responsive-table > tbody > tr > td,
+  .responsive-table > tbody > tr:nth-child(even) > td,
+  .responsive-table > tbody > tr:hover > td {
+    display: flex; flex-wrap: wrap; align-items: baseline; align-content: flex-start;
+    gap: 4px 6px; min-width: 0; padding: 0; border: 0;
+    background: transparent; overflow-wrap: anywhere; white-space: normal !important; line-height: 1.45;
+  }
+  .responsive-table > tbody > tr > td::before {
+    content: attr(data-label); flex: 0 0 100%;
+    font-family: system-ui, sans-serif; color: var(--muted);
+    font-size: .69rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
+  }
+  .responsive-table > tbody > tr > td:first-child { grid-column: 1 / -1; display: block; font-size: 1rem; }
+  .responsive-table > tbody > tr > td:first-child::before { display: none; }
+  .responsive-home > tbody > tr > td:nth-child(4),
+  .responsive-scan > tbody > tr > td:nth-child(3) {
+    grid-column: 1 / -1; grid-row: 2; align-items: center;
+    padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  }
+  .responsive-home > tbody > tr > td:nth-child(4)::before,
+  .responsive-scan > tbody > tr > td:nth-child(3)::before { flex: 0 0 auto; margin-right: 4px; }
+  .responsive-scan > tbody > tr > td:nth-child(5) { grid-column: 1 / -1; }
+  .responsive-table .badge { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+}
 `;
 
 function layout({ title, description, active, body, extraScript = "" }) {
@@ -453,11 +492,11 @@ function renderScanResultHtml(hits, trackedSet) {
       const altText = h.alts.length
         ? h.alts.map((a) => renderAltLink(a.repo, trackedSet) + ` (${esc(a.spdx)})`).join(", ")
         : '<span class="muted">—</span>';
-      return `<tr><td><a href="${urlPath(`/repo/${esc(h.repo)}/`)}"><strong>${esc(h.name)}</strong></a><div class="mono small muted">${esc(h.repo)}</div></td><td class="mono small">${esc(h.spdx)}</td><td><span class="badge ${esc(h.cls)}">${esc(h.status)}</span></td><td class="mono small">${h.events}</td><td class="small">${altText}</td></tr>`;
+      return `<tr role="row"><td role="cell" data-label="Component"><a href="${urlPath(`/repo/${esc(h.repo)}/`)}"><strong>${esc(h.name)}</strong></a><div class="mono small muted">${esc(h.repo)}</div></td><td role="cell" data-label="SPDX" class="mono small">${esc(h.spdx)}</td><td role="cell" data-label="Status"><span class="badge ${esc(h.cls)}">${esc(h.status)}</span></td><td role="cell" data-label="Events" class="mono small">${h.events}</td><td role="cell" data-label="OSI Alternatives" class="small">${altText}</td></tr>`;
     })
     .join("\n");
   return `<div class="scan-summary"><strong style="font-size:.95rem;">Stack Risk Breakdown (${hits.length} matched)</strong><div class="stacked-bar">${barSegs}</div><div class="scan-tiles">${tiles}</div></div>
-          <div class="table-wrap"><table><thead><tr><th>Component</th><th>SPDX</th><th>Status</th><th>Events</th><th>OSI Alternatives</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+          <div class="table-wrap responsive-wrap"><table role="table" aria-label="Scan results" class="responsive-table responsive-scan"><thead role="rowgroup"><tr role="row"><th role="columnheader">Component</th><th role="columnheader">SPDX</th><th role="columnheader">Status</th><th role="columnheader">Events</th><th role="columnheader">OSI Alternatives</th></tr></thead><tbody role="rowgroup">${rows}</tbody></table></div>`;
 }
 
 function renderEventCard(evt, trackedSet) {
@@ -536,13 +575,13 @@ function main() {
   const tableRowsHtml = repoRows
     .map((r) => {
       const searchBlob = `${r.repo} ${r.display_name} ${r.category} ${r.spdx || ""} ${r.status.text}`.toLowerCase();
-      return `<tr data-search="${esc(searchBlob)}" data-cat="${esc(r.category)}" data-status="${esc(r.status.text)}">
-        <td><a href="${urlPath(`/repo/${esc(r.repo)}/`)}"><strong>${esc(r.display_name)}</strong></a><div class="mono muted small">${esc(r.repo)}</div></td>
-        <td><span class="badge badge-info">${esc(r.category)}</span></td>
-        <td class="mono small">${esc(r.spdx || "Syncing")}</td>
-        <td><span class="badge ${r.status.cls}">${esc(r.status.text)}</span></td>
-        <td class="mono small">${r.health !== null ? `<div class="health-cell"><div class="health-bar"><div class="health-fill" style="width:${r.health}%;background:${healthColor(r.health)}"></div></div><span>${r.health}</span></div>` : "—"}</td>
-        <td class="mono small" style="white-space:nowrap;">${r.repoEvents.length > 0 ? `${r.repoEvents.length} event(s)` : "Clean"}</td>
+      return `<tr role="row" data-search="${esc(searchBlob)}" data-cat="${esc(r.category)}" data-status="${esc(r.status.text)}">
+        <td role="cell" data-label="Repository"><a href="${urlPath(`/repo/${esc(r.repo)}/`)}"><strong>${esc(r.display_name)}</strong></a><div class="mono muted small">${esc(r.repo)}</div></td>
+        <td role="cell" data-label="Category"><span class="badge badge-info">${esc(r.category)}</span></td>
+        <td role="cell" data-label="SPDX" class="mono small">${esc(r.spdx || "Syncing")}</td>
+        <td role="cell" data-label="Status"><span class="badge ${r.status.cls}">${esc(r.status.text)}</span></td>
+        <td role="cell" data-label="Health" class="mono small">${r.health !== null ? `<div class="health-cell"><div class="health-bar"><div class="health-fill" style="width:${r.health}%;background:${healthColor(r.health)}"></div></div><span>${r.health}</span></div>` : "—"}</td>
+        <td role="cell" data-label="History" class="mono small" style="white-space:nowrap;">${r.repoEvents.length > 0 ? `${r.repoEvents.length} event(s)` : "Clean"}</td>
       </tr>`;
     })
     .join("\n");
@@ -583,10 +622,10 @@ function main() {
         <span class="muted small" id="count-label">Showing ${repoRows.length} repositories</span>
       </div>
       ${renderColorKey()}
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Repository</th><th>Category</th><th>SPDX</th><th>Status</th><th>Health</th><th>History</th></tr></thead>
-          <tbody id="repo-tbody">${tableRowsHtml}</tbody>
+      <div class="table-wrap responsive-wrap">
+        <table role="table" aria-label="Watched Repositories" class="responsive-table responsive-home">
+          <thead role="rowgroup"><tr role="row"><th role="columnheader">Repository</th><th role="columnheader">Category</th><th role="columnheader">SPDX</th><th role="columnheader">Status</th><th role="columnheader">Health</th><th role="columnheader">History</th></tr></thead>
+          <tbody role="rowgroup" id="repo-tbody">${tableRowsHtml}</tbody>
         </table>
       </div>
       <p class="source-note"><strong>Source:</strong> LicenseFlip watchlist and GitHub API snapshot${lastSyncNote()}. Health is a maintenance score computed from repository activity.</p>
@@ -607,8 +646,9 @@ function main() {
           <option value="OSI Permissive">OSI Permissive</option>
           <option value="OSI Copyleft">OSI Copyleft</option>
           <option value="Restrictive / Non-OSI">Restrictive / Non-OSI</option>
+          <option value="Review Required">Review Required</option>
           <option value="Archived">Archived</option>
-          <option value="Pending Sync">Pending Sync</option>
+          ${repoRows.some((r) => r.status.text === "Pending Sync") ? '<option value="Pending Sync">Pending Sync</option>' : ""}
         </select>
       </div>
       </aside>
@@ -748,9 +788,186 @@ function main() {
         var re = new RegExp('(^|[^a-z0-9@/_-])' + escaped + '($|[^a-z0-9/_-])');
         return re.test(raw);
       }
+function extractScanItems(text) {
+  var items = [];
+  var seen = Object.create(null);
+  function add(name, alternative) {
+    if (typeof name !== 'string') return;
+    name = name.trim();
+    if (!name) return;
+    var key = name.toLowerCase();
+    if (seen[key]) return;
+    seen[key] = true;
+    items.push({ name: name, alternative: alternative || '' });
+  }
+  function isObject(v) { return v !== null && typeof v === 'object' && !Array.isArray(v); }
+
+  var parsed, parsedOk = false;
+  try { parsed = JSON.parse(text); parsedOk = true; }
+  catch (e) {
+    var trimmed = text.trim();
+    if (trimmed.charAt(0) === '"') {
+      try { parsed = JSON.parse('{' + trimmed + '}'); parsedOk = true; } catch (e2) {}
+    }
+  }
+  if (parsedOk && (isObject(parsed) || Array.isArray(parsed))) {
+    if (Array.isArray(parsed)) {
+      parsed.forEach(function(v) {
+        if (typeof v === 'string') add(v);
+        else if (isObject(v)) add(typeof v.image === 'string' ? v.image : v.name);
+      });
+      return items;
+    }
+    var depKeys = ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies'];
+    var hasDeps = depKeys.some(function(k) { return isObject(parsed[k]); });
+    function addDeps(obj) {
+      Object.keys(obj).forEach(function(k) {
+        var v = obj[k];
+        var alias = typeof v === 'string' && v.indexOf('npm:') === 0 ? v.slice(4) : '';
+        if (alias) {
+          var at = alias.indexOf('@', alias.charAt(0) === '@' ? 1 : 0);
+          if (at >= 0) alias = alias.slice(0, at);
+        }
+        add(k, alias);
+      });
+    }
+    if (hasDeps) {
+      depKeys.forEach(function(k) { if (isObject(parsed[k])) addDeps(parsed[k]); });
+    } else if (isObject(parsed.services)) {
+      Object.keys(parsed.services).forEach(function(k) {
+        var s = parsed.services[k];
+        add(isObject(s) && typeof s.image === 'string' ? s.image : k);
+      });
+    } else if (!(typeof parsed.name === 'string' && ('version' in parsed || 'scripts' in parsed || 'private' in parsed))) {
+      addDeps(parsed);
+    }
+    return items;
+  }
+
+  function yamlValue(v) {
+    v = v.trim();
+    var q = v.charAt(0);
+    if (q === '"' || q === "'") {
+      var end = v.indexOf(q, 1);
+      if (end >= 0) return v.slice(1, end).trim();
+    }
+    for (var i = 0; i < v.length; i++) {
+      if (v.charAt(i) === '#' && (i === 0 || v.charAt(i-1) === ' ' || v.charAt(i-1) === '\\t')) return v.slice(0, i).trim();
+    }
+    return v;
+  }
+  var lines = text.split(/\\r\\n|\\n|\\r/);
+  var imageRe = /^(?:-\\s*)?(?:image|"image"|'image')\\s*:\\s*(.*)$/;
+  var isCompose = lines.some(function(line) {
+    var t = line.trim();
+    return /^services\\s*:\\s*(?:#.*)?$/.test(t) || imageRe.test(t);
+  });
+  if (isCompose) {
+    var inServices = false, servicesIndent = 0, childIndent = -1, current = null, services = [];
+    lines.forEach(function(line) {
+      var t = line.trim();
+      if (!t || t.charAt(0) === '#') return;
+      var expanded = line.replace(/\\t/g, '  ');
+      var ind = expanded.length - expanded.trimStart().length;
+      if (/^services\\s*:\\s*(?:#.*)?$/.test(t)) {
+        inServices = true; servicesIndent = ind; childIndent = -1; current = null;
+        return;
+      }
+      if (inServices && ind <= servicesIndent) {
+        inServices = false; current = null;
+      }
+      if (inServices) {
+        if (childIndent < 0) childIndent = ind;
+        if (ind === childIndent) {
+          var sm = t.match(/^(?:"([^"]+)"|'([^']+)'|([^:]+))\\s*:\\s*(.*)$/);
+          if (sm) {
+            current = { name: sm[1] || sm[2] || sm[3], images: [] };
+            services.push(current);
+            var flowImage = sm[4].match(/[{,]\\s*["']?image["']?\\s*:\\s*("[^"]*"|'[^']*'|[^,}]+)/);
+            if (flowImage) {
+              var fv = yamlValue(flowImage[1]);
+              current.images.push(fv);
+              add(fv);
+            }
+            return;
+          }
+        }
+      }
+      var im = t.match(imageRe);
+      if (im) {
+        var value = yamlValue(im[1]);
+        if (value) {
+          add(value);
+          if (current) current.images.push(value);
+        }
+      }
+    });
+    services.forEach(function(s) { if (!s.images.length) add(s.name); });
+    return items;
+  }
+
+  lines.forEach(function(line) {
+    var t = line.trim();
+    if (!t || t.charAt(0) === '#') return;
+    t = t.replace(/^[-*]\\s+/, '').replace(/^\\d+[.)]\\s+/, '');
+    t.split(/[,;]+/).forEach(function(part) {
+      part = part.trim();
+      if (!part) return;
+      var whole = part.toLowerCase();
+      var displayMatch = INDEX.some(function(item) { return String(item.name || '').toLowerCase() === whole; });
+      if (displayMatch && /\\s/.test(part)) {
+        add(part);
+        return;
+      }
+      part.split(/\\s+/).forEach(function(token) {
+        token = token.trim();
+        if (!token || /^[\\[\\]{}]+$/.test(token)) return;
+        var q = token.charAt(0);
+        if ((q === '"' || q === "'") && token.length > 1 && token.charAt(token.length-1) === q) token = token.slice(1,-1);
+        if (token.charAt(0) === '[' || token.charAt(token.length-1) === ']') {
+          token = token.replace(/^\\[+/, '').replace(/\\]+$/, '').replace(/^["']|["']$/g, '');
+        }
+        add(token);
+      });
+    });
+  });
+  return items;
+}
+      function itemMatchesWatchlist(text) {
+        if (!text) return false;
+        var raw = text.toLowerCase();
+        return INDEX.some(function(item) {
+          var shortName = (item.repo.split('/')[1] || '').toLowerCase();
+          return matchToken(raw, item.repo) || (shortName.length >= 3 && matchToken(raw, shortName))
+            || item.docker.some(function(d) { return matchToken(raw, d); })
+            || item.npm.some(function(n) { return matchToken(raw, n); });
+        });
+      }
+      var CONTACT_EMAIL = ${JSON.stringify(SPONSOR_EMAIL)};
+      function itemCoverage(text) {
+        var items = extractScanItems(text);
+        var unmatched = items.filter(function(item) {
+          if (itemMatchesWatchlist(item.name) || itemMatchesWatchlist(item.alternative)) return false;
+          var display = INDEX.find(function(w) { return String(w.name || '').toLowerCase() === item.name.toLowerCase(); });
+          return !(display && itemMatchesWatchlist(display.repo));
+        }).map(function(item) { return item.name; });
+        var contact = '<p>Want us to track a dependency you rely on? Email <a href="mailto:' + escHtml(CONTACT_EMAIL) + '?subject=LicenseFlip%20tracking%20request">' + escHtml(CONTACT_EMAIL) + '</a>.</p>';
+        if (!unmatched.length) {
+          return items.length
+            ? '<p class="muted small scan-coverage">All ' + items.length + ' listed item(s) matched the current watchlist.</p>'
+            : '<div class="card scan-unmatched"><strong>No individual dependency names were identified in this input.</strong><p>Only projects in the current watchlist are checked.</p>' + contact + '</div>';
+        }
+        return '<div class="card scan-unmatched" id="scan-unmatched"><strong>Not matched (' + unmatched.length + ')</strong>'
+          + '<ul>' + unmatched.map(function(n) { return '<li>' + escHtml(n) + '</li>'; }).join('') + '</ul>'
+          + '<p class="muted small">These items are not in the current watchlist (' + INDEX.length + ' repos). Their licenses and status were not checked.</p>'
+          + contact + '</div>';
+      }
+
+
       function run(){
         var raw = input.value.toLowerCase();
         if (!raw.trim()) { out.innerHTML = '<div class="card muted">Paste a file above to scan.</div>'; return; }
+        var coverage = itemCoverage(input.value);
         var hits = [];
         INDEX.forEach(function(item){
           var shortName = (item.repo.split('/')[1] || '').toLowerCase();
@@ -760,7 +977,7 @@ function main() {
           if (matched) hits.push(item);
         });
         if (!hits.length) {
-          out.innerHTML = '<div class="card"><strong>No matches in current watchlist (' + INDEX.length + ' repos).</strong><div class="muted small" style="margin-top:4px;">Want us to track a dependency you rely on? Suggest it via GitHub PR to <code>data/watchlist.json</code>.</div></div>';
+          out.innerHTML = '<div class="card"><strong>No matches in current watchlist (' + INDEX.length + ' repos).</strong><div class="muted small" style="margin-top:4px;">This scan only checks projects in the current LicenseFlip watchlist.</div></div>' + coverage;
           return;
         }
         var rows = hits.map(function(h){
@@ -770,11 +987,11 @@ function main() {
               : '<a href="https://github.com/' + escHtml(a.repo) + '" target="_blank" rel="noopener noreferrer">' + escHtml(a.repo) + ' ↗</a>';
             return link + ' (' + escHtml(a.spdx) + ')';
           }).join(', ') : '<span class="muted">—</span>';
-          return '<tr><td><a href="' + BASE + '/repo/' + escHtml(h.repo) + '/"><strong>' + escHtml(h.name) + '</strong></a><div class="mono small muted">' + escHtml(h.repo) + '</div></td>'
-            + '<td class="mono small">' + escHtml(h.spdx) + '</td>'
-            + '<td><span class="badge ' + escHtml(h.cls) + '">' + escHtml(h.status) + '</span></td>'
-            + '<td class="mono small">' + h.events + '</td>'
-            + '<td class="small">' + altText + '</td></tr>';
+          return '<tr role="row"><td role="cell" data-label="Component"><a href="' + BASE + '/repo/' + escHtml(h.repo) + '/"><strong>' + escHtml(h.name) + '</strong></a><div class="mono small muted">' + escHtml(h.repo) + '</div></td>'
+            + '<td role="cell" data-label="SPDX" class="mono small">' + escHtml(h.spdx) + '</td>'
+            + '<td role="cell" data-label="Status"><span class="badge ' + escHtml(h.cls) + '">' + escHtml(h.status) + '</span></td>'
+            + '<td role="cell" data-label="Events" class="mono small">' + h.events + '</td>'
+            + '<td role="cell" data-label="OSI Alternatives" class="small">' + altText + '</td></tr>';
         }).join('');
         var counts = { 'OSI Permissive': 0, 'OSI Copyleft': 0, 'Restrictive / Non-OSI': 0, 'Review Required': 0, 'Archived': 0 };
         hits.forEach(function(h){ counts[h.status] = (counts[h.status] || 0) + 1; });
@@ -797,7 +1014,8 @@ function main() {
           + '<div class="stacked-bar">' + barSegs + '</div>'
           + '<div class="scan-tiles">' + tiles + '</div></div>';
         out.innerHTML = summaryHtml
-          + '<div class="table-wrap"><table><thead><tr><th>Component</th><th>SPDX</th><th>Status</th><th>Events</th><th>OSI Alternatives</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+          + coverage
+          + '<div class="table-wrap responsive-wrap"><table role="table" aria-label="Scan results" class="responsive-table responsive-scan"><thead role="rowgroup"><tr role="row"><th role="columnheader">Component</th><th role="columnheader">SPDX</th><th role="columnheader">Status</th><th role="columnheader">Events</th><th role="columnheader">OSI Alternatives</th></tr></thead><tbody role="rowgroup">' + rows + '</tbody></table></div>';
       }
       document.getElementById('run-scan').addEventListener('click', run);
       var SAMPLES = ${JSON.stringify(SCAN_SAMPLES)};
