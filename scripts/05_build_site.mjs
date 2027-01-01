@@ -10,7 +10,7 @@ const DIST = path.join(ROOT, "dist");
 const SITE_URL = (process.env.SITE_URL || "https://licenseflip.dev").replace(/\/$/, "");
 const RAW_BASE = (process.env.BASE_PATH || "").trim();
 const BASE_PATH = RAW_BASE && RAW_BASE !== "/" ? `/${RAW_BASE.replace(/^\/+|\/+$/g, "")}` : "";
-const SPONSOR_EMAIL = (process.env.SPONSOR_EMAIL || "xuanhengtang@muse.ai").trim();
+const SPONSOR_EMAIL = (process.env.SPONSOR_EMAIL || "honwastudio@muse.ai").trim();
 const RAW_PAY_URL = (process.env.SPONSOR_PAY_URL || "https://buy.stripe.com/fZu4gzeZXa5U2ct6Iq0oM00").trim();
 const SPONSOR_PAY_URL = /^https:\/\//i.test(RAW_PAY_URL) ? RAW_PAY_URL : "";
 const SUBSCRIBE_ACTION = (process.env.SUBSCRIBE_ACTION || "").trim(); // e.g. Beehiiv/Buttondown form URL
