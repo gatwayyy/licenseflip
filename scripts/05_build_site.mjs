@@ -1051,16 +1051,16 @@ function extractScanItems(text) {
       body: `
         <section class="hero" style="padding-bottom:10px;">
           <h1>Sponsor LicenseFlip</h1>
-          <p class="lead">Reach developers, DevOps engineers, and self-hosters actively evaluating open-source stacks and licensing risk.</p>
+          <p class="lead">LicenseFlip is 100% free to use with no paywalls or tracking cookies. One clean, ad-blocker-friendly sponsor slot keeps the tracker running.</p>
         </section>
-        <div class="grid-2 section">
+        <div class="section" style="max-width:680px;">
           <div class="card">
             <h3 style="margin-top:0;">Weekly Sponsor Slot — $49 / week</h3>
-            <p class="muted small">Launch pricing while growing our early subscriber base.</p>
+            <p class="muted small">Limited to 1 sponsor per week. Reach developers, DevOps engineers, and self-hosters checking open-source license and archive risk.</p>
             <ul class="small" style="padding-left:18px;">
-              <li>Clean text-only banner across all tracker &amp; scanner pages (no popups, ad-blocker friendly)</li>
-              <li>One concise mention + link in that week's License Digest email</li>
-              <li>Limited to 1 sponsor per week</li>
+              <li>Clean text-only banner across all 300+ tracker &amp; scanner pages (no popups, ad-blocker friendly)</li>
+              <li>One concise mention + link in that week's License Digest issue/feed</li>
+              <li>Direct support for keeping the public watchlist free</li>
             </ul>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
               ${
@@ -1076,20 +1076,7 @@ function extractScanItems(text) {
                 : ""
             }
           </div>
-          <div class="card">
-            <h3 style="margin-top:0;">Upcoming Pro Monitoring (Waitlist)</h3>
-            <p class="muted small">Want automated alerts on your own GitHub org repositories?</p>
-            <ul class="small" style="padding-left:18px;">
-              <li><strong>Free:</strong> Public tracker, local browser scanner, weekly digest</li>
-              <li><strong>Pro ($9/mo planned):</strong> Personal watchlist + instant Email/Slack/Webhook alerts</li>
-              <li><strong>Team ($29/mo planned):</strong> Org-wide GitHub App scanning &amp; SPDX/CSV reports</li>
-            </ul>
-            <p class="muted small">Pro and Team are planned and not on sale yet. Join the waitlist by email; nothing is charged.</p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <a class="btn btn-primary" href="mailto:${esc(SPONSOR_EMAIL)}?subject=LicenseFlip%20Pro%20Waitlist%20(%249%2Fmo)&amp;body=Hi%2C%20please%20add%20me%20to%20the%20LicenseFlip%20Pro%20waitlist.">Join Pro Waitlist ($9/mo planned)</a>
-              <a class="btn" href="mailto:${esc(SPONSOR_EMAIL)}?subject=LicenseFlip%20Team%20Waitlist%20(%2429%2Fmo)&amp;body=Hi%2C%20please%20add%20me%20to%20the%20LicenseFlip%20Team%20waitlist.">Join Team Waitlist ($29/mo planned)</a>
-            </div>
-          </div>
+          <p class="muted small" style="margin-top:14px;">Interested in a longer placement or developer-friendly partnership? Email <a href="mailto:${esc(SPONSOR_EMAIL)}">${esc(SPONSOR_EMAIL)}</a>.</p>
         </div>
       `
     })

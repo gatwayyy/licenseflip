@@ -1528,7 +1528,7 @@
     ]
   },
   {
-    "repo": "ferretdb/FerretDB",
+    "repo": "FerretDB/FerretDB",
     "display_name": "FerretDB",
     "category": "database",
     "priority": "tier2",
@@ -2839,7 +2839,7 @@
     "npm_aliases": []
   },
   {
-    "repo": "oneuptime/oneuptime",
+    "repo": "OneUptime/oneuptime",
     "display_name": "OneUptime",
     "category": "devtool",
     "priority": "tier2",
