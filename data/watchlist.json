@@ -1,102 +1,3330 @@
 [
-  { "repo": "hashicorp/terraform", "display_name": "Terraform", "category": "infra", "priority": "tier1", "known_commercial_entity": "HashiCorp (IBM)", "docker_aliases": ["hashicorp/terraform"], "npm_aliases": [] },
-  { "repo": "opentofu/opentofu", "display_name": "OpenTofu", "category": "infra", "priority": "tier1", "known_commercial_entity": "Linux Foundation", "docker_aliases": ["ghcr.io/opentofu/opentofu"], "npm_aliases": [] },
-  { "repo": "hashicorp/vault", "display_name": "Vault", "category": "infra", "priority": "tier1", "known_commercial_entity": "HashiCorp (IBM)", "docker_aliases": ["hashicorp/vault", "vault"], "npm_aliases": [] },
-  { "repo": "openbao/openbao", "display_name": "OpenBao", "category": "infra", "priority": "tier1", "known_commercial_entity": "Linux Foundation", "docker_aliases": ["quay.io/openbao/openbao"], "npm_aliases": [] },
-  { "repo": "hashicorp/consul", "display_name": "Consul", "category": "infra", "priority": "tier2", "known_commercial_entity": "HashiCorp (IBM)", "docker_aliases": ["hashicorp/consul", "consul"], "npm_aliases": [] },
-  { "repo": "hashicorp/nomad", "display_name": "Nomad", "category": "infra", "priority": "tier2", "known_commercial_entity": "HashiCorp (IBM)", "docker_aliases": ["hashicorp/nomad"], "npm_aliases": [] },
-  { "repo": "traefik/traefik", "display_name": "Traefik", "category": "infra", "priority": "tier1", "known_commercial_entity": "Traefik Labs", "docker_aliases": ["traefik"], "npm_aliases": [] },
-  { "repo": "caddyserver/caddy", "display_name": "Caddy", "category": "infra", "priority": "tier1", "known_commercial_entity": "ZeroSSL", "docker_aliases": ["caddy"], "npm_aliases": [] },
-  { "repo": "elastic/elasticsearch", "display_name": "Elasticsearch", "category": "database", "priority": "tier1", "known_commercial_entity": "Elastic", "docker_aliases": ["elasticsearch"], "npm_aliases": ["@elastic/elasticsearch"] },
-  { "repo": "opensearch-project/OpenSearch", "display_name": "OpenSearch", "category": "database", "priority": "tier1", "known_commercial_entity": "Linux Foundation", "docker_aliases": ["opensearchproject/opensearch"], "npm_aliases": ["@opensearch-project/opensearch"] },
-  { "repo": "redis/redis", "display_name": "Redis", "category": "database", "priority": "tier1", "known_commercial_entity": "Redis Inc.", "docker_aliases": ["redis", "docker.io/library/redis", "bitnami/redis"], "npm_aliases": ["redis", "ioredis"] },
-  { "repo": "valkey-io/valkey", "display_name": "Valkey", "category": "database", "priority": "tier1", "known_commercial_entity": "Linux Foundation", "docker_aliases": ["valkey/valkey"], "npm_aliases": [] },
-  { "repo": "mongodb/mongo", "display_name": "MongoDB", "category": "database", "priority": "tier1", "known_commercial_entity": "MongoDB Inc.", "docker_aliases": ["mongo", "mongodb/mongodb-community-server"], "npm_aliases": ["mongodb"] },
-  { "repo": "cockroachdb/cockroach", "display_name": "CockroachDB", "category": "database", "priority": "tier1", "known_commercial_entity": "Cockroach Labs", "docker_aliases": ["cockroachdb/cockroach"], "npm_aliases": [] },
-  { "repo": "postgres/postgres", "display_name": "PostgreSQL", "category": "database", "priority": "tier1", "known_commercial_entity": "PostgreSQL Global Dev Group", "docker_aliases": ["postgres"], "npm_aliases": ["pg"] },
-  { "repo": "ClickHouse/ClickHouse", "display_name": "ClickHouse", "category": "database", "priority": "tier1", "known_commercial_entity": "ClickHouse Inc.", "docker_aliases": ["clickhouse/clickhouse-server"], "npm_aliases": ["@clickhouse/client"] },
-  { "repo": "duckdb/duckdb", "display_name": "DuckDB", "category": "database", "priority": "tier2", "known_commercial_entity": "DuckDB Foundation", "docker_aliases": [], "npm_aliases": ["duckdb"] },
-  { "repo": "meilisearch/meilisearch", "display_name": "Meilisearch", "category": "database", "priority": "tier2", "known_commercial_entity": "Meilisearch", "docker_aliases": ["getmeili/meilisearch"], "npm_aliases": ["meilisearch"] },
-  { "repo": "qdrant/qdrant", "display_name": "Qdrant", "category": "database", "priority": "tier2", "known_commercial_entity": "Qdrant", "docker_aliases": ["qdrant/qdrant"], "npm_aliases": ["@qdrant/js-client-rest"] },
-  { "repo": "minio/minio", "display_name": "MinIO", "category": "infra", "priority": "tier1", "known_commercial_entity": "MinIO Inc.", "docker_aliases": ["minio/minio", "quay.io/minio/minio"], "npm_aliases": ["minio"] },
-  { "repo": "grafana/grafana", "display_name": "Grafana", "category": "devtool", "priority": "tier1", "known_commercial_entity": "Grafana Labs", "docker_aliases": ["grafana/grafana"], "npm_aliases": [] },
-  { "repo": "prometheus/prometheus", "display_name": "Prometheus", "category": "devtool", "priority": "tier1", "known_commercial_entity": "CNCF", "docker_aliases": ["prom/prometheus"], "npm_aliases": [] },
-  { "repo": "getsentry/sentry", "display_name": "Sentry", "category": "devtool", "priority": "tier1", "known_commercial_entity": "Functional Software Inc.", "docker_aliases": ["getsentry/sentry"], "npm_aliases": ["@sentry/node", "@sentry/browser", "@sentry/nextjs"] },
-  { "repo": "SigNoz/signoz", "display_name": "SigNoz", "category": "devtool", "priority": "tier2", "known_commercial_entity": "SigNoz", "docker_aliases": ["signoz/signoz"], "npm_aliases": [] },
-  { "repo": "go-gitea/gitea", "display_name": "Gitea", "category": "devtool", "priority": "tier1", "known_commercial_entity": "Gitea Ltd.", "docker_aliases": ["gitea/gitea"], "npm_aliases": [] },
-  { "repo": "PostHog/posthog", "display_name": "PostHog", "category": "devtool", "priority": "tier1", "known_commercial_entity": "PostHog Inc.", "docker_aliases": ["posthog/posthog"], "npm_aliases": ["posthog-js", "posthog-node"] },
-  { "repo": "plausible/analytics", "display_name": "Plausible Analytics", "category": "devtool", "priority": "tier2", "known_commercial_entity": "Plausible Insights", "docker_aliases": ["ghcr.io/plausible/community-edition", "plausible/analytics"], "npm_aliases": [] },
-  { "repo": "umami-software/umami", "display_name": "Umami", "category": "devtool", "priority": "tier2", "known_commercial_entity": "Umami Software", "docker_aliases": ["ghcr.io/umami-software/umami"], "npm_aliases": [] },
-  { "repo": "n8n-io/n8n", "display_name": "n8n", "category": "automation", "priority": "tier1", "known_commercial_entity": "n8n GmbH", "docker_aliases": ["n8nio/n8n", "docker.n8n.io/n8nio/n8n"], "npm_aliases": ["n8n"] },
-  { "repo": "coollabsio/coolify", "display_name": "Coolify", "category": "selfhosted", "priority": "tier1", "known_commercial_entity": "CoolLabs", "docker_aliases": ["ghcr.io/coollabsio/coolify"], "npm_aliases": [] },
-  { "repo": "Dokploy/dokploy", "display_name": "Dokploy", "category": "selfhosted", "priority": "tier2", "known_commercial_entity": "Dokploy", "docker_aliases": ["dokploy/dokploy"], "npm_aliases": [] },
-  { "repo": "supabase/supabase", "display_name": "Supabase", "category": "selfhosted", "priority": "tier1", "known_commercial_entity": "Supabase Inc.", "docker_aliases": ["supabase/studio", "supabase/gotrue"], "npm_aliases": ["@supabase/supabase-js"] },
-  { "repo": "appwrite/appwrite", "display_name": "Appwrite", "category": "selfhosted", "priority": "tier2", "known_commercial_entity": "Appwrite", "docker_aliases": ["appwrite/appwrite"], "npm_aliases": ["appwrite", "node-appwrite"] },
-  { "repo": "pocketbase/pocketbase", "display_name": "PocketBase", "category": "selfhosted", "priority": "tier2", "known_commercial_entity": null, "docker_aliases": ["ghcr.io/muchobien/pocketbase", "ghcr.io/pocketbase/pocketbase"], "npm_aliases": ["pocketbase"] },
-  { "repo": "directus/directus", "display_name": "Directus", "category": "selfhosted", "priority": "tier1", "known_commercial_entity": "Directus", "docker_aliases": ["directus/directus"], "npm_aliases": ["directus", "@directus/sdk"] },
-  { "repo": "immich-app/immich", "display_name": "Immich", "category": "selfhosted", "priority": "tier1", "known_commercial_entity": "FUTO", "docker_aliases": ["ghcr.io/immich-app/immich-server"], "npm_aliases": [] },
-  { "repo": "dani-garcia/vaultwarden", "display_name": "Vaultwarden", "category": "selfhosted", "priority": "tier1", "known_commercial_entity": null, "docker_aliases": ["vaultwarden/server"], "npm_aliases": [] },
-  { "repo": "ollama/ollama", "display_name": "Ollama", "category": "ai", "priority": "tier1", "known_commercial_entity": "Ollama Inc.", "docker_aliases": ["ollama/ollama"], "npm_aliases": ["ollama"] },
-  { "repo": "vllm-project/vllm", "display_name": "vLLM", "category": "ai", "priority": "tier1", "known_commercial_entity": null, "docker_aliases": ["vllm/vllm-openai"], "npm_aliases": [] },
-  { "repo": "langgenius/dify", "display_name": "Dify", "category": "ai", "priority": "tier1", "known_commercial_entity": "LangGenius", "docker_aliases": ["langgenius/dify-api", "langgenius/dify-web"], "npm_aliases": [] },
-  { "repo": "open-telemetry/opentelemetry-collector", "display_name": "OpenTelemetry Collector", "category": "devtool", "priority": "tier1", "known_commercial_entity": "CNCF", "docker_aliases": ["otel/opentelemetry-collector"], "npm_aliases": [] },
-  { "repo": "activepieces/activepieces", "display_name": "Activepieces", "category": "automation", "priority": "tier2", "known_commercial_entity": "Activepieces Inc.", "docker_aliases": ["activepieces/activepieces"], "npm_aliases": [] },
-  { "repo": "rustfs/rustfs", "display_name": "RustFS", "category": "infra", "priority": "tier2", "known_commercial_entity": null, "docker_aliases": ["rustfs/rustfs"], "npm_aliases": [] },
-  { "repo": "MariaDB/server", "display_name": "MariaDB", "category": "database", "priority": "tier1", "known_commercial_entity": "MariaDB Foundation", "docker_aliases": ["mariadb"], "npm_aliases": ["mariadb"] },
-  { "repo": "timescale/timescaledb", "display_name": "TimescaleDB", "category": "database", "priority": "tier1", "known_commercial_entity": "Timescale Inc.", "docker_aliases": ["timescale/timescaledb"], "npm_aliases": [] },
-  { "repo": "scylladb/scylladb", "display_name": "ScyllaDB", "category": "database", "priority": "tier2", "known_commercial_entity": "ScyllaDB Inc.", "docker_aliases": ["scylladb/scylla"], "npm_aliases": [] },
-  { "repo": "dragonflydb/dragonfly", "display_name": "Dragonfly", "category": "database", "priority": "tier1", "known_commercial_entity": "DragonflyDB Inc.", "docker_aliases": ["docker.dragonflydb.io/dragonflydb/dragonfly"], "npm_aliases": [] },
-  { "repo": "neo4j/neo4j", "display_name": "Neo4j", "category": "database", "priority": "tier2", "known_commercial_entity": "Neo4j Inc.", "docker_aliases": ["neo4j"], "npm_aliases": ["neo4j-driver"] },
-  { "repo": "surrealdb/surrealdb", "display_name": "SurrealDB", "category": "database", "priority": "tier2", "known_commercial_entity": "SurrealDB Ltd.", "docker_aliases": ["surrealdb/surrealdb"], "npm_aliases": ["surrealdb"] },
-  { "repo": "milvus-io/milvus", "display_name": "Milvus", "category": "database", "priority": "tier2", "known_commercial_entity": "Zilliz", "docker_aliases": ["milvusdb/milvus"], "npm_aliases": ["@zilliz/milvus2-sdk-node"] },
-  { "repo": "chroma-core/chroma", "display_name": "Chroma", "category": "database", "priority": "tier2", "known_commercial_entity": "Chroma", "docker_aliases": ["chromadb/chroma"], "npm_aliases": ["chromadb"] },
-  { "repo": "weaviate/weaviate", "display_name": "Weaviate", "category": "database", "priority": "tier2", "known_commercial_entity": "Weaviate B.V.", "docker_aliases": ["cr.weaviate.io/semitechnologies/weaviate"], "npm_aliases": ["weaviate-client"] },
-  { "repo": "pingcap/tidb", "display_name": "TiDB", "category": "database", "priority": "tier2", "known_commercial_entity": "PingCAP", "docker_aliases": ["pingcap/tidb"], "npm_aliases": [] },
-  { "repo": "redpanda-data/redpanda", "display_name": "Redpanda", "category": "database", "priority": "tier1", "known_commercial_entity": "Redpanda Data", "docker_aliases": ["docker.redpanda.com/redpandadata/redpanda"], "npm_aliases": [] },
-  { "repo": "apache/kafka", "display_name": "Apache Kafka", "category": "database", "priority": "tier1", "known_commercial_entity": "Apache Software Foundation", "docker_aliases": ["apache/kafka"], "npm_aliases": ["kafkajs"] },
-  { "repo": "rabbitmq/rabbitmq-server", "display_name": "RabbitMQ", "category": "database", "priority": "tier2", "known_commercial_entity": "Broadcom", "docker_aliases": ["rabbitmq"], "npm_aliases": ["amqplib"] },
-  { "repo": "nats-io/nats-server", "display_name": "NATS", "category": "database", "priority": "tier2", "known_commercial_entity": "Synadia", "docker_aliases": ["nats"], "npm_aliases": ["nats"] },
-  { "repo": "hashicorp/packer", "display_name": "Packer", "category": "infra", "priority": "tier1", "known_commercial_entity": "HashiCorp (IBM)", "docker_aliases": ["hashicorp/packer"], "npm_aliases": [] },
-  { "repo": "hashicorp/boundary", "display_name": "Boundary", "category": "infra", "priority": "tier2", "known_commercial_entity": "HashiCorp (IBM)", "docker_aliases": ["hashicorp/boundary"], "npm_aliases": [] },
-  { "repo": "nginx/nginx", "display_name": "NGINX", "category": "infra", "priority": "tier1", "known_commercial_entity": "F5", "docker_aliases": ["nginx"], "npm_aliases": [] },
-  { "repo": "envoyproxy/envoy", "display_name": "Envoy", "category": "infra", "priority": "tier2", "known_commercial_entity": "CNCF", "docker_aliases": ["envoyproxy/envoy"], "npm_aliases": [] },
-  { "repo": "Kong/kong", "display_name": "Kong Gateway", "category": "infra", "priority": "tier2", "known_commercial_entity": "Kong Inc.", "docker_aliases": ["kong"], "npm_aliases": [] },
-  { "repo": "kubernetes/kubernetes", "display_name": "Kubernetes", "category": "infra", "priority": "tier1", "known_commercial_entity": "CNCF", "docker_aliases": [], "npm_aliases": [] },
-  { "repo": "k3s-io/k3s", "display_name": "K3s", "category": "infra", "priority": "tier2", "known_commercial_entity": "CNCF", "docker_aliases": ["rancher/k3s"], "npm_aliases": [] },
-  { "repo": "argoproj/argo-cd", "display_name": "Argo CD", "category": "infra", "priority": "tier2", "known_commercial_entity": "CNCF", "docker_aliases": ["quay.io/argoproj/argocd"], "npm_aliases": [] },
-  { "repo": "keycloak/keycloak", "display_name": "Keycloak", "category": "infra", "priority": "tier1", "known_commercial_entity": "CNCF", "docker_aliases": ["quay.io/keycloak/keycloak"], "npm_aliases": ["keycloak-js"] },
-  { "repo": "goauthentik/authentik", "display_name": "authentik", "category": "infra", "priority": "tier1", "known_commercial_entity": "Authentik Security", "docker_aliases": ["ghcr.io/goauthentik/server"], "npm_aliases": [] },
-  { "repo": "authelia/authelia", "display_name": "Authelia", "category": "infra", "priority": "tier2", "known_commercial_entity": null, "docker_aliases": ["authelia/authelia"], "npm_aliases": [] },
-  { "repo": "juanfont/headscale", "display_name": "Headscale", "category": "infra", "priority": "tier2", "known_commercial_entity": null, "docker_aliases": ["headscale/headscale"], "npm_aliases": [] },
-  { "repo": "netbirdio/netbird", "display_name": "NetBird", "category": "infra", "priority": "tier2", "known_commercial_entity": "NetBird GmbH", "docker_aliases": ["netbirdio/netbird"], "npm_aliases": [] },
-  { "repo": "Infisical/infisical", "display_name": "Infisical", "category": "infra", "priority": "tier1", "known_commercial_entity": "Infisical Inc.", "docker_aliases": ["infisical/infisical"], "npm_aliases": ["@infisical/sdk"] },
-  { "repo": "nextcloud/server", "display_name": "Nextcloud", "category": "selfhosted", "priority": "tier1", "known_commercial_entity": "Nextcloud GmbH", "docker_aliases": ["nextcloud"], "npm_aliases": [] },
-  { "repo": "paperless-ngx/paperless-ngx", "display_name": "Paperless-ngx", "category": "selfhosted", "priority": "tier1", "known_commercial_entity": null, "docker_aliases": ["ghcr.io/paperless-ngx/paperless-ngx"], "npm_aliases": [] },
-  { "repo": "jellyfin/jellyfin", "display_name": "Jellyfin", "category": "selfhosted", "priority": "tier1", "known_commercial_entity": null, "docker_aliases": ["jellyfin/jellyfin"], "npm_aliases": [] },
-  { "repo": "syncthing/syncthing", "display_name": "Syncthing", "category": "selfhosted", "priority": "tier2", "known_commercial_entity": "Syncthing Foundation", "docker_aliases": ["syncthing/syncthing"], "npm_aliases": [] },
-  { "repo": "home-assistant/core", "display_name": "Home Assistant", "category": "selfhosted", "priority": "tier1", "known_commercial_entity": "Open Home Foundation", "docker_aliases": ["ghcr.io/home-assistant/home-assistant"], "npm_aliases": [] },
-  { "repo": "louislam/uptime-kuma", "display_name": "Uptime Kuma", "category": "selfhosted", "priority": "tier1", "known_commercial_entity": null, "docker_aliases": ["louislam/uptime-kuma"], "npm_aliases": [] },
-  { "repo": "Stirling-Tools/Stirling-PDF", "display_name": "Stirling-PDF", "category": "selfhosted", "priority": "tier2", "known_commercial_entity": "Stirling PDF", "docker_aliases": ["stirlingtools/stirling-pdf"], "npm_aliases": [] },
-  { "repo": "docusealco/docuseal", "display_name": "DocuSeal", "category": "selfhosted", "priority": "tier2", "known_commercial_entity": "DocuSeal", "docker_aliases": ["docuseal/docuseal"], "npm_aliases": [] },
-  { "repo": "outline/outline", "display_name": "Outline", "category": "selfhosted", "priority": "tier1", "known_commercial_entity": "General Outline Inc.", "docker_aliases": ["outlinewiki/outline"], "npm_aliases": [] },
-  { "repo": "toeverything/AFFiNE", "display_name": "AFFiNE", "category": "selfhosted", "priority": "tier2", "known_commercial_entity": "Toeverything", "docker_aliases": ["ghcr.io/toeverything/affine-graphql"], "npm_aliases": [] },
-  { "repo": "TryGhost/Ghost", "display_name": "Ghost", "category": "selfhosted", "priority": "tier2", "known_commercial_entity": "Ghost Foundation", "docker_aliases": ["ghost"], "npm_aliases": ["ghost"] },
-  { "repo": "strapi/strapi", "display_name": "Strapi", "category": "selfhosted", "priority": "tier1", "known_commercial_entity": "Strapi Inc.", "docker_aliases": [], "npm_aliases": ["@strapi/strapi"] },
-  { "repo": "nocodb/nocodb", "display_name": "NocoDB", "category": "selfhosted", "priority": "tier2", "known_commercial_entity": "NocoDB Inc.", "docker_aliases": ["nocodb/nocodb"], "npm_aliases": ["nocodb"] },
-  { "repo": "knadh/listmonk", "display_name": "listmonk", "category": "selfhosted", "priority": "tier2", "known_commercial_entity": null, "docker_aliases": ["listmonk/listmonk"], "npm_aliases": [] },
-  { "repo": "VictoriaMetrics/VictoriaMetrics", "display_name": "VictoriaMetrics", "category": "devtool", "priority": "tier2", "known_commercial_entity": "VictoriaMetrics Inc.", "docker_aliases": ["victoriametrics/victoria-metrics"], "npm_aliases": [] },
-  { "repo": "grafana/loki", "display_name": "Grafana Loki", "category": "devtool", "priority": "tier1", "known_commercial_entity": "Grafana Labs", "docker_aliases": ["grafana/loki"], "npm_aliases": [] },
-  { "repo": "jaegertracing/jaeger", "display_name": "Jaeger", "category": "devtool", "priority": "tier2", "known_commercial_entity": "CNCF", "docker_aliases": ["jaegertracing/all-in-one"], "npm_aliases": [] },
-  { "repo": "netdata/netdata", "display_name": "Netdata", "category": "devtool", "priority": "tier2", "known_commercial_entity": "Netdata Inc.", "docker_aliases": ["netdata/netdata"], "npm_aliases": [] },
-  { "repo": "metabase/metabase", "display_name": "Metabase", "category": "devtool", "priority": "tier1", "known_commercial_entity": "Metabase Inc.", "docker_aliases": ["metabase/metabase"], "npm_aliases": [] },
-  { "repo": "apache/superset", "display_name": "Apache Superset", "category": "devtool", "priority": "tier2", "known_commercial_entity": "Apache Software Foundation", "docker_aliases": ["apache/superset"], "npm_aliases": [] },
-  { "repo": "temporalio/temporal", "display_name": "Temporal", "category": "automation", "priority": "tier2", "known_commercial_entity": "Temporal Technologies", "docker_aliases": ["temporalio/server"], "npm_aliases": ["@temporalio/client"] },
-  { "repo": "windmill-labs/windmill", "display_name": "Windmill", "category": "automation", "priority": "tier2", "known_commercial_entity": "Windmill Labs", "docker_aliases": ["ghcr.io/windmill-labs/windmill"], "npm_aliases": ["windmill-client"] },
-  { "repo": "ggml-org/llama.cpp", "display_name": "llama.cpp", "category": "ai", "priority": "tier1", "known_commercial_entity": null, "docker_aliases": ["ghcr.io/ggml-org/llama.cpp"], "npm_aliases": [] },
-  { "repo": "open-webui/open-webui", "display_name": "Open WebUI", "category": "ai", "priority": "tier1", "known_commercial_entity": "Open WebUI Inc.", "docker_aliases": ["ghcr.io/open-webui/open-webui"], "npm_aliases": [] },
-  { "repo": "BerriAI/litellm", "display_name": "LiteLLM", "category": "ai", "priority": "tier1", "known_commercial_entity": "BerriAI", "docker_aliases": ["ghcr.io/berriai/litellm"], "npm_aliases": [] },
-  { "repo": "langchain-ai/langchain", "display_name": "LangChain", "category": "ai", "priority": "tier1", "known_commercial_entity": "LangChain Inc.", "docker_aliases": [], "npm_aliases": ["langchain"] },
-  { "repo": "run-llama/llama_index", "display_name": "LlamaIndex", "category": "ai", "priority": "tier2", "known_commercial_entity": "LlamaIndex Inc.", "docker_aliases": [], "npm_aliases": ["llamaindex"] },
-  { "repo": "FlowiseAI/Flowise", "display_name": "Flowise", "category": "ai", "priority": "tier2", "known_commercial_entity": "FlowiseAI", "docker_aliases": ["flowiseai/flowise"], "npm_aliases": ["flowise"] },
-  { "repo": "Comfy-Org/ComfyUI", "display_name": "ComfyUI", "category": "ai", "priority": "tier1", "known_commercial_entity": "Comfy Org", "docker_aliases": [], "npm_aliases": [] }
+  {
+    "repo": "hashicorp/terraform",
+    "display_name": "Terraform",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "HashiCorp (IBM)",
+    "docker_aliases": [
+      "hashicorp/terraform"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "opentofu/opentofu",
+    "display_name": "OpenTofu",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "Linux Foundation",
+    "docker_aliases": [
+      "ghcr.io/opentofu/opentofu"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "hashicorp/vault",
+    "display_name": "Vault",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "HashiCorp (IBM)",
+    "docker_aliases": [
+      "hashicorp/vault",
+      "vault"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "openbao/openbao",
+    "display_name": "OpenBao",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "Linux Foundation",
+    "docker_aliases": [
+      "quay.io/openbao/openbao"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "hashicorp/consul",
+    "display_name": "Consul",
+    "category": "infra",
+    "priority": "tier2",
+    "known_commercial_entity": "HashiCorp (IBM)",
+    "docker_aliases": [
+      "hashicorp/consul",
+      "consul"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "hashicorp/nomad",
+    "display_name": "Nomad",
+    "category": "infra",
+    "priority": "tier2",
+    "known_commercial_entity": "HashiCorp (IBM)",
+    "docker_aliases": [
+      "hashicorp/nomad"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "traefik/traefik",
+    "display_name": "Traefik",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "Traefik Labs",
+    "docker_aliases": [
+      "traefik"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "caddyserver/caddy",
+    "display_name": "Caddy",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "ZeroSSL",
+    "docker_aliases": [
+      "caddy"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "elastic/elasticsearch",
+    "display_name": "Elasticsearch",
+    "category": "database",
+    "priority": "tier1",
+    "known_commercial_entity": "Elastic",
+    "docker_aliases": [
+      "elasticsearch"
+    ],
+    "npm_aliases": [
+      "@elastic/elasticsearch"
+    ]
+  },
+  {
+    "repo": "opensearch-project/OpenSearch",
+    "display_name": "OpenSearch",
+    "category": "database",
+    "priority": "tier1",
+    "known_commercial_entity": "Linux Foundation",
+    "docker_aliases": [
+      "opensearchproject/opensearch"
+    ],
+    "npm_aliases": [
+      "@opensearch-project/opensearch"
+    ]
+  },
+  {
+    "repo": "redis/redis",
+    "display_name": "Redis",
+    "category": "database",
+    "priority": "tier1",
+    "known_commercial_entity": "Redis Inc.",
+    "docker_aliases": [
+      "redis",
+      "docker.io/library/redis",
+      "bitnami/redis"
+    ],
+    "npm_aliases": [
+      "redis",
+      "ioredis"
+    ]
+  },
+  {
+    "repo": "valkey-io/valkey",
+    "display_name": "Valkey",
+    "category": "database",
+    "priority": "tier1",
+    "known_commercial_entity": "Linux Foundation",
+    "docker_aliases": [
+      "valkey/valkey"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "mongodb/mongo",
+    "display_name": "MongoDB",
+    "category": "database",
+    "priority": "tier1",
+    "known_commercial_entity": "MongoDB Inc.",
+    "docker_aliases": [
+      "mongo",
+      "mongodb/mongodb-community-server"
+    ],
+    "npm_aliases": [
+      "mongodb"
+    ]
+  },
+  {
+    "repo": "cockroachdb/cockroach",
+    "display_name": "CockroachDB",
+    "category": "database",
+    "priority": "tier1",
+    "known_commercial_entity": "Cockroach Labs",
+    "docker_aliases": [
+      "cockroachdb/cockroach"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "postgres/postgres",
+    "display_name": "PostgreSQL",
+    "category": "database",
+    "priority": "tier1",
+    "known_commercial_entity": "PostgreSQL Global Dev Group",
+    "docker_aliases": [
+      "postgres"
+    ],
+    "npm_aliases": [
+      "pg"
+    ]
+  },
+  {
+    "repo": "ClickHouse/ClickHouse",
+    "display_name": "ClickHouse",
+    "category": "database",
+    "priority": "tier1",
+    "known_commercial_entity": "ClickHouse Inc.",
+    "docker_aliases": [
+      "clickhouse/clickhouse-server"
+    ],
+    "npm_aliases": [
+      "@clickhouse/client"
+    ]
+  },
+  {
+    "repo": "duckdb/duckdb",
+    "display_name": "DuckDB",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "DuckDB Foundation",
+    "docker_aliases": [],
+    "npm_aliases": [
+      "duckdb"
+    ]
+  },
+  {
+    "repo": "meilisearch/meilisearch",
+    "display_name": "Meilisearch",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "Meilisearch",
+    "docker_aliases": [
+      "getmeili/meilisearch"
+    ],
+    "npm_aliases": [
+      "meilisearch"
+    ]
+  },
+  {
+    "repo": "qdrant/qdrant",
+    "display_name": "Qdrant",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "Qdrant",
+    "docker_aliases": [
+      "qdrant/qdrant"
+    ],
+    "npm_aliases": [
+      "@qdrant/js-client-rest"
+    ]
+  },
+  {
+    "repo": "minio/minio",
+    "display_name": "MinIO",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "MinIO Inc.",
+    "docker_aliases": [
+      "minio/minio",
+      "quay.io/minio/minio"
+    ],
+    "npm_aliases": [
+      "minio"
+    ]
+  },
+  {
+    "repo": "grafana/grafana",
+    "display_name": "Grafana",
+    "category": "devtool",
+    "priority": "tier1",
+    "known_commercial_entity": "Grafana Labs",
+    "docker_aliases": [
+      "grafana/grafana"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "prometheus/prometheus",
+    "display_name": "Prometheus",
+    "category": "devtool",
+    "priority": "tier1",
+    "known_commercial_entity": "CNCF",
+    "docker_aliases": [
+      "prom/prometheus"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "getsentry/sentry",
+    "display_name": "Sentry",
+    "category": "devtool",
+    "priority": "tier1",
+    "known_commercial_entity": "Functional Software Inc.",
+    "docker_aliases": [
+      "getsentry/sentry"
+    ],
+    "npm_aliases": [
+      "@sentry/node",
+      "@sentry/browser",
+      "@sentry/nextjs"
+    ]
+  },
+  {
+    "repo": "SigNoz/signoz",
+    "display_name": "SigNoz",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "SigNoz",
+    "docker_aliases": [
+      "signoz/signoz"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "go-gitea/gitea",
+    "display_name": "Gitea",
+    "category": "devtool",
+    "priority": "tier1",
+    "known_commercial_entity": "Gitea Ltd.",
+    "docker_aliases": [
+      "gitea/gitea"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "PostHog/posthog",
+    "display_name": "PostHog",
+    "category": "devtool",
+    "priority": "tier1",
+    "known_commercial_entity": "PostHog Inc.",
+    "docker_aliases": [
+      "posthog/posthog"
+    ],
+    "npm_aliases": [
+      "posthog-js",
+      "posthog-node"
+    ]
+  },
+  {
+    "repo": "plausible/analytics",
+    "display_name": "Plausible Analytics",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "Plausible Insights",
+    "docker_aliases": [
+      "ghcr.io/plausible/community-edition",
+      "plausible/analytics"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "umami-software/umami",
+    "display_name": "Umami",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "Umami Software",
+    "docker_aliases": [
+      "ghcr.io/umami-software/umami"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "n8n-io/n8n",
+    "display_name": "n8n",
+    "category": "automation",
+    "priority": "tier1",
+    "known_commercial_entity": "n8n GmbH",
+    "docker_aliases": [
+      "n8nio/n8n",
+      "docker.n8n.io/n8nio/n8n"
+    ],
+    "npm_aliases": [
+      "n8n"
+    ]
+  },
+  {
+    "repo": "coollabsio/coolify",
+    "display_name": "Coolify",
+    "category": "selfhosted",
+    "priority": "tier1",
+    "known_commercial_entity": "CoolLabs",
+    "docker_aliases": [
+      "ghcr.io/coollabsio/coolify"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "Dokploy/dokploy",
+    "display_name": "Dokploy",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "Dokploy",
+    "docker_aliases": [
+      "dokploy/dokploy"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "supabase/supabase",
+    "display_name": "Supabase",
+    "category": "selfhosted",
+    "priority": "tier1",
+    "known_commercial_entity": "Supabase Inc.",
+    "docker_aliases": [
+      "supabase/studio",
+      "supabase/gotrue"
+    ],
+    "npm_aliases": [
+      "@supabase/supabase-js"
+    ]
+  },
+  {
+    "repo": "appwrite/appwrite",
+    "display_name": "Appwrite",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "Appwrite",
+    "docker_aliases": [
+      "appwrite/appwrite"
+    ],
+    "npm_aliases": [
+      "appwrite",
+      "node-appwrite"
+    ]
+  },
+  {
+    "repo": "pocketbase/pocketbase",
+    "display_name": "PocketBase",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": null,
+    "docker_aliases": [
+      "ghcr.io/muchobien/pocketbase",
+      "ghcr.io/pocketbase/pocketbase"
+    ],
+    "npm_aliases": [
+      "pocketbase"
+    ]
+  },
+  {
+    "repo": "directus/directus",
+    "display_name": "Directus",
+    "category": "selfhosted",
+    "priority": "tier1",
+    "known_commercial_entity": "Directus",
+    "docker_aliases": [
+      "directus/directus"
+    ],
+    "npm_aliases": [
+      "directus",
+      "@directus/sdk"
+    ]
+  },
+  {
+    "repo": "immich-app/immich",
+    "display_name": "Immich",
+    "category": "selfhosted",
+    "priority": "tier1",
+    "known_commercial_entity": "FUTO",
+    "docker_aliases": [
+      "ghcr.io/immich-app/immich-server"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "dani-garcia/vaultwarden",
+    "display_name": "Vaultwarden",
+    "category": "selfhosted",
+    "priority": "tier1",
+    "known_commercial_entity": null,
+    "docker_aliases": [
+      "vaultwarden/server"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "ollama/ollama",
+    "display_name": "Ollama",
+    "category": "ai",
+    "priority": "tier1",
+    "known_commercial_entity": "Ollama Inc.",
+    "docker_aliases": [
+      "ollama/ollama"
+    ],
+    "npm_aliases": [
+      "ollama"
+    ]
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "display_name": "vLLM",
+    "category": "ai",
+    "priority": "tier1",
+    "known_commercial_entity": null,
+    "docker_aliases": [
+      "vllm/vllm-openai"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "langgenius/dify",
+    "display_name": "Dify",
+    "category": "ai",
+    "priority": "tier1",
+    "known_commercial_entity": "LangGenius",
+    "docker_aliases": [
+      "langgenius/dify-api",
+      "langgenius/dify-web"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "open-telemetry/opentelemetry-collector",
+    "display_name": "OpenTelemetry Collector",
+    "category": "devtool",
+    "priority": "tier1",
+    "known_commercial_entity": "CNCF",
+    "docker_aliases": [
+      "otel/opentelemetry-collector"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "activepieces/activepieces",
+    "display_name": "Activepieces",
+    "category": "automation",
+    "priority": "tier2",
+    "known_commercial_entity": "Activepieces Inc.",
+    "docker_aliases": [
+      "activepieces/activepieces"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "rustfs/rustfs",
+    "display_name": "RustFS",
+    "category": "infra",
+    "priority": "tier2",
+    "known_commercial_entity": null,
+    "docker_aliases": [
+      "rustfs/rustfs"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "MariaDB/server",
+    "display_name": "MariaDB",
+    "category": "database",
+    "priority": "tier1",
+    "known_commercial_entity": "MariaDB Foundation",
+    "docker_aliases": [
+      "mariadb"
+    ],
+    "npm_aliases": [
+      "mariadb"
+    ]
+  },
+  {
+    "repo": "timescale/timescaledb",
+    "display_name": "TimescaleDB",
+    "category": "database",
+    "priority": "tier1",
+    "known_commercial_entity": "Timescale Inc.",
+    "docker_aliases": [
+      "timescale/timescaledb"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "scylladb/scylladb",
+    "display_name": "ScyllaDB",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "ScyllaDB Inc.",
+    "docker_aliases": [
+      "scylladb/scylla"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "dragonflydb/dragonfly",
+    "display_name": "Dragonfly",
+    "category": "database",
+    "priority": "tier1",
+    "known_commercial_entity": "DragonflyDB Inc.",
+    "docker_aliases": [
+      "docker.dragonflydb.io/dragonflydb/dragonfly"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "neo4j/neo4j",
+    "display_name": "Neo4j",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "Neo4j Inc.",
+    "docker_aliases": [
+      "neo4j"
+    ],
+    "npm_aliases": [
+      "neo4j-driver"
+    ]
+  },
+  {
+    "repo": "surrealdb/surrealdb",
+    "display_name": "SurrealDB",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "SurrealDB Ltd.",
+    "docker_aliases": [
+      "surrealdb/surrealdb"
+    ],
+    "npm_aliases": [
+      "surrealdb"
+    ]
+  },
+  {
+    "repo": "milvus-io/milvus",
+    "display_name": "Milvus",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "Zilliz",
+    "docker_aliases": [
+      "milvusdb/milvus"
+    ],
+    "npm_aliases": [
+      "@zilliz/milvus2-sdk-node"
+    ]
+  },
+  {
+    "repo": "chroma-core/chroma",
+    "display_name": "Chroma",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "Chroma",
+    "docker_aliases": [
+      "chromadb/chroma"
+    ],
+    "npm_aliases": [
+      "chromadb"
+    ]
+  },
+  {
+    "repo": "weaviate/weaviate",
+    "display_name": "Weaviate",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "Weaviate B.V.",
+    "docker_aliases": [
+      "cr.weaviate.io/semitechnologies/weaviate"
+    ],
+    "npm_aliases": [
+      "weaviate-client"
+    ]
+  },
+  {
+    "repo": "pingcap/tidb",
+    "display_name": "TiDB",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "PingCAP",
+    "docker_aliases": [
+      "pingcap/tidb"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "redpanda-data/redpanda",
+    "display_name": "Redpanda",
+    "category": "database",
+    "priority": "tier1",
+    "known_commercial_entity": "Redpanda Data",
+    "docker_aliases": [
+      "docker.redpanda.com/redpandadata/redpanda"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "apache/kafka",
+    "display_name": "Apache Kafka",
+    "category": "database",
+    "priority": "tier1",
+    "known_commercial_entity": "Apache Software Foundation",
+    "docker_aliases": [
+      "apache/kafka"
+    ],
+    "npm_aliases": [
+      "kafkajs"
+    ]
+  },
+  {
+    "repo": "rabbitmq/rabbitmq-server",
+    "display_name": "RabbitMQ",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "Broadcom",
+    "docker_aliases": [
+      "rabbitmq"
+    ],
+    "npm_aliases": [
+      "amqplib"
+    ]
+  },
+  {
+    "repo": "nats-io/nats-server",
+    "display_name": "NATS",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "Synadia",
+    "docker_aliases": [
+      "nats"
+    ],
+    "npm_aliases": [
+      "nats"
+    ]
+  },
+  {
+    "repo": "hashicorp/packer",
+    "display_name": "Packer",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "HashiCorp (IBM)",
+    "docker_aliases": [
+      "hashicorp/packer"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "hashicorp/boundary",
+    "display_name": "Boundary",
+    "category": "infra",
+    "priority": "tier2",
+    "known_commercial_entity": "HashiCorp (IBM)",
+    "docker_aliases": [
+      "hashicorp/boundary"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "nginx/nginx",
+    "display_name": "NGINX",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "F5",
+    "docker_aliases": [
+      "nginx"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "envoyproxy/envoy",
+    "display_name": "Envoy",
+    "category": "infra",
+    "priority": "tier2",
+    "known_commercial_entity": "CNCF",
+    "docker_aliases": [
+      "envoyproxy/envoy"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "Kong/kong",
+    "display_name": "Kong Gateway",
+    "category": "infra",
+    "priority": "tier2",
+    "known_commercial_entity": "Kong Inc.",
+    "docker_aliases": [
+      "kong"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "kubernetes/kubernetes",
+    "display_name": "Kubernetes",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "CNCF",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "k3s-io/k3s",
+    "display_name": "K3s",
+    "category": "infra",
+    "priority": "tier2",
+    "known_commercial_entity": "CNCF",
+    "docker_aliases": [
+      "rancher/k3s"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "argoproj/argo-cd",
+    "display_name": "Argo CD",
+    "category": "infra",
+    "priority": "tier2",
+    "known_commercial_entity": "CNCF",
+    "docker_aliases": [
+      "quay.io/argoproj/argocd"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "keycloak/keycloak",
+    "display_name": "Keycloak",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "CNCF",
+    "docker_aliases": [
+      "quay.io/keycloak/keycloak"
+    ],
+    "npm_aliases": [
+      "keycloak-js"
+    ]
+  },
+  {
+    "repo": "goauthentik/authentik",
+    "display_name": "authentik",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "Authentik Security",
+    "docker_aliases": [
+      "ghcr.io/goauthentik/server"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "authelia/authelia",
+    "display_name": "Authelia",
+    "category": "infra",
+    "priority": "tier2",
+    "known_commercial_entity": null,
+    "docker_aliases": [
+      "authelia/authelia"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "juanfont/headscale",
+    "display_name": "Headscale",
+    "category": "infra",
+    "priority": "tier2",
+    "known_commercial_entity": null,
+    "docker_aliases": [
+      "headscale/headscale"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "netbirdio/netbird",
+    "display_name": "NetBird",
+    "category": "infra",
+    "priority": "tier2",
+    "known_commercial_entity": "NetBird GmbH",
+    "docker_aliases": [
+      "netbirdio/netbird"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "Infisical/infisical",
+    "display_name": "Infisical",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "Infisical Inc.",
+    "docker_aliases": [
+      "infisical/infisical"
+    ],
+    "npm_aliases": [
+      "@infisical/sdk"
+    ]
+  },
+  {
+    "repo": "nextcloud/server",
+    "display_name": "Nextcloud",
+    "category": "selfhosted",
+    "priority": "tier1",
+    "known_commercial_entity": "Nextcloud GmbH",
+    "docker_aliases": [
+      "nextcloud"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "paperless-ngx/paperless-ngx",
+    "display_name": "Paperless-ngx",
+    "category": "selfhosted",
+    "priority": "tier1",
+    "known_commercial_entity": null,
+    "docker_aliases": [
+      "ghcr.io/paperless-ngx/paperless-ngx"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "jellyfin/jellyfin",
+    "display_name": "Jellyfin",
+    "category": "selfhosted",
+    "priority": "tier1",
+    "known_commercial_entity": null,
+    "docker_aliases": [
+      "jellyfin/jellyfin"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "syncthing/syncthing",
+    "display_name": "Syncthing",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "Syncthing Foundation",
+    "docker_aliases": [
+      "syncthing/syncthing"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "home-assistant/core",
+    "display_name": "Home Assistant",
+    "category": "selfhosted",
+    "priority": "tier1",
+    "known_commercial_entity": "Open Home Foundation",
+    "docker_aliases": [
+      "ghcr.io/home-assistant/home-assistant"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "louislam/uptime-kuma",
+    "display_name": "Uptime Kuma",
+    "category": "selfhosted",
+    "priority": "tier1",
+    "known_commercial_entity": null,
+    "docker_aliases": [
+      "louislam/uptime-kuma"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "Stirling-Tools/Stirling-PDF",
+    "display_name": "Stirling-PDF",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "Stirling PDF",
+    "docker_aliases": [
+      "stirlingtools/stirling-pdf"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "docusealco/docuseal",
+    "display_name": "DocuSeal",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "DocuSeal",
+    "docker_aliases": [
+      "docuseal/docuseal"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "outline/outline",
+    "display_name": "Outline",
+    "category": "selfhosted",
+    "priority": "tier1",
+    "known_commercial_entity": "General Outline Inc.",
+    "docker_aliases": [
+      "outlinewiki/outline"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "toeverything/AFFiNE",
+    "display_name": "AFFiNE",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "Toeverything",
+    "docker_aliases": [
+      "ghcr.io/toeverything/affine-graphql"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "TryGhost/Ghost",
+    "display_name": "Ghost",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "Ghost Foundation",
+    "docker_aliases": [
+      "ghost"
+    ],
+    "npm_aliases": [
+      "ghost"
+    ]
+  },
+  {
+    "repo": "strapi/strapi",
+    "display_name": "Strapi",
+    "category": "selfhosted",
+    "priority": "tier1",
+    "known_commercial_entity": "Strapi Inc.",
+    "docker_aliases": [],
+    "npm_aliases": [
+      "@strapi/strapi"
+    ]
+  },
+  {
+    "repo": "nocodb/nocodb",
+    "display_name": "NocoDB",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "NocoDB Inc.",
+    "docker_aliases": [
+      "nocodb/nocodb"
+    ],
+    "npm_aliases": [
+      "nocodb"
+    ]
+  },
+  {
+    "repo": "knadh/listmonk",
+    "display_name": "listmonk",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": null,
+    "docker_aliases": [
+      "listmonk/listmonk"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "VictoriaMetrics/VictoriaMetrics",
+    "display_name": "VictoriaMetrics",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "VictoriaMetrics Inc.",
+    "docker_aliases": [
+      "victoriametrics/victoria-metrics"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "grafana/loki",
+    "display_name": "Grafana Loki",
+    "category": "devtool",
+    "priority": "tier1",
+    "known_commercial_entity": "Grafana Labs",
+    "docker_aliases": [
+      "grafana/loki"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "jaegertracing/jaeger",
+    "display_name": "Jaeger",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "CNCF",
+    "docker_aliases": [
+      "jaegertracing/all-in-one"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "netdata/netdata",
+    "display_name": "Netdata",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "Netdata Inc.",
+    "docker_aliases": [
+      "netdata/netdata"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "metabase/metabase",
+    "display_name": "Metabase",
+    "category": "devtool",
+    "priority": "tier1",
+    "known_commercial_entity": "Metabase Inc.",
+    "docker_aliases": [
+      "metabase/metabase"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "apache/superset",
+    "display_name": "Apache Superset",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "Apache Software Foundation",
+    "docker_aliases": [
+      "apache/superset"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "temporalio/temporal",
+    "display_name": "Temporal",
+    "category": "automation",
+    "priority": "tier2",
+    "known_commercial_entity": "Temporal Technologies",
+    "docker_aliases": [
+      "temporalio/server"
+    ],
+    "npm_aliases": [
+      "@temporalio/client"
+    ]
+  },
+  {
+    "repo": "windmill-labs/windmill",
+    "display_name": "Windmill",
+    "category": "automation",
+    "priority": "tier2",
+    "known_commercial_entity": "Windmill Labs",
+    "docker_aliases": [
+      "ghcr.io/windmill-labs/windmill"
+    ],
+    "npm_aliases": [
+      "windmill-client"
+    ]
+  },
+  {
+    "repo": "ggml-org/llama.cpp",
+    "display_name": "llama.cpp",
+    "category": "ai",
+    "priority": "tier1",
+    "known_commercial_entity": null,
+    "docker_aliases": [
+      "ghcr.io/ggml-org/llama.cpp"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "open-webui/open-webui",
+    "display_name": "Open WebUI",
+    "category": "ai",
+    "priority": "tier1",
+    "known_commercial_entity": "Open WebUI Inc.",
+    "docker_aliases": [
+      "ghcr.io/open-webui/open-webui"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "BerriAI/litellm",
+    "display_name": "LiteLLM",
+    "category": "ai",
+    "priority": "tier1",
+    "known_commercial_entity": "BerriAI",
+    "docker_aliases": [
+      "ghcr.io/berriai/litellm"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "langchain-ai/langchain",
+    "display_name": "LangChain",
+    "category": "ai",
+    "priority": "tier1",
+    "known_commercial_entity": "LangChain Inc.",
+    "docker_aliases": [],
+    "npm_aliases": [
+      "langchain"
+    ]
+  },
+  {
+    "repo": "run-llama/llama_index",
+    "display_name": "LlamaIndex",
+    "category": "ai",
+    "priority": "tier2",
+    "known_commercial_entity": "LlamaIndex Inc.",
+    "docker_aliases": [],
+    "npm_aliases": [
+      "llamaindex"
+    ]
+  },
+  {
+    "repo": "FlowiseAI/Flowise",
+    "display_name": "Flowise",
+    "category": "ai",
+    "priority": "tier2",
+    "known_commercial_entity": "FlowiseAI",
+    "docker_aliases": [
+      "flowiseai/flowise"
+    ],
+    "npm_aliases": [
+      "flowise"
+    ]
+  },
+  {
+    "repo": "Comfy-Org/ComfyUI",
+    "display_name": "ComfyUI",
+    "category": "ai",
+    "priority": "tier1",
+    "known_commercial_entity": "Comfy Org",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "mysql/mysql-server",
+    "display_name": "MySQL",
+    "category": "database",
+    "priority": "tier1",
+    "known_commercial_entity": "Oracle",
+    "docker_aliases": [
+      "mysql"
+    ],
+    "npm_aliases": [
+      "mysql2"
+    ]
+  },
+  {
+    "repo": "sqlite/sqlite",
+    "display_name": "SQLite",
+    "category": "database",
+    "priority": "tier1",
+    "known_commercial_entity": "Public Domain / Consortium",
+    "docker_aliases": [],
+    "npm_aliases": [
+      "sqlite3",
+      "better-sqlite3"
+    ]
+  },
+  {
+    "repo": "yugabyte/yugabyte-db",
+    "display_name": "YugabyteDB",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "Yugabyte",
+    "docker_aliases": [
+      "yugabytedb/yugabyte"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "vitessio/vitess",
+    "display_name": "Vitess",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "CNCF",
+    "docker_aliases": [
+      "vitess/vtgate"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "cloudnative-pg/cloudnative-pg",
+    "display_name": "CloudNativePG",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "CNCF",
+    "docker_aliases": [
+      "ghcr.io/cloudnative-pg/cloudnative-pg"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "pgbouncer/pgbouncer",
+    "display_name": "PgBouncer",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [
+      "edoburu/pgbouncer"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "debezium/debezium",
+    "display_name": "Debezium",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "Red Hat",
+    "docker_aliases": [
+      "quay.io/debezium/connect"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "apache/doris",
+    "display_name": "Apache Doris",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "Apache Software Foundation",
+    "docker_aliases": [
+      "apache/doris"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "StarRocks/starrocks",
+    "display_name": "StarRocks",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "Linux Foundation",
+    "docker_aliases": [
+      "starrocks/allin1-ubuntu"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "apache/pinot",
+    "display_name": "Apache Pinot",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "Apache Software Foundation",
+    "docker_aliases": [
+      "apachepinot/pinot"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "trinodb/trino",
+    "display_name": "Trino",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "Trino Software Foundation",
+    "docker_aliases": [
+      "trinodb/trino"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "prestodb/presto",
+    "display_name": "Presto",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "Linux Foundation",
+    "docker_aliases": [
+      "prestodb/presto"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "apache/druid",
+    "display_name": "Apache Druid",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "Apache Software Foundation",
+    "docker_aliases": [
+      "apache/druid"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "apache/cassandra",
+    "display_name": "Apache Cassandra",
+    "category": "database",
+    "priority": "tier1",
+    "known_commercial_entity": "Apache Software Foundation",
+    "docker_aliases": [
+      "cassandra"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "influxdata/influxdb",
+    "display_name": "InfluxDB",
+    "category": "database",
+    "priority": "tier1",
+    "known_commercial_entity": "InfluxData",
+    "docker_aliases": [
+      "influxdb"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "questdb/questdb",
+    "display_name": "QuestDB",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "QuestDB",
+    "docker_aliases": [
+      "questdb/questdb"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "taosdata/TDengine",
+    "display_name": "TDengine",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "TAOS Data",
+    "docker_aliases": [
+      "tdengine/tdengine"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "typesense/typesense",
+    "display_name": "Typesense",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "Typesense Inc.",
+    "docker_aliases": [
+      "typesense/typesense"
+    ],
+    "npm_aliases": [
+      "typesense"
+    ]
+  },
+  {
+    "repo": "vespa-engine/vespa",
+    "display_name": "Vespa",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "Vespa.ai",
+    "docker_aliases": [
+      "vespaengine/vespa"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "quickwit-oss/quickwit",
+    "display_name": "Quickwit",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "Datadog",
+    "docker_aliases": [
+      "quickwit/quickwit"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "lancedb/lancedb",
+    "display_name": "LanceDB",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "LanceDB Inc.",
+    "docker_aliases": [],
+    "npm_aliases": [
+      "@lancedb/lancedb"
+    ]
+  },
+  {
+    "repo": "pgvector/pgvector",
+    "display_name": "pgvector",
+    "category": "database",
+    "priority": "tier1",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [
+      "pgvector/pgvector"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "tursodatabase/libsql",
+    "display_name": "libSQL (Turso)",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "Turso",
+    "docker_aliases": [
+      "ghcr.io/tursodatabase/libsql-server"
+    ],
+    "npm_aliases": [
+      "@libsql/client"
+    ]
+  },
+  {
+    "repo": "neondatabase/electric",
+    "display_name": "ElectricSQL",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "ElectricSQL",
+    "docker_aliases": [
+      "electricsql/electric"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "rqlite/rqlite",
+    "display_name": "rqlite",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [
+      "rqlite/rqlite"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "etcd-io/etcd",
+    "display_name": "etcd",
+    "category": "database",
+    "priority": "tier1",
+    "known_commercial_entity": "CNCF",
+    "docker_aliases": [
+      "quay.io/coreos/etcd"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "apache/pulsar",
+    "display_name": "Apache Pulsar",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "Apache Software Foundation",
+    "docker_aliases": [
+      "apachepulsar/pulsar"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "emqx/emqx",
+    "display_name": "EMQX",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "EMQ Technologies",
+    "docker_aliases": [
+      "emqx/emqx"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "apache/rocketmq",
+    "display_name": "Apache RocketMQ",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "Apache Software Foundation",
+    "docker_aliases": [
+      "apache/rocketmq"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "prisma/orm",
+    "display_name": "Prisma",
+    "category": "database",
+    "priority": "tier1",
+    "known_commercial_entity": "Prisma Data",
+    "docker_aliases": [],
+    "npm_aliases": [
+      "prisma",
+      "@prisma/client"
+    ]
+  },
+  {
+    "repo": "drizzle-team/drizzle-orm",
+    "display_name": "Drizzle ORM",
+    "category": "database",
+    "priority": "tier1",
+    "known_commercial_entity": "Drizzle Team",
+    "docker_aliases": [],
+    "npm_aliases": [
+      "drizzle-orm"
+    ]
+  },
+  {
+    "repo": "ferretdb/FerretDB",
+    "display_name": "FerretDB",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "FerretDB Inc.",
+    "docker_aliases": [
+      "ghcr.io/ferretdb/ferretdb"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "apache/couchdb",
+    "display_name": "Apache CouchDB",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "Apache Software Foundation",
+    "docker_aliases": [
+      "couchdb"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "patroni/patroni",
+    "display_name": "Patroni",
+    "category": "database",
+    "priority": "tier2",
+    "known_commercial_entity": "Zalando",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "docker/cli",
+    "display_name": "Docker CLI",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "Docker Inc.",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "moby/moby",
+    "display_name": "Moby (Docker Engine)",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "Docker Inc.",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "containerd/containerd",
+    "display_name": "containerd",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "CNCF",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "podman-container-tools/podman",
+    "display_name": "Podman",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "Red Hat",
+    "docker_aliases": [
+      "quay.io/podman/stable"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "cilium/cilium",
+    "display_name": "Cilium",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "CNCF / Isovalent",
+    "docker_aliases": [
+      "quay.io/cilium/cilium"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "istio/istio",
+    "display_name": "Istio",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "CNCF",
+    "docker_aliases": [
+      "istio/pilot"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "linkerd/linkerd2",
+    "display_name": "Linkerd",
+    "category": "infra",
+    "priority": "tier2",
+    "known_commercial_entity": "CNCF",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "cert-manager/cert-manager",
+    "display_name": "cert-manager",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "CNCF",
+    "docker_aliases": [
+      "quay.io/jetstack/cert-manager-controller"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "external-secrets/external-secrets",
+    "display_name": "External Secrets",
+    "category": "infra",
+    "priority": "tier2",
+    "known_commercial_entity": "CNCF",
+    "docker_aliases": [
+      "ghcr.io/external-secrets/external-secrets"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "helm/helm",
+    "display_name": "Helm",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "CNCF",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "fluxcd/flux2",
+    "display_name": "Flux CD",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "CNCF",
+    "docker_aliases": [
+      "ghcr.io/fluxcd/flux-cli"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "kubernetes-sigs/kustomize",
+    "display_name": "Kustomize",
+    "category": "infra",
+    "priority": "tier2",
+    "known_commercial_entity": "CNCF",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "crossplane/crossplane",
+    "display_name": "Crossplane",
+    "category": "infra",
+    "priority": "tier2",
+    "known_commercial_entity": "CNCF / Upbound",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "pulumi/pulumi",
+    "display_name": "Pulumi",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "Pulumi Corp.",
+    "docker_aliases": [
+      "pulumi/pulumi"
+    ],
+    "npm_aliases": [
+      "@pulumi/pulumi"
+    ]
+  },
+  {
+    "repo": "ansible/ansible",
+    "display_name": "Ansible",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "Red Hat",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "cloudflare/cloudflared",
+    "display_name": "cloudflared",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "Cloudflare",
+    "docker_aliases": [
+      "cloudflare/cloudflared"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "fatedier/frp",
+    "display_name": "frp",
+    "category": "infra",
+    "priority": "tier2",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [
+      "snowdreamtech/frps"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "wg-easy/wg-easy",
+    "display_name": "wg-easy",
+    "category": "infra",
+    "priority": "tier2",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [
+      "ghcr.io/wg-easy/wg-easy"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "tailscale/tailscale",
+    "display_name": "Tailscale Client",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "Tailscale Inc.",
+    "docker_aliases": [
+      "tailscale/tailscale"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "haproxy/haproxy",
+    "display_name": "HAProxy",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "HAProxy Technologies",
+    "docker_aliases": [
+      "haproxy"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "apache/apisix",
+    "display_name": "Apache APISIX",
+    "category": "infra",
+    "priority": "tier2",
+    "known_commercial_entity": "Apache Software Foundation",
+    "docker_aliases": [
+      "apache/apisix"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "TykTechnologies/tyk",
+    "display_name": "Tyk Gateway",
+    "category": "infra",
+    "priority": "tier2",
+    "known_commercial_entity": "Tyk Technologies",
+    "docker_aliases": [
+      "tykio/tyk-gateway"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "goharbor/harbor",
+    "display_name": "Harbor",
+    "category": "infra",
+    "priority": "tier2",
+    "known_commercial_entity": "CNCF",
+    "docker_aliases": [
+      "goharbor/harbor-core"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "longhorn/longhorn",
+    "display_name": "Longhorn",
+    "category": "infra",
+    "priority": "tier2",
+    "known_commercial_entity": "CNCF / SUSE",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "rook/rook",
+    "display_name": "Rook",
+    "category": "infra",
+    "priority": "tier2",
+    "known_commercial_entity": "CNCF",
+    "docker_aliases": [
+      "rook/ceph"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "ceph/ceph",
+    "display_name": "Ceph",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "Ceph Foundation",
+    "docker_aliases": [
+      "quay.io/ceph/ceph"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "seaweedfs/seaweedfs",
+    "display_name": "SeaweedFS",
+    "category": "infra",
+    "priority": "tier2",
+    "known_commercial_entity": "SeaweedFS",
+    "docker_aliases": [
+      "chrislusf/seaweedfs"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "deuxfleurs-org/garage",
+    "display_name": "Garage",
+    "category": "infra",
+    "priority": "tier2",
+    "known_commercial_entity": "Deuxfleurs",
+    "docker_aliases": [
+      "dxflrs/garage"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "rclone/rclone",
+    "display_name": "rclone",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [
+      "rclone/rclone"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "restic/restic",
+    "display_name": "restic",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [
+      "restic/restic"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "kopia/kopia",
+    "display_name": "Kopia",
+    "category": "infra",
+    "priority": "tier2",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [
+      "kopia/kopia"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "velero-io/velero",
+    "display_name": "Velero",
+    "category": "infra",
+    "priority": "tier2",
+    "known_commercial_entity": "CNCF / Broadcom",
+    "docker_aliases": [
+      "velero/velero"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "dagger/dagger",
+    "display_name": "Dagger",
+    "category": "infra",
+    "priority": "tier2",
+    "known_commercial_entity": "Dagger Inc.",
+    "docker_aliases": [],
+    "npm_aliases": [
+      "@dagger.io/dagger"
+    ]
+  },
+  {
+    "repo": "jenkinsci/jenkins",
+    "display_name": "Jenkins",
+    "category": "infra",
+    "priority": "tier1",
+    "known_commercial_entity": "CDF",
+    "docker_aliases": [
+      "jenkins/jenkins"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "tektoncd/pipeline",
+    "display_name": "Tekton Pipelines",
+    "category": "infra",
+    "priority": "tier2",
+    "known_commercial_entity": "CDF",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "woodpecker-ci/woodpecker",
+    "display_name": "Woodpecker CI",
+    "category": "infra",
+    "priority": "tier2",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [
+      "woodpeckerci/woodpecker-server"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "siderolabs/talos",
+    "display_name": "Talos Linux",
+    "category": "infra",
+    "priority": "tier2",
+    "known_commercial_entity": "Sidero Labs",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "calcom/cal.diy",
+    "display_name": "Cal.com",
+    "category": "selfhosted",
+    "priority": "tier1",
+    "known_commercial_entity": "Cal.com Inc.",
+    "docker_aliases": [
+      "calcom/cal.com"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "twentyhq/twenty",
+    "display_name": "Twenty CRM",
+    "category": "selfhosted",
+    "priority": "tier1",
+    "known_commercial_entity": "Twenty",
+    "docker_aliases": [
+      "twentycrm/twenty"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "mattermost/mattermost",
+    "display_name": "Mattermost",
+    "category": "selfhosted",
+    "priority": "tier1",
+    "known_commercial_entity": "Mattermost Inc.",
+    "docker_aliases": [
+      "mattermost/mattermost-team-edition"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "RocketChat/Rocket.Chat",
+    "display_name": "Rocket.Chat",
+    "category": "selfhosted",
+    "priority": "tier1",
+    "known_commercial_entity": "Rocket.Chat Technologies",
+    "docker_aliases": [
+      "rocketchat/rocket.chat"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "element-hq/element-web",
+    "display_name": "Element Web",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "Element",
+    "docker_aliases": [
+      "vectorim/element-web"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "element-hq/synapse",
+    "display_name": "Matrix Synapse",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "Element",
+    "docker_aliases": [
+      "matrixdotorg/synapse"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "zulip/zulip",
+    "display_name": "Zulip",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "Kandra Labs",
+    "docker_aliases": [
+      "zulip/docker-zulip"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "jitsi/jitsi-meet",
+    "display_name": "Jitsi Meet",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "8x8",
+    "docker_aliases": [
+      "jitsi/web"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "excalidraw/excalidraw",
+    "display_name": "Excalidraw",
+    "category": "selfhosted",
+    "priority": "tier1",
+    "known_commercial_entity": "Excalidraw",
+    "docker_aliases": [
+      "excalidraw/excalidraw"
+    ],
+    "npm_aliases": [
+      "@excalidraw/excalidraw"
+    ]
+  },
+  {
+    "repo": "logseq/logseq",
+    "display_name": "Logseq",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "Logseq",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "laurent22/joplin",
+    "display_name": "Joplin",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [
+      "joplin/server"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "usememos/memos",
+    "display_name": "Memos",
+    "category": "selfhosted",
+    "priority": "tier1",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [
+      "neosmemo/memos"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "AppFlowy-IO/AppFlowy",
+    "display_name": "AppFlowy",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "AppFlowy Inc.",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "siyuan-note/siyuan",
+    "display_name": "SiYuan",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "B3log",
+    "docker_aliases": [
+      "b3log/siyuan"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "BookStackApp/BookStack",
+    "display_name": "BookStack",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [
+      "lscr.io/linuxserver/bookstack"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "haiwen/seafile",
+    "display_name": "Seafile",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "Seafile Ltd.",
+    "docker_aliases": [
+      "seafileltd/seafile-mc"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "bitwarden/server",
+    "display_name": "Bitwarden Server",
+    "category": "selfhosted",
+    "priority": "tier1",
+    "known_commercial_entity": "Bitwarden Inc.",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "passbolt/passbolt_api",
+    "display_name": "Passbolt",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "Passbolt SA",
+    "docker_aliases": [
+      "passbolt/passbolt"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "actualbudget/actual",
+    "display_name": "Actual Budget",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [
+      "actualbudget/actual-server"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "firefly-iii/firefly-iii",
+    "display_name": "Firefly III",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [
+      "fireflyiii/core"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "invoiceninja/invoiceninja",
+    "display_name": "Invoice Ninja",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "Invoice Ninja",
+    "docker_aliases": [
+      "invoiceninja/invoiceninja"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "frappe/erpnext",
+    "display_name": "ERPNext",
+    "category": "selfhosted",
+    "priority": "tier1",
+    "known_commercial_entity": "Frappe",
+    "docker_aliases": [
+      "frappe/erpnext"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "odoo/odoo",
+    "display_name": "Odoo",
+    "category": "selfhosted",
+    "priority": "tier1",
+    "known_commercial_entity": "Odoo S.A.",
+    "docker_aliases": [
+      "odoo"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "chatwoot/chatwoot",
+    "display_name": "Chatwoot",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "Chatwoot Inc.",
+    "docker_aliases": [
+      "chatwoot/chatwoot"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "formbricks/formbricks",
+    "display_name": "Formbricks",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "Formbricks GmbH",
+    "docker_aliases": [
+      "ghcr.io/formbricks/formbricks"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "hoppscotch/hoppscotch",
+    "display_name": "Hoppscotch",
+    "category": "selfhosted",
+    "priority": "tier1",
+    "known_commercial_entity": "Hoppscotch",
+    "docker_aliases": [
+      "hoppscotch/hoppscotch"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "usebruno/bruno",
+    "display_name": "Bruno",
+    "category": "selfhosted",
+    "priority": "tier1",
+    "known_commercial_entity": "Bruno Software",
+    "docker_aliases": [],
+    "npm_aliases": [
+      "@usebruno/cli"
+    ]
+  },
+  {
+    "repo": "penpot/penpot",
+    "display_name": "Penpot",
+    "category": "selfhosted",
+    "priority": "tier1",
+    "known_commercial_entity": "Kaleidos",
+    "docker_aliases": [
+      "penpotapp/frontend"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "gristlabs/grist-core",
+    "display_name": "Grist",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "Grist Labs",
+    "docker_aliases": [
+      "gristlabs/grist"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "baserow/baserow",
+    "display_name": "Baserow",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "Baserow BV",
+    "docker_aliases": [
+      "baserow/baserow"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "teableio/teable",
+    "display_name": "Teable",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "Teable",
+    "docker_aliases": [
+      "ghcr.io/teableio/teable"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "FreshRSS/FreshRSS",
+    "display_name": "FreshRSS",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [
+      "freshrss/freshrss"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "miniflux/v2",
+    "display_name": "Miniflux",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [
+      "miniflux/miniflux"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "gethomepage/homepage",
+    "display_name": "Homepage",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [
+      "ghcr.io/gethomepage/homepage"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "henrygd/beszel",
+    "display_name": "Beszel",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [
+      "henrygd/beszel"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "AdguardTeam/AdGuardHome",
+    "display_name": "AdGuard Home",
+    "category": "selfhosted",
+    "priority": "tier1",
+    "known_commercial_entity": "AdGuard",
+    "docker_aliases": [
+      "adguard/adguardhome"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "pi-hole/pi-hole",
+    "display_name": "Pi-hole",
+    "category": "selfhosted",
+    "priority": "tier1",
+    "known_commercial_entity": "Pi-hole LLC",
+    "docker_aliases": [
+      "pihole/pihole"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "nicolargo/glances",
+    "display_name": "Glances",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [
+      "nicolargo/glances"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "filebrowser/filebrowser",
+    "display_name": "File Browser",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [
+      "filebrowser/filebrowser"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "photoprism/photoprism",
+    "display_name": "PhotoPrism",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "PhotoPrism UG",
+    "docker_aliases": [
+      "photoprism/photoprism"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "navidrome/navidrome",
+    "display_name": "Navidrome",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [
+      "deluan/navidrome"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "audiobookshelf/audiobookshelf",
+    "display_name": "Audiobookshelf",
+    "category": "selfhosted",
+    "priority": "tier2",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [
+      "ghcr.io/advplyr/audiobookshelf"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "vercel/next.js",
+    "display_name": "Next.js",
+    "category": "devtool",
+    "priority": "tier1",
+    "known_commercial_entity": "Vercel",
+    "docker_aliases": [],
+    "npm_aliases": [
+      "next"
+    ]
+  },
+  {
+    "repo": "vitejs/vite",
+    "display_name": "Vite",
+    "category": "devtool",
+    "priority": "tier1",
+    "known_commercial_entity": "VoidZero",
+    "docker_aliases": [],
+    "npm_aliases": [
+      "vite"
+    ]
+  },
+  {
+    "repo": "oven-sh/bun",
+    "display_name": "Bun",
+    "category": "devtool",
+    "priority": "tier1",
+    "known_commercial_entity": "Oven",
+    "docker_aliases": [
+      "oven/bun"
+    ],
+    "npm_aliases": [
+      "bun"
+    ]
+  },
+  {
+    "repo": "denoland/deno",
+    "display_name": "Deno",
+    "category": "devtool",
+    "priority": "tier1",
+    "known_commercial_entity": "Deno Land Inc.",
+    "docker_aliases": [
+      "denoland/deno"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "nodejs/node",
+    "display_name": "Node.js",
+    "category": "devtool",
+    "priority": "tier1",
+    "known_commercial_entity": "OpenJS Foundation",
+    "docker_aliases": [
+      "node"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "biomejs/biome",
+    "display_name": "Biome",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "Biome",
+    "docker_aliases": [],
+    "npm_aliases": [
+      "@biomejs/biome"
+    ]
+  },
+  {
+    "repo": "astral-sh/ruff",
+    "display_name": "Ruff",
+    "category": "devtool",
+    "priority": "tier1",
+    "known_commercial_entity": "Astral",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "astral-sh/uv",
+    "display_name": "uv",
+    "category": "devtool",
+    "priority": "tier1",
+    "known_commercial_entity": "Astral",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "pnpm/pnpm",
+    "display_name": "pnpm",
+    "category": "devtool",
+    "priority": "tier1",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [],
+    "npm_aliases": [
+      "pnpm"
+    ]
+  },
+  {
+    "repo": "tailwindlabs/tailwindcss",
+    "display_name": "Tailwind CSS",
+    "category": "devtool",
+    "priority": "tier1",
+    "known_commercial_entity": "Tailwind Labs",
+    "docker_aliases": [],
+    "npm_aliases": [
+      "tailwindcss"
+    ]
+  },
+  {
+    "repo": "storybookjs/storybook",
+    "display_name": "Storybook",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "Chromatic",
+    "docker_aliases": [],
+    "npm_aliases": [
+      "storybook"
+    ]
+  },
+  {
+    "repo": "microsoft/playwright",
+    "display_name": "Playwright",
+    "category": "devtool",
+    "priority": "tier1",
+    "known_commercial_entity": "Microsoft",
+    "docker_aliases": [],
+    "npm_aliases": [
+      "playwright",
+      "@playwright/test"
+    ]
+  },
+  {
+    "repo": "cypress-io/cypress",
+    "display_name": "Cypress",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "Cypress.io",
+    "docker_aliases": [],
+    "npm_aliases": [
+      "cypress"
+    ]
+  },
+  {
+    "repo": "vitest-dev/vitest",
+    "display_name": "Vitest",
+    "category": "devtool",
+    "priority": "tier1",
+    "known_commercial_entity": "VoidZero",
+    "docker_aliases": [],
+    "npm_aliases": [
+      "vitest"
+    ]
+  },
+  {
+    "repo": "grafana/tempo",
+    "display_name": "Grafana Tempo",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "Grafana Labs",
+    "docker_aliases": [
+      "grafana/tempo"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "grafana/mimir",
+    "display_name": "Grafana Mimir",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "Grafana Labs",
+    "docker_aliases": [
+      "grafana/mimir"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "grafana/pyroscope",
+    "display_name": "Grafana Pyroscope",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "Grafana Labs",
+    "docker_aliases": [
+      "grafana/pyroscope"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "fluent/fluent-bit",
+    "display_name": "Fluent Bit",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "CNCF / Chronosphere",
+    "docker_aliases": [
+      "fluent/fluent-bit"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "vectordotdev/vector",
+    "display_name": "Vector",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "Datadog",
+    "docker_aliases": [
+      "timberio/vector"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "getsentry/self-hosted",
+    "display_name": "Sentry Self-Hosted",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "Functional Software Inc.",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "openobserve/openobserve",
+    "display_name": "OpenObserve",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "OpenObserve Inc.",
+    "docker_aliases": [
+      "public.ecr.aws/zinclabs/openobserve"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "ClickHouse/ClickStack",
+    "display_name": "HyperDX",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "ClickHouse Inc.",
+    "docker_aliases": [
+      "hyperdx/hyperdx"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "trufflesecurity/trufflehog",
+    "display_name": "TruffleHog",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "Truffle Security",
+    "docker_aliases": [
+      "trufflesecurity/trufflehog"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "aquasecurity/trivy",
+    "display_name": "Trivy",
+    "category": "devtool",
+    "priority": "tier1",
+    "known_commercial_entity": "Aqua Security",
+    "docker_aliases": [
+      "aquasec/trivy"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "semgrep/semgrep",
+    "display_name": "Semgrep",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "Semgrep Inc.",
+    "docker_aliases": [
+      "semgrep/semgrep"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "gitleaks/gitleaks",
+    "display_name": "Gitleaks",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "Gitleaks",
+    "docker_aliases": [
+      "zricethezav/gitleaks"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "anchore/syft",
+    "display_name": "Syft",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "Anchore",
+    "docker_aliases": [
+      "anchore/syft"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "anchore/grype",
+    "display_name": "Grype",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "Anchore",
+    "docker_aliases": [
+      "anchore/grype"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "projectdiscovery/nuclei",
+    "display_name": "Nuclei",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "ProjectDiscovery",
+    "docker_aliases": [
+      "projectdiscovery/nuclei"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "wazuh/wazuh",
+    "display_name": "Wazuh",
+    "category": "devtool",
+    "priority": "tier1",
+    "known_commercial_entity": "Wazuh Inc.",
+    "docker_aliases": [
+      "wazuh/wazuh-manager"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "falcosecurity/falco",
+    "display_name": "Falco",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "CNCF / Sysdig",
+    "docker_aliases": [
+      "falcosecurity/falco"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "zaproxy/zaproxy",
+    "display_name": "OWASP ZAP",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "Checkmarx / SSP",
+    "docker_aliases": [
+      "ghcr.io/zaproxy/zaproxy"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "nektos/act",
+    "display_name": "act",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "growthbook/growthbook",
+    "display_name": "GrowthBook",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "GrowthBook Inc.",
+    "docker_aliases": [
+      "growthbook/growthbook"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "Unleash/unleash",
+    "display_name": "Unleash",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "Unleash",
+    "docker_aliases": [
+      "unleashorg/unleash-server"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "Flagsmith/flagsmith",
+    "display_name": "Flagsmith",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "Flagsmith Ltd.",
+    "docker_aliases": [
+      "flagsmith/flagsmith"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "better-auth/better-auth",
+    "display_name": "Better Auth",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "Better Auth",
+    "docker_aliases": [],
+    "npm_aliases": [
+      "better-auth"
+    ]
+  },
+  {
+    "repo": "ory/kratos",
+    "display_name": "Ory Kratos",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "Ory Corp.",
+    "docker_aliases": [
+      "oryd/kratos"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "supertokens/supertokens-core",
+    "display_name": "SuperTokens",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "SuperTokens",
+    "docker_aliases": [
+      "registry.supertokens.io/supertokens/supertokens-postgresql"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "gitlabhq/gitlabhq",
+    "display_name": "GitLab CE",
+    "category": "devtool",
+    "priority": "tier1",
+    "known_commercial_entity": "GitLab Inc.",
+    "docker_aliases": [
+      "gitlab/gitlab-ce"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "oneuptime/oneuptime",
+    "display_name": "OneUptime",
+    "category": "devtool",
+    "priority": "tier2",
+    "known_commercial_entity": "OneUptime",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "huggingface/transformers",
+    "display_name": "Transformers",
+    "category": "ai",
+    "priority": "tier1",
+    "known_commercial_entity": "Hugging Face",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "huggingface/text-generation-inference",
+    "display_name": "TGI",
+    "category": "ai",
+    "priority": "tier2",
+    "known_commercial_entity": "Hugging Face",
+    "docker_aliases": [
+      "ghcr.io/huggingface/text-generation-inference"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "huggingface/diffusers",
+    "display_name": "Diffusers",
+    "category": "ai",
+    "priority": "tier2",
+    "known_commercial_entity": "Hugging Face",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "sgl-project/sglang",
+    "display_name": "SGLang",
+    "category": "ai",
+    "priority": "tier1",
+    "known_commercial_entity": "LMSYS / SGLang",
+    "docker_aliases": [
+      "lmsysorg/sglang"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "mlc-ai/mlc-llm",
+    "display_name": "MLC LLM",
+    "category": "ai",
+    "priority": "tier2",
+    "known_commercial_entity": "MLC",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "TabbyML/tabby",
+    "display_name": "Tabby",
+    "category": "ai",
+    "priority": "tier2",
+    "known_commercial_entity": "TabbyML",
+    "docker_aliases": [
+      "tabbyml/tabby"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "continuedev/continue",
+    "display_name": "Continue",
+    "category": "ai",
+    "priority": "tier2",
+    "known_commercial_entity": "Continue Dev Inc.",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "Aider-AI/aider",
+    "display_name": "Aider",
+    "category": "ai",
+    "priority": "tier1",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "OpenHands/OpenHands",
+    "display_name": "OpenHands",
+    "category": "ai",
+    "priority": "tier2",
+    "known_commercial_entity": "All Hands AI",
+    "docker_aliases": [
+      "ghcr.io/all-hands-ai/openhands"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "crewAIInc/crewAI",
+    "display_name": "CrewAI",
+    "category": "ai",
+    "priority": "tier2",
+    "known_commercial_entity": "CrewAI Inc.",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "microsoft/autogen",
+    "display_name": "AutoGen",
+    "category": "ai",
+    "priority": "tier2",
+    "known_commercial_entity": "Microsoft",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "pydantic/pydantic-ai",
+    "display_name": "Pydantic AI",
+    "category": "ai",
+    "priority": "tier2",
+    "known_commercial_entity": "Pydantic",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "vercel/ai",
+    "display_name": "Vercel AI SDK",
+    "category": "ai",
+    "priority": "tier1",
+    "known_commercial_entity": "Vercel",
+    "docker_aliases": [],
+    "npm_aliases": [
+      "ai"
+    ]
+  },
+  {
+    "repo": "mastra-ai/mastra",
+    "display_name": "Mastra",
+    "category": "ai",
+    "priority": "tier2",
+    "known_commercial_entity": "Mastra",
+    "docker_aliases": [],
+    "npm_aliases": [
+      "@mastra/core"
+    ]
+  },
+  {
+    "repo": "langfuse/langfuse",
+    "display_name": "Langfuse",
+    "category": "ai",
+    "priority": "tier1",
+    "known_commercial_entity": "Langfuse GmbH",
+    "docker_aliases": [
+      "langfuse/langfuse"
+    ],
+    "npm_aliases": [
+      "langfuse"
+    ]
+  },
+  {
+    "repo": "Arize-ai/phoenix",
+    "display_name": "Arize Phoenix",
+    "category": "ai",
+    "priority": "tier2",
+    "known_commercial_entity": "Arize AI",
+    "docker_aliases": [
+      "arizephoenix/phoenix"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "promptfoo/promptfoo",
+    "display_name": "Promptfoo",
+    "category": "ai",
+    "priority": "tier2",
+    "known_commercial_entity": "Promptfoo Inc.",
+    "docker_aliases": [],
+    "npm_aliases": [
+      "promptfoo"
+    ]
+  },
+  {
+    "repo": "infiniflow/ragflow",
+    "display_name": "RAGFlow",
+    "category": "ai",
+    "priority": "tier2",
+    "known_commercial_entity": "InfiniFlow",
+    "docker_aliases": [
+      "infiniflow/ragflow"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "labring/FastGPT",
+    "display_name": "FastGPT",
+    "category": "ai",
+    "priority": "tier2",
+    "known_commercial_entity": "Labring",
+    "docker_aliases": [
+      "ghcr.io/labring/fastgpt"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "lobehub/lobehub",
+    "display_name": "LobeChat",
+    "category": "ai",
+    "priority": "tier1",
+    "known_commercial_entity": "LobeHub",
+    "docker_aliases": [
+      "lobehub/lobe-chat"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "LibreChat-AI/LibreChat",
+    "display_name": "LibreChat",
+    "category": "ai",
+    "priority": "tier1",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [
+      "ghcr.io/danny-avila/librechat"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "Mintplex-Labs/anything-llm",
+    "display_name": "AnythingLLM",
+    "category": "ai",
+    "priority": "tier2",
+    "known_commercial_entity": "Mintplex Labs",
+    "docker_aliases": [
+      "mintplexlabs/anythingllm"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "AUTOMATIC1111/stable-diffusion-webui",
+    "display_name": "SD WebUI",
+    "category": "ai",
+    "priority": "tier2",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "invoke-ai/InvokeAI",
+    "display_name": "InvokeAI",
+    "category": "ai",
+    "priority": "tier2",
+    "known_commercial_entity": "Invoke",
+    "docker_aliases": [
+      "ghcr.io/invoke-ai/invokeai"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "openai/whisper",
+    "display_name": "Whisper",
+    "category": "ai",
+    "priority": "tier1",
+    "known_commercial_entity": "OpenAI",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "SYSTRAN/faster-whisper",
+    "display_name": "faster-whisper",
+    "category": "ai",
+    "priority": "tier2",
+    "known_commercial_entity": "SYSTRAN",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "gradio-app/gradio",
+    "display_name": "Gradio",
+    "category": "ai",
+    "priority": "tier1",
+    "known_commercial_entity": "Hugging Face",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "streamlit/streamlit",
+    "display_name": "Streamlit",
+    "category": "ai",
+    "priority": "tier1",
+    "known_commercial_entity": "Snowflake",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "deepset-ai/haystack",
+    "display_name": "Haystack",
+    "category": "ai",
+    "priority": "tier2",
+    "known_commercial_entity": "deepset",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "modelcontextprotocol/servers",
+    "display_name": "MCP Servers",
+    "category": "ai",
+    "priority": "tier1",
+    "known_commercial_entity": "Anthropic / MCP",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "apache/airflow",
+    "display_name": "Apache Airflow",
+    "category": "automation",
+    "priority": "tier1",
+    "known_commercial_entity": "Apache Software Foundation",
+    "docker_aliases": [
+      "apache/airflow"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "PrefectHQ/prefect",
+    "display_name": "Prefect",
+    "category": "automation",
+    "priority": "tier2",
+    "known_commercial_entity": "Prefect Technologies",
+    "docker_aliases": [
+      "prefecthq/prefect"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "dagster-io/dagster",
+    "display_name": "Dagster",
+    "category": "automation",
+    "priority": "tier2",
+    "known_commercial_entity": "Elementl",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "kestra-io/kestra",
+    "display_name": "Kestra",
+    "category": "automation",
+    "priority": "tier2",
+    "known_commercial_entity": "Kestra Technologies",
+    "docker_aliases": [
+      "kestra/kestra"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "airbytehq/airbyte",
+    "display_name": "Airbyte",
+    "category": "automation",
+    "priority": "tier1",
+    "known_commercial_entity": "Airbyte Inc.",
+    "docker_aliases": [
+      "airbyte/server"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "meltano/meltano",
+    "display_name": "Meltano",
+    "category": "automation",
+    "priority": "tier2",
+    "known_commercial_entity": "Meltano Inc.",
+    "docker_aliases": [],
+    "npm_aliases": []
+  },
+  {
+    "repo": "triggerdotdev/trigger.dev",
+    "display_name": "Trigger.dev",
+    "category": "automation",
+    "priority": "tier2",
+    "known_commercial_entity": "Trigger.dev Inc.",
+    "docker_aliases": [],
+    "npm_aliases": [
+      "@trigger.dev/sdk"
+    ]
+  },
+  {
+    "repo": "inngest/inngest",
+    "display_name": "Inngest",
+    "category": "automation",
+    "priority": "tier2",
+    "known_commercial_entity": "Inngest Inc.",
+    "docker_aliases": [
+      "inngest/inngest"
+    ],
+    "npm_aliases": [
+      "inngest"
+    ]
+  },
+  {
+    "repo": "hatchet-dev/hatchet",
+    "display_name": "Hatchet",
+    "category": "automation",
+    "priority": "tier2",
+    "known_commercial_entity": "Hatchet",
+    "docker_aliases": [
+      "ghcr.io/hatchet-dev/hatchet/hatchet-lite"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "browserless/browserless",
+    "display_name": "Browserless",
+    "category": "automation",
+    "priority": "tier2",
+    "known_commercial_entity": "Browserless Inc.",
+    "docker_aliases": [
+      "ghcr.io/browserless/chromium"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "firecrawl/firecrawl",
+    "display_name": "Firecrawl",
+    "category": "automation",
+    "priority": "tier2",
+    "known_commercial_entity": "Mendable AI",
+    "docker_aliases": [
+      "ghcr.io/mendableai/firecrawl"
+    ],
+    "npm_aliases": [
+      "@mendable/firecrawl-js"
+    ]
+  },
+  {
+    "repo": "unclecode/crawl4ai",
+    "display_name": "Crawl4AI",
+    "category": "automation",
+    "priority": "tier2",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [
+      "unclecode/crawl4ai"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "huginn/huginn",
+    "display_name": "Huginn",
+    "category": "automation",
+    "priority": "tier2",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [
+      "huginn/huginn"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "node-red/node-red",
+    "display_name": "Node-RED",
+    "category": "automation",
+    "priority": "tier1",
+    "known_commercial_entity": "OpenJS Foundation",
+    "docker_aliases": [
+      "nodered/node-red"
+    ],
+    "npm_aliases": [
+      "node-red"
+    ]
+  },
+  {
+    "repo": "caronc/apprise",
+    "display_name": "Apprise",
+    "category": "automation",
+    "priority": "tier2",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [
+      "caronc/apprise"
+    ],
+    "npm_aliases": []
+  },
+  {
+    "repo": "gotify/server",
+    "display_name": "Gotify",
+    "category": "automation",
+    "priority": "tier2",
+    "known_commercial_entity": "Community",
+    "docker_aliases": [
+      "gotify/server"
+    ],
+    "npm_aliases": []
+  }
 ]

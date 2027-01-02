@@ -363,6 +363,7 @@ function buildStatusDonutHtml(repoRows) {
   ];
   const counts = {};
   for (const r of repoRows) counts[r.status.text] = (counts[r.status.text] || 0) + 1;
+  if (counts["Pending Sync"] > 0) specs.push({ key: "Pending Sync", label: "Pending Sync", color: "#484f58" });
   const total = Math.max(1, repoRows.length);
   const r = 64, c = 2 * Math.PI * r;
   let offset = 0;
@@ -402,9 +403,10 @@ function buildStatusDonutHtml(repoRows) {
 function buildCategoryBarHtml(repoRows) {
   const byCat = {};
   for (const r of repoRows) {
+    if (!r.snap) continue;
     if (!byCat[r.category]) byCat[r.category] = { total: 0, noassert: 0 };
     byCat[r.category].total++;
-    if (r.snap?.spdx_id === "NOASSERTION") byCat[r.category].noassert++;
+    if (r.snap.spdx_id === "NOASSERTION") byCat[r.category].noassert++;
   }
   const rows = Object.entries(byCat)
     .map(([cat, v]) => ({ cat, ...v, pct: Math.round((v.noassert / Math.max(1, v.total)) * 100) }))
