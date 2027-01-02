@@ -2494,25 +2494,6 @@
       "html_url": "https://github.com/drizzle-team/drizzle-orm",
       "fetched_at": "2027-01-02T09:35:36.747Z"
     },
-    "ferretdb/FerretDB": {
-      "repo": "FerretDB/FerretDB",
-      "display_name": "FerretDB",
-      "category": "database",
-      "spdx_id": "Apache-2.0",
-      "license_name": "Apache License 2.0",
-      "license_file_path": "LICENSE",
-      "license_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
-      "latest_license_commit_sha": "026403b7743aca5e5358f7b1947d1ef10ce33707",
-      "latest_license_commit_url": "https://github.com/FerretDB/FerretDB/commit/026403b7743aca5e5358f7b1947d1ef10ce33707",
-      "latest_license_commit_date": "2021-10-31T20:18:28Z",
-      "archived": false,
-      "stars": 11120,
-      "open_issues": 452,
-      "pushed_at": "2026-11-20T10:29:21Z",
-      "default_branch": "main",
-      "html_url": "https://github.com/FerretDB/FerretDB",
-      "fetched_at": "2027-01-02T09:35:37.657Z"
-    },
     "apache/couchdb": {
       "repo": "apache/couchdb",
       "display_name": "Apache CouchDB",
@@ -4812,25 +4793,6 @@
       "html_url": "https://github.com/gitlabhq/gitlabhq",
       "fetched_at": "2027-01-02T09:37:24.902Z"
     },
-    "oneuptime/oneuptime": {
-      "repo": "OneUptime/oneuptime",
-      "display_name": "OneUptime",
-      "category": "devtool",
-      "spdx_id": "NOASSERTION",
-      "license_name": "Other",
-      "license_file_path": "LICENSE",
-      "license_blob_sha": "8a6a6821a4f3362a18c6a0db933fab0807c9574f",
-      "latest_license_commit_sha": "aa355a17b00bb4efb2be36011ffe3d21e82ed274",
-      "latest_license_commit_url": "https://github.com/OneUptime/oneuptime/commit/aa355a17b00bb4efb2be36011ffe3d21e82ed274",
-      "latest_license_commit_date": "2026-09-19T19:29:03Z",
-      "archived": false,
-      "stars": 7935,
-      "open_issues": 398,
-      "pushed_at": "2027-01-02T08:30:54Z",
-      "default_branch": "main",
-      "html_url": "https://github.com/OneUptime/oneuptime",
-      "fetched_at": "2027-01-02T09:37:25.728Z"
-    },
     "huggingface/transformers": {
       "repo": "huggingface/transformers",
       "display_name": "Transformers",
@@ -5704,6 +5666,44 @@
       "default_branch": "master",
       "html_url": "https://github.com/gotify/server",
       "fetched_at": "2027-01-02T09:38:04.651Z"
+    },
+    "FerretDB/FerretDB": {
+      "repo": "FerretDB/FerretDB",
+      "display_name": "FerretDB",
+      "category": "database",
+      "spdx_id": "Apache-2.0",
+      "license_name": "Apache License 2.0",
+      "license_file_path": "LICENSE",
+      "license_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "latest_license_commit_sha": "026403b7743aca5e5358f7b1947d1ef10ce33707",
+      "latest_license_commit_url": "https://github.com/FerretDB/FerretDB/commit/026403b7743aca5e5358f7b1947d1ef10ce33707",
+      "latest_license_commit_date": "2021-10-31T20:18:28Z",
+      "archived": false,
+      "stars": 11120,
+      "open_issues": 452,
+      "pushed_at": "2026-11-20T10:29:21Z",
+      "default_branch": "main",
+      "html_url": "https://github.com/FerretDB/FerretDB",
+      "fetched_at": "2027-01-02T09:35:37.657Z"
+    },
+    "OneUptime/oneuptime": {
+      "repo": "OneUptime/oneuptime",
+      "display_name": "OneUptime",
+      "category": "devtool",
+      "spdx_id": "NOASSERTION",
+      "license_name": "Other",
+      "license_file_path": "LICENSE",
+      "license_blob_sha": "8a6a6821a4f3362a18c6a0db933fab0807c9574f",
+      "latest_license_commit_sha": "aa355a17b00bb4efb2be36011ffe3d21e82ed274",
+      "latest_license_commit_url": "https://github.com/OneUptime/oneuptime/commit/aa355a17b00bb4efb2be36011ffe3d21e82ed274",
+      "latest_license_commit_date": "2026-09-19T19:29:03Z",
+      "archived": false,
+      "stars": 7935,
+      "open_issues": 398,
+      "pushed_at": "2027-01-02T08:30:54Z",
+      "default_branch": "main",
+      "html_url": "https://github.com/OneUptime/oneuptime",
+      "fetched_at": "2027-01-02T09:37:25.728Z"
     }
   }
 }
